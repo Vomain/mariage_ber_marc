@@ -379,7 +379,7 @@
   }
 
   /* ---------- accommodation: detail window with photos ---------- */
-  // Add more photos to a type by listing them here (files go in img/).
+  // Up to 4 photos per type are shown in a grid (files go in img/stay/).
   var STAY = {
     castle: { title: "stay.castle", desc: "stay.castleDesc", details: ["stay.castleD1"],
       photos: [{ src: "img/chambre.jpg", alt: "Une chambre du château." }] },
@@ -394,21 +394,10 @@
     var modal = document.getElementById("stayModal");
     if (!modal || typeof modal.showModal !== "function") return;
     var gallery = document.getElementById("stayGallery");
-    var nav = document.getElementById("stayNav");
-    var count = document.getElementById("stayCount");
     var list = document.getElementById("stayModalList");
     var closeBtn = document.getElementById("stayClose");
-    var prev = document.getElementById("stayPrev");
-    var next = document.getElementById("stayNext");
 
     function dict() { return I18N[document.documentElement.lang] || I18N.fr; }
-
-    function updateCount() {
-      var n = gallery.querySelectorAll("img").length;
-      if (n < 2) return;
-      var i = Math.round(gallery.scrollLeft / Math.max(gallery.clientWidth, 1)) + 1;
-      count.textContent = Math.min(i, n) + " / " + n;
-    }
 
     function open(id) {
       var s = STAY[id];
@@ -425,9 +414,10 @@
       list.hidden = s.details.length === 0;
 
       gallery.innerHTML = "";
-      gallery.scrollLeft = 0;
-      if (s.photos.length) {
-        s.photos.forEach(function (ph) {
+      var photos = s.photos.slice(0, 4);
+      gallery.setAttribute("data-count", String(photos.length));
+      if (photos.length) {
+        photos.forEach(function (ph) {
           var img = document.createElement("img");
           img.src = ph.src;
           img.alt = ph.alt;
@@ -439,12 +429,8 @@
         empty.textContent = d["stay.noPhoto"];
         gallery.appendChild(empty);
       }
-      nav.hidden = s.photos.length < 2;
-      updateCount();
 
       closeBtn.setAttribute("aria-label", d["stay.close"]);
-      prev.setAttribute("aria-label", d["stay.prev"]);
-      next.setAttribute("aria-label", d["stay.next"]);
       document.body.classList.add("modal-open");
       modal.showModal();
     }
@@ -456,9 +442,6 @@
     // a click on the dark area around the window closes it
     modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
     modal.addEventListener("close", function () { document.body.classList.remove("modal-open"); });
-    prev.addEventListener("click", function () { gallery.scrollBy({ left: -gallery.clientWidth, behavior: "smooth" }); });
-    next.addEventListener("click", function () { gallery.scrollBy({ left: gallery.clientWidth, behavior: "smooth" }); });
-    gallery.addEventListener("scroll", updateCount);
   }
 
   /* ---------- boot ---------- */
