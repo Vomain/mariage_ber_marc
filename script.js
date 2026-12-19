@@ -382,7 +382,12 @@
   // Up to 4 photos per type are shown in a grid (files go in img/stay/).
   var STAY = {
     castle: { title: "stay.castle", desc: "stay.castleDesc", details: ["stay.castleD1"],
-      photos: [{ src: "img/chambre.jpg", alt: "Une chambre du château." }] },
+      photos: [
+        { src: "img/stay/chateau-1-suite.jpg", alt: "Une suite du château, aux tons bleu-gris." },
+        { src: "img/stay/chateau-2-salon.jpg", alt: "Un salon du château." },
+        { src: "img/stay/chateau-3-salle-a-manger.jpg", alt: "La salle à manger du château, avec sa fresque de poissons." },
+        { src: "img/stay/chateau-4-chambre.jpg", alt: "Une chambre du château, au papier peint de grenadiers." }
+      ] },
     farms:  { title: "stay.farms", desc: "stay.farmsDesc", details: [],
       photos: [{ src: "img/farmhouse.jpg", alt: "Une des farm houses du domaine." }] },
     lofts:  { title: "stay.lofts", desc: "stay.loftsDesc", details: [],
