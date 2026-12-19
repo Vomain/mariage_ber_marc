@@ -35,7 +35,6 @@ Domaine : **marcetberenice.fr**
 - [ ] Photos réelles (actuellement des emplacements)
 - [ ] Plan du château (petit jeu)
 - [ ] Adresse email de contact
-- [ ] Photo des yourtes, et plusieurs photos par type d'hébergement (objet `STAY` en haut de la partie « fenêtre de détail » de `script.js`)
 - [ ] Détails par hébergement (fenêtre ouverte au clic sur une carte) : à compléter dans `STAY` et `I18N`
       (section « Comment venir ») semble inutile et ambiguë, le domaine pouvant accueillir tout le monde
 

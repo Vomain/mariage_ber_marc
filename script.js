@@ -387,7 +387,13 @@
       photos: [{ src: "img/farmhouse.jpg", alt: "Une des farm houses du domaine." }] },
     lofts:  { title: "stay.lofts", desc: "stay.loftsDesc", details: [],
       photos: [{ src: "img/lofts.jpg", alt: "Un des lofts du domaine." }] },
-    yurts:  { title: "stay.yurts", desc: "stay.yurtsDesc", details: [], photos: [] }
+    yurts:  { title: "stay.yurts", desc: "stay.yurtsDesc", details: [],
+      photos: [
+        { src: "img/stay/yourtes-1-exterieur.jpg", alt: "Une yourte du domaine vue de l'extérieur, avec son toit vitré." },
+        { src: "img/stay/yourtes-2-chambre.jpg", alt: "La chambre d'une yourte, avec deux lits." },
+        { src: "img/stay/yourtes-3-salon.jpg", alt: "L'intérieur d'une yourte, en bois et toile." },
+        { src: "img/stay/yourtes-4-salle-d-eau.jpg", alt: "Le coin salle d'eau d'une yourte." }
+      ] }
   };
 
   function initStayModal() {
