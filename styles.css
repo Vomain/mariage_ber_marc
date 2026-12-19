@@ -151,6 +151,9 @@ em { font-style: italic; }
   background-size: cover;
   background-position: center 46%;
   background-repeat: no-repeat;
+  /* source photo is only 800px wide: soft focus hides the pixelation until a larger file is added */
+  filter: blur(3px);
+  transform: scale(1.06);
 }
 .hero__bg::before {
   content: "";
