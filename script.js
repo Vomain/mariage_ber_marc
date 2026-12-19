@@ -24,7 +24,6 @@
       "nav.faq": "FAQ",
       "nav.rsvp": "RSVP",
 
-      "hero.eyebrow": "Nous nous marions",
       "hero.date": "10 juillet 2027",
       "hero.venue": "Domaine Le Mezo",
       "hero.region": "Golfe du Morbihan",
@@ -149,7 +148,6 @@
       "nav.faq": "FAQ",
       "nav.rsvp": "RSVP",
 
-      "hero.eyebrow": "We're getting married",
       "hero.date": "10 July 2027",
       "hero.venue": "Domaine Le Mezo",
       "hero.region": "Gulf of Morbihan",

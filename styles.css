@@ -195,13 +195,6 @@ em { font-style: italic; }
   box-shadow: 0 22px 60px rgba(74,85,96,.16);
   backdrop-filter: blur(3px);
 }
-.hero__eyebrow {
-  text-transform: uppercase;
-  letter-spacing: .28em;
-  font-size: .78rem;
-  color: var(--blue);
-  margin-bottom: 1.4rem;
-}
 .hero__names {
   font-family: var(--script);
   font-size: clamp(2.2rem, 8.5vw, 4.4rem);
