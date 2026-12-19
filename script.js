@@ -1,5 +1,5 @@
 /* =========================================================
-   Marc & Bérénice — site logic
+   Bérénice & Marc — site logic
    - i18n FR (default) / EN toggle, persisted in localStorage
    - live countdown to the wedding
    - copy IBAN button

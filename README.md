@@ -1,4 +1,4 @@
-# Marc & Bérénice — site de mariage
+# Bérénice & Marc — site de mariage
 
 Site statique (HTML/CSS/JS, sans build) pour le mariage du 10 juillet 2027
 au Domaine Le Mezo, Golfe du Morbihan.
