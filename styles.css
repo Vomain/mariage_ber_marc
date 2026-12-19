@@ -408,7 +408,9 @@ body.modal-open { overflow: hidden; }
 
 /* ---------- map card ---------- */
 .mapcard {
-  display: block;
+  display: grid;
+  grid-template-columns: clamp(104px, 28vw, 190px) 1fr;
+  align-items: stretch;
   margin: 2.2rem 0 0;
   background: var(--cream);
   border: 1px solid var(--line);
@@ -419,22 +421,16 @@ body.modal-open { overflow: hidden; }
   transition: transform .18s ease, box-shadow .18s ease;
 }
 .mapcard:hover { text-decoration: none; transform: translateY(-3px); box-shadow: 0 16px 38px rgba(74, 85, 96, .16); }
-.mapcard__art { display: block; width: 100%; height: clamp(170px, 32vw, 250px); }
-.mapcard__label { font-family: var(--serif); font-size: 22px; font-weight: 500; fill: #4a5560; }
-.mapcard__label--water { font-style: italic; font-weight: 400; fill: #6b7e8c; }
-.mapcard__pin { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .25)); }
-.mapcard__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px 20px;
-  padding: 16px 22px;
-  border-top: 1px solid var(--line);
-}
-.mapcard__name { font-family: var(--serif); font-size: 1.35rem; color: var(--navy); }
-.mapcard__cta { color: var(--amber); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+.mapcard__map { display: block; width: 100%; height: 100%; min-height: 104px; aspect-ratio: 1 / 1; object-fit: cover; }
+.mapcard__text { display: flex; flex-direction: column; justify-content: center; gap: .25rem; padding: 18px 22px; min-width: 0; }
+.mapcard__name { font-family: var(--serif); font-size: 1.45rem; font-weight: 500; color: var(--navy); line-height: 1.2; }
+.mapcard__addr { color: var(--muted); font-size: .95rem; }
+.mapcard__cta { margin-top: .5rem; color: var(--amber); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
 .mapcard:hover .mapcard__cta { text-decoration: underline; }
+@media (max-width: 560px) {
+  .mapcard__text { padding: 14px 16px; }
+  .mapcard__name { font-size: 1.2rem; }
+}
 
 /* ---------- access ---------- */
 .access { margin: 2.4rem 0; }

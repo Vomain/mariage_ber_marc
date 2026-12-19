@@ -93,6 +93,7 @@
       "venue.air": "En avion",
       "venue.airBody": "Aéroport de Nantes-Atlantique, puis 1h15 de route. Aéroport de Rennes, puis 1h30 de route.",
       "venue.mapLink": "Ouvrir dans Google Maps →",
+      "venue.mapSub": "À 10 minutes de Vannes",
 
       "visit.title": "À visiter dans les environs",
       "visit.intro": "Vous venez de loin ? Voici quelques idées pour profiter du Morbihan autour du mariage.",
@@ -219,6 +220,7 @@
       "venue.air": "By plane",
       "venue.airBody": "Nantes-Atlantique airport, then a 1h15 drive. Rennes airport, then a 1h30 drive.",
       "venue.mapLink": "Open in Google Maps →",
+      "venue.mapSub": "10 minutes from Vannes",
 
       "visit.title": "Things to do nearby",
       "visit.intro": "Coming from far away? Here are a few ideas to enjoy Morbihan around the wedding.",
