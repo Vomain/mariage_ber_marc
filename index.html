@@ -81,7 +81,6 @@
           <dl class="facts">
             <div><dt data-i18n="place.dateLabel">Date</dt><dd data-i18n="place.date">Samedi 10 juillet 2027</dd></div>
             <div><dt data-i18n="place.venueLabel">Lieu</dt><dd data-i18n="place.venue">Domaine Le Mezo, Golfe du Morbihan, Bretagne Sud</dd></div>
-            <div><dt data-i18n="place.addressLabel">Adresse</dt><dd data-i18n="place.address">[Adresse exacte à confirmer] — à 10 min de Vannes</dd></div>
             <div><dt data-i18n="place.timeLabel">Arrivée</dt><dd data-i18n="place.time">À partir de 15h00</dd></div>
             <div><dt data-i18n="place.departLabel">Retour</dt><dd data-i18n="place.depart">Départ le lendemain avant 12h00</dd></div>
           </dl>
@@ -127,7 +126,6 @@
         <img src="img/reception.jpg"
              alt="La salle de réception : murs de pierre, charpente apparente et guirlandes lumineuses."
              loading="lazy" width="1400" height="933" />
-        <figcaption data-i18n="programme.caption">La salle de réception, où se tiendront le dîner et la soirée.</figcaption>
       </figure>
 
       <div class="callout">
@@ -140,7 +138,6 @@
              srcset="img/aquarelle.webp" type="image/webp"
              alt="Aquarelle du château et de la grande table dressée sous une tonnelle."
              loading="lazy" width="1000" height="1453" />
-        <figcaption data-i18n="programme.sketchCaption">L'aquarelle du faire-part.</figcaption>
       </figure>
     </div>
   </section>
@@ -151,23 +148,32 @@
       <h2 data-i18n="stay.title">Où dormir</h2>
       <p class="lead" data-i18n="stay.intro">Tout l'hébergement se trouve sur place, au Domaine Le Mezo — du château aux yourtes. Les réservations et la répartition sont gérées par les mariés.</p>
 
-      <div class="cards">
-        <article class="card"><h3 data-i18n="stay.castle">Le Château</h3><p data-i18n="stay.castleDesc">2 suites et 4 chambres, jusqu'à 14 personnes.</p></article>
-        <article class="card"><h3 data-i18n="stay.farms">Les Farm Houses</h3><p data-i18n="stay.farmsDesc">7 maisons de 2 à 6 chambres, environ 84 personnes.</p></article>
-        <article class="card"><h3 data-i18n="stay.lofts">Les Lofts</h3><p data-i18n="stay.loftsDesc">3 lofts, environ 38 personnes.</p></article>
-        <article class="card"><h3 data-i18n="stay.yurts">Les Yourtes</h3><p data-i18n="stay.yurtsDesc">10 yourtes de 4 personnes, 40 personnes.</p></article>
-      </div>
-
-      <div class="strip">
-        <img src="img/chambre.jpg" alt="Une chambre du château." loading="lazy" width="1000" height="667" />
-        <img src="img/lofts.jpg" alt="Un des lofts du domaine." loading="lazy" width="1200" height="800" />
-        <img src="img/farmhouse.jpg" alt="Une des farm houses du domaine." loading="lazy" width="1200" height="800" />
-        <img src="img/piscine.jpg" alt="La piscine du domaine." loading="lazy" width="1200" height="800" />
+      <!-- Une carte par type d'hébergement : photo + texte, 4 en ligne (grand écran) ou 2 × 2 (petit écran). -->
+      <div class="cards cards--stay">
+        <article class="card card--photo">
+          <img src="img/chambre.jpg" alt="Une chambre du château." loading="lazy" width="450" height="620" />
+          <div class="card__body"><h3 data-i18n="stay.castle">Le Château</h3><p data-i18n="stay.castleDesc">2 suites et 4 chambres, jusqu'à 14 personnes.</p></div>
+        </article>
+        <article class="card card--photo">
+          <img src="img/farmhouse.jpg" alt="Une des farm houses du domaine." loading="lazy" width="800" height="533" />
+          <div class="card__body"><h3 data-i18n="stay.farms">Les Farm Houses</h3><p data-i18n="stay.farmsDesc">7 maisons de 2 à 6 chambres, environ 84 personnes.</p></div>
+        </article>
+        <article class="card card--photo">
+          <img src="img/lofts.jpg" alt="Un des lofts du domaine." loading="lazy" width="800" height="533" />
+          <div class="card__body"><h3 data-i18n="stay.lofts">Les Lofts</h3><p data-i18n="stay.loftsDesc">3 lofts, environ 38 personnes.</p></div>
+        </article>
+        <article class="card card--photo">
+          <!-- À remplacer par une photo des yourtes quand on l'aura. -->
+          <div class="card__ph" aria-hidden="true"><span data-i18n="common.photo">[Photo du domaine]</span></div>
+          <div class="card__body"><h3 data-i18n="stay.yurts">Les Yourtes</h3><p data-i18n="stay.yurtsDesc">10 yourtes de 4 personnes, 40 personnes.</p></div>
+        </article>
       </div>
 
       <p class="note" data-i18n="stay.note">Important : merci de ne pas contacter directement le domaine pour la réservation. Toutes les demandes passent par le formulaire ci-dessous, et nous nous chargeons nous-mêmes de la répartition des hébergements.</p>
-      <a class="btn" href="https://google.fr" target="_blank" rel="noopener" data-i18n="stay.cta">Réserver un hébergement</a>
-      <p class="hint" data-i18n="stay.hint">L'ouverture des réservations pour la veille du mariage se fait 90 jours avant l'événement.</p>
+      <div class="center">
+        <a class="btn" href="https://google.fr" target="_blank" rel="noopener" data-i18n="stay.cta">Réserver un hébergement</a>
+        <p class="hint" data-i18n="stay.hint">L'ouverture des réservations pour la veille du mariage se fait 90 jours avant l'événement.</p>
+      </div>
     </div>
   </section>
 
@@ -175,11 +181,24 @@
   <section class="section section--tint" id="venir">
     <div class="wrap wrap--narrow">
       <h2 class="center" data-i18n="venue.title">Comment venir</h2>
-      <p class="center lead" data-i18n="venue.intro">Le domaine se situe à environ 10 minutes de Vannes, en Bretagne Sud. Il n'y a pas de navette prévue.</p>
+      <p class="center lead" data-i18n="venue.intro">Le domaine se situe à environ 10 minutes de Vannes, en Bretagne Sud. Nous n'avons pas prévu de navette : n'hésitez pas à covoiturer entre invités.</p>
+
+      <a class="mapcard" href="https://www.google.com/maps/search/Domaine+Le+Mezo+Golfe+du+Morbihan" target="_blank" rel="noopener">
+        <span class="mapcard__map" aria-hidden="true">
+          <svg class="mapcard__pin" viewBox="0 0 24 32" width="30" height="40"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20.4 12 32 12 32s12-11.6 12-20.3C24 5.2 18.6 0 12 0z" fill="currentColor"/><circle cx="12" cy="11.5" r="4.4" fill="#fff"/></svg>
+        </span>
+        <span class="mapcard__text">
+          <strong class="mapcard__name">Domaine Le Mezo</strong>
+          <span class="mapcard__addr" data-i18n="place.address">[Adresse exacte à confirmer] · à 10 min de Vannes</span>
+          <span class="mapcard__cta" data-i18n="venue.mapLink">Ouvrir dans Google Maps →</span>
+        </span>
+      </a>
 
       <div class="access">
         <div class="access__row">
           <h3 data-i18n="venue.train">En train</h3>
+          <!-- À VÉRIFIER avec Bérénice et Marc : la phrase « Pour les invités arrivant en train, le domaine peut vous accueillir sur place »
+               est probablement inutile et ambiguë (le domaine peut accueillir tout le monde, quel que soit le mode d'arrivée). À supprimer ou reformuler. -->
           <p data-i18n="venue.trainBody">Depuis Paris, TGV jusqu'à la gare de Vannes (environ 2h45). Comptez ensuite 15 minutes de route jusqu'au domaine. Pour les invités arrivant en train, le domaine peut vous accueillir sur place — précisez-le dans votre réponse.</p>
         </div>
         <div class="access__row">
@@ -190,12 +209,7 @@
           <h3 data-i18n="venue.air">En avion</h3>
           <p data-i18n="venue.airBody">Aéroport de Nantes-Atlantique, puis 1h15 de route. Aéroport de Rennes, puis 1h30 de route.</p>
         </div>
-        <div class="access__row">
-          <h3 data-i18n="venue.map">Carte</h3>
-          <p><a href="https://www.google.com/maps/search/Domaine+Le+Mezo+Golfe+du+Morbihan" target="_blank" rel="noopener" data-i18n="venue.mapLink">Ouvrir dans Google Maps →</a></p>
-        </div>
       </div>
-      <p class="hint" data-i18n="venue.hint">Ces informations sont provisoires et seront précisées plus tard.</p>
     </div>
   </section>
 
@@ -205,7 +219,7 @@
       <h2 data-i18n="visit.title">À visiter dans les environs</h2>
       <p class="lead" data-i18n="visit.intro">Vous venez de loin ? Voici quelques idées pour profiter du Morbihan autour du mariage.</p>
 
-      <figure class="figure" style="margin:2.2rem 0 0">
+      <figure class="figure figure--small">
         <img src="img/morbihan.jpg"
              alt="Vue aérienne du Golfe du Morbihan, mouillages et îles boisées."
              loading="lazy" width="1000" height="1129" />

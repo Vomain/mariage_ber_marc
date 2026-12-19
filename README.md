@@ -36,6 +36,9 @@ Domaine : **marcetberenice.fr**
 - [ ] Photos réelles (actuellement des emplacements)
 - [ ] Plan du château (petit jeu)
 - [ ] Adresse email de contact
+- [ ] Photo des yourtes (carte « Les Yourtes », section « Où dormir »)
+- [ ] À vérifier avec Bérénice et Marc : la phrase « Pour les invités arrivant en train, le domaine peut vous accueillir sur place »
+      (section « Comment venir ») semble inutile et ambiguë, le domaine pouvant accueillir tout le monde
 
 ## Déploiement
 
