@@ -367,10 +367,22 @@
     });
   }
 
+  /* ---------- hero video: lighter portrait file on phones ---------- */
+  function initHeroVideo() {
+    var v = document.querySelector(".hero__video");
+    if (!v || !window.matchMedia("(max-width: 768px)").matches) return;
+    v.poster = "img/hero-poster-mobile.jpg";
+    v.src = "media/hero-mobile.mp4";
+    v.load();
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initLang();
     initCountdown();
     initCopyIban();
+    initHeroVideo();
   });
 })();

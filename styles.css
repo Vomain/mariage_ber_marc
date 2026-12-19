@@ -147,13 +147,24 @@ em { font-style: italic; }
 .hero__bg {
   position: absolute;
   inset: 0;
-  background-image: url("img/mariage.jpg");
+  /* still frame of the video: shown while it loads, and when it can't play */
+  background-image: url("img/hero-poster.jpg");
   background-size: cover;
   background-position: center 46%;
   background-repeat: no-repeat;
-  /* source photo is only 800px wide: soft focus hides the pixelation until a larger file is added */
-  filter: blur(3px);
-  transform: scale(1.06);
+}
+@media (max-width: 768px) {
+  .hero__bg { background-image: url("img/hero-poster-mobile.jpg"); }
+}
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__video { display: none; }
 }
 .hero__bg::before {
   content: "";
