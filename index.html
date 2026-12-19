@@ -9,32 +9,10 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <!-- DÉMO POLICES (temporaire) : à supprimer avec la section « fontdemo » -->
-  <link href="https://fonts.googleapis.com/css2?family=Mr+De+Haviland&family=WindSong&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=WindSong:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-
-  <!-- ============ DÉMO POLICES (temporaire, à supprimer) ============ -->
-  <section class="fontdemo" id="fontdemo">
-    <div class="wrap wrap--narrow">
-      <h2 class="fontdemo__title">Choix de la police des prénoms</h2>
-      <p class="fontdemo__hint">Section temporaire : deux polices Google Fonts proches de ton faire-part, comparées à la police actuelle.</p>
-      <div class="fontdemo__row fontdemo__row--now">
-        <span class="fontdemo__label">Actuelle · Cormorant Garamond</span>
-        <p class="fontdemo__names" style="font-family: var(--serif);">Bérénice <span class="amp">&amp;</span> Marc</p>
-      </div>
-      <div class="fontdemo__row">
-        <span class="fontdemo__label">WindSong</span>
-        <p class="fontdemo__names" style="font-family: 'WindSong', cursive; --scale: .68;">Bérénice <span class="amp">&amp;</span> Marc</p>
-      </div>
-      <div class="fontdemo__row">
-        <span class="fontdemo__label">Mr De Haviland</span>
-        <p class="fontdemo__names" style="font-family: 'Mr De Haviland', cursive; --scale: 1.15;">Bérénice <span class="amp">&amp;</span> Marc</p>
-      </div>
-    </div>
-  </section>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
@@ -65,7 +43,7 @@
     </div>
     <div class="hero__content">
       <p class="hero__eyebrow" data-i18n="hero.eyebrow">Nous nous marions</p>
-      <h1 class="hero__names">Bérénice <span class="amp">&amp;</span> Marc</h1>
+      <h1 class="hero__names">Bérénice <span class="amp">&amp;</span> <span class="name-marc">Marc</span></h1>
       <p class="hero__when" data-i18n="hero.date">10 juillet 2027</p>
       <p class="hero__where">
         <span class="hero__venue" data-i18n="hero.venue">Domaine Le Mezo</span>
