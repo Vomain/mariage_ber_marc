@@ -300,6 +300,7 @@ em { font-style: italic; }
 .footer { background: var(--navy); color: #d6cfc2; padding: 56px 0; }
 .footer__names { font-family: var(--serif); font-size: 1.5rem; color: #fbf6ee; margin-bottom: .2em; }
 .footer__date { font-size: .9rem; letter-spacing: .06em; margin-bottom: 1.2rem; }
+.footer__tagline { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: #e8dfcf; margin-bottom: 1.4rem; }
 .footer__note { font-size: .82rem; color: #a8a094; margin: 0; }
 
 /* ---------- photo figures ---------- */

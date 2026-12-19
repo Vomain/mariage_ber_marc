@@ -133,6 +133,7 @@
 
       "common.photo": "[Photo du domaine]",
       "footer.date": "10 juillet 2027 · Domaine Le Mezo",
+      "footer.tagline": "Au plaisir de vous retrouver en Bretagne",
       "footer.note": "Une question ? Écrivez-nous à l'adresse de contact à venir.",
       "lang.next": "EN"
     },
@@ -256,6 +257,7 @@
 
       "common.photo": "[Venue photo]",
       "footer.date": "10 July 2027 · Domaine Le Mezo",
+      "footer.tagline": "Looking forward to seeing you in Brittany",
       "footer.note": "Any questions? Write to us at the contact address to come.",
       "lang.next": "FR"
     }
