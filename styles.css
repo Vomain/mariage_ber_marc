@@ -503,3 +503,12 @@ body.modal-open { overflow: hidden; }
   html { scroll-behavior: auto; }
   .card:hover { transform: none; }
 }
+
+/* ---------- DÉMO POLICES (temporaire, à supprimer) ---------- */
+.fontdemo { padding: 48px 0 24px; background: var(--cream); border-bottom: 1px solid var(--line); }
+.fontdemo__title { text-align: center; margin-bottom: .2em; }
+.fontdemo__hint { text-align: center; color: var(--muted); margin: 0 0 1.6rem; }
+.fontdemo__row { padding: 18px 0 8px; border-top: 1px solid var(--line); text-align: center; }
+.fontdemo__label { display: block; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); }
+.fontdemo__names { margin: .1em 0 0; color: var(--navy); font-size: calc(clamp(2.6rem, 11vw, 5.2rem) * var(--scale, 1)); line-height: 1.25; }
+.fontdemo__names .amp { color: var(--amber); font-style: italic; font-family: var(--serif); font-size: .8em; }
