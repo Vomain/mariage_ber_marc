@@ -84,7 +84,6 @@
       "stay.hint": "L'ouverture des réservations pour la veille du mariage se fait 90 jours avant l'événement.",
 
       "venue.title": "Comment venir",
-      "venue.intro": "Le domaine se situe à environ 10 minutes de Vannes, en Bretagne Sud. Nous n'avons pas prévu de navette : n'hésitez pas à covoiturer entre invités.",
       "venue.train": "En train",
       "venue.trainBody": "Depuis Paris, TGV jusqu'à la gare de Vannes (environ 2h45). Comptez ensuite 15 minutes de route jusqu'au domaine.",
       "venue.car": "En voiture",
@@ -210,7 +209,6 @@
       "stay.hint": "Bookings for the night before the wedding open 90 days before the event.",
 
       "venue.title": "Getting there",
-      "venue.intro": "The venue is about 10 minutes from Vannes, in South Brittany. We have not planned a shuttle, so feel free to carpool with other guests.",
       "venue.train": "By train",
       "venue.trainBody": "From Paris, take the TGV to Vannes station (about 2h45). Then a 15-minute drive to the venue.",
       "venue.car": "By car",
