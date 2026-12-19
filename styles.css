@@ -261,6 +261,9 @@ em { font-style: italic; }
 /* ---------- split ---------- */
 .split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
 .split__media { align-self: center; }
+/* same layout, mirrored (image left, text right), so sections alternate down the page */
+.split--reverse { grid-template-columns: .85fr 1.15fr; }
+.programme__more { max-width: 720px; margin: 3.4rem auto 0; }
 .media-placeholder {
   height: 100%;
   min-height: 320px;
@@ -342,10 +345,84 @@ em { font-style: italic; }
   .card--photo p { font-size: .85rem; }
 }
 
+/* accommodation cards open a detail window */
+.card--photo { position: relative; cursor: pointer; }
+.card__open { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.card__open::after { content: ""; position: absolute; inset: 0; }
+.card__open:focus-visible { outline: none; }
+.card--photo:focus-within { outline: 2px solid var(--amber); outline-offset: 2px; }
+.card__more { display: block; margin-top: .7rem; color: var(--amber); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ---------- detail window (booking-style) ---------- */
+body.modal-open { overflow: hidden; }
+.stay-modal {
+  width: min(740px, 94vw);
+  max-height: 92vh;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(30, 34, 40, .4);
+  overflow: hidden;
+}
+.stay-modal::backdrop { background: rgba(40, 44, 50, .62); }
+.stay-modal__panel { position: relative; max-height: 92vh; overflow-y: auto; }
+.stay-modal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(250, 245, 238, .93);
+  color: var(--navy);
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+}
+.stay-modal__stage { position: relative; background: #ddd5c6; }
+.stay-modal__gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.stay-modal__gallery::-webkit-scrollbar { display: none; }
+.stay-modal__gallery img,
+.stay-modal__empty { flex: 0 0 100%; width: 100%; aspect-ratio: 3 / 2; scroll-snap-align: start; }
+.stay-modal__gallery img { display: block; object-fit: cover; }
+.stay-modal__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-style: italic;
+  background: repeating-linear-gradient(45deg, #f7f1e8, #f7f1e8 12px, #f1eadf 12px, #f1eadf 24px);
+}
+.stay-modal__nav { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; pointer-events: none; }
+.stay-modal__nav[hidden] { display: none; }
+.stay-modal__arrow {
+  pointer-events: auto;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(250, 245, 238, .93);
+  color: var(--navy);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.stay-modal__count { pointer-events: auto; padding: 4px 11px; border-radius: 99px; background: rgba(40, 44, 50, .62); color: #fff; font-size: .78rem; }
+.stay-modal__body { padding: 22px 26px 28px; }
+.stay-modal__body h3 { font-size: 1.6rem; }
+.stay-modal__body p { color: var(--muted); }
+.stay-modal__list { margin: 1rem 0 0; padding-left: 1.2rem; color: var(--ink); }
+.stay-modal__list[hidden] { display: none; }
+.stay-modal__list li { margin-bottom: .4rem; }
+
 /* ---------- map card ---------- */
 .mapcard {
-  display: grid;
-  grid-template-columns: minmax(150px, 210px) 1fr;
+  display: block;
   margin: 2.2rem 0 0;
   background: var(--cream);
   border: 1px solid var(--line);
@@ -356,30 +433,22 @@ em { font-style: italic; }
   transition: transform .18s ease, box-shadow .18s ease;
 }
 .mapcard:hover { text-decoration: none; transform: translateY(-3px); box-shadow: 0 16px 38px rgba(74, 85, 96, .16); }
-/* a soft, drawn "map": park, water and a few roads */
-.mapcard__map {
+.mapcard__art { display: block; width: 100%; height: clamp(170px, 32vw, 250px); }
+.mapcard__label { font-family: var(--serif); font-size: 22px; font-weight: 500; fill: #4a5560; }
+.mapcard__label--water { font-style: italic; font-weight: 400; fill: #6b7e8c; }
+.mapcard__pin { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .25)); }
+.mapcard__bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 150px;
-  background:
-    radial-gradient(circle at 80% 20%, rgba(166, 196, 150, .7) 0 22%, transparent 23%),
-    radial-gradient(circle at 18% 88%, rgba(190, 212, 226, .8) 0 26%, transparent 27%),
-    linear-gradient(115deg, transparent 46%, rgba(255, 255, 255, .95) 46% 50%, transparent 50%),
-    linear-gradient(20deg, transparent 60%, rgba(255, 255, 255, .9) 60% 63%, transparent 63%),
-    linear-gradient(90deg, transparent 28%, rgba(255, 255, 255, .7) 28% 30%, transparent 30%),
-    #ece6d8;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  padding: 16px 22px;
+  border-top: 1px solid var(--line);
 }
-.mapcard__pin { color: var(--amber); filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .25)); }
-.mapcard__text { display: flex; flex-direction: column; justify-content: center; gap: .25rem; padding: 22px 26px; }
-.mapcard__name { font-family: var(--serif); font-size: 1.45rem; font-weight: 500; color: var(--navy); line-height: 1.2; }
-.mapcard__addr { color: var(--muted); font-size: .95rem; }
-.mapcard__cta { margin-top: .5rem; color: var(--amber); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
-@media (max-width: 560px) {
-  .mapcard { grid-template-columns: 1fr; }
-  .mapcard__map { min-height: 120px; }
-  .mapcard__text { padding: 18px 20px 22px; }
-}
+.mapcard__name { font-family: var(--serif); font-size: 1.35rem; color: var(--navy); }
+.mapcard__cta { color: var(--amber); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+.mapcard:hover .mapcard__cta { text-decoration: underline; }
 
 /* ---------- access ---------- */
 .access { margin: 2.4rem 0; }

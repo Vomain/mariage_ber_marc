@@ -101,9 +101,19 @@
 
   <!-- ============ PROGRAMME ============ -->
   <section class="section section--tint" id="programme">
-    <div class="wrap wrap--narrow">
-      <h2 class="center" data-i18n="programme.title">Le programme</h2>
-      <p class="center lead" data-i18n="programme.intro">Les grandes lignes du week-end. Les horaires sont encore provisoires.</p>
+    <div class="wrap">
+      <!-- Même mise en page que « Lieu & date », mais image à gauche et texte à droite, pour alterner. -->
+      <div class="split split--reverse">
+        <div class="split__media">
+          <figure class="figure">
+            <img src="img/reception.jpg"
+                 alt="La salle de réception : murs de pierre, charpente apparente et guirlandes lumineuses."
+                 loading="lazy" width="800" height="533" />
+          </figure>
+        </div>
+        <div class="split__text">
+      <h2 data-i18n="programme.title">Le programme</h2>
+      <p class="lead" data-i18n="programme.intro">Les grandes lignes du week-end. Les horaires sont encore provisoires.</p>
       <ol class="timeline">
         <li class="timeline__item">
           <span class="timeline__time">[XXh00]</span>
@@ -122,12 +132,10 @@
           <span class="timeline__what" data-i18n="programme.s4">Brunch (le lendemain)</span>
         </li>
       </ol>
-      <figure class="figure" style="margin-top:2.6rem">
-        <img src="img/reception.jpg"
-             alt="La salle de réception : murs de pierre, charpente apparente et guirlandes lumineuses."
-             loading="lazy" width="1400" height="933" />
-      </figure>
+        </div>
+      </div>
 
+      <div class="programme__more">
       <div class="callout">
         <h3 data-i18n="dress.title">Dress code</h3>
         <p data-i18n="dress.body">Pour le brunch du lendemain : <strong>tenue blanche</strong>. Pour le reste, élégant et confortable — et pensez à un maillot et de la crème solaire selon la météo.</p>
@@ -139,6 +147,7 @@
              alt="Aquarelle du château et de la grande table dressée sous une tonnelle."
              loading="lazy" width="1000" height="1453" />
       </figure>
+      </div>
     </div>
   </section>
 
@@ -152,20 +161,36 @@
       <div class="cards cards--stay">
         <article class="card card--photo">
           <img src="img/chambre.jpg" alt="Une chambre du château." loading="lazy" width="450" height="620" />
-          <div class="card__body"><h3 data-i18n="stay.castle">Le Château</h3><p data-i18n="stay.castleDesc">2 suites et 4 chambres, jusqu'à 14 personnes.</p></div>
+          <div class="card__body">
+            <h3><button type="button" class="card__open" data-stay="castle" aria-haspopup="dialog" data-i18n="stay.castle">Le Château</button></h3>
+            <p data-i18n="stay.castleDesc">2 suites et 4 chambres, jusqu'à 14 personnes.</p>
+            <span class="card__more" aria-hidden="true" data-i18n="stay.more">Voir le détail →</span>
+          </div>
         </article>
         <article class="card card--photo">
           <img src="img/farmhouse.jpg" alt="Une des farm houses du domaine." loading="lazy" width="800" height="533" />
-          <div class="card__body"><h3 data-i18n="stay.farms">Les Farm Houses</h3><p data-i18n="stay.farmsDesc">7 maisons de 2 à 6 chambres, environ 84 personnes.</p></div>
+          <div class="card__body">
+            <h3><button type="button" class="card__open" data-stay="farms" aria-haspopup="dialog" data-i18n="stay.farms">Les Farm Houses</button></h3>
+            <p data-i18n="stay.farmsDesc">7 maisons de 2 à 6 chambres, environ 84 personnes.</p>
+            <span class="card__more" aria-hidden="true" data-i18n="stay.more">Voir le détail →</span>
+          </div>
         </article>
         <article class="card card--photo">
           <img src="img/lofts.jpg" alt="Un des lofts du domaine." loading="lazy" width="800" height="533" />
-          <div class="card__body"><h3 data-i18n="stay.lofts">Les Lofts</h3><p data-i18n="stay.loftsDesc">3 lofts, environ 38 personnes.</p></div>
+          <div class="card__body">
+            <h3><button type="button" class="card__open" data-stay="lofts" aria-haspopup="dialog" data-i18n="stay.lofts">Les Lofts</button></h3>
+            <p data-i18n="stay.loftsDesc">3 lofts, environ 38 personnes.</p>
+            <span class="card__more" aria-hidden="true" data-i18n="stay.more">Voir le détail →</span>
+          </div>
         </article>
         <article class="card card--photo">
           <!-- À remplacer par une photo des yourtes quand on l'aura. -->
           <div class="card__ph" aria-hidden="true"><span data-i18n="common.photo">[Photo du domaine]</span></div>
-          <div class="card__body"><h3 data-i18n="stay.yurts">Les Yourtes</h3><p data-i18n="stay.yurtsDesc">10 yourtes de 4 personnes, 40 personnes.</p></div>
+          <div class="card__body">
+            <h3><button type="button" class="card__open" data-stay="yurts" aria-haspopup="dialog" data-i18n="stay.yurts">Les Yourtes</button></h3>
+            <p data-i18n="stay.yurtsDesc">10 yourtes de 4 personnes, 40 personnes.</p>
+            <span class="card__more" aria-hidden="true" data-i18n="stay.more">Voir le détail →</span>
+          </div>
         </article>
       </div>
 
@@ -184,12 +209,33 @@
       <p class="center lead" data-i18n="venue.intro">Le domaine se situe à environ 10 minutes de Vannes, en Bretagne Sud. Nous n'avons pas prévu de navette : n'hésitez pas à covoiturer entre invités.</p>
 
       <a class="mapcard" href="https://www.google.com/maps/search/Domaine+Le+Mezo+Golfe+du+Morbihan" target="_blank" rel="noopener">
-        <span class="mapcard__map" aria-hidden="true">
-          <svg class="mapcard__pin" viewBox="0 0 24 32" width="30" height="40"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20.4 12 32 12 32s12-11.6 12-20.3C24 5.2 18.6 0 12 0z" fill="currentColor"/><circle cx="12" cy="11.5" r="4.4" fill="#fff"/></svg>
-        </span>
-        <span class="mapcard__text">
-          <strong class="mapcard__name">Domaine Le Mezo</strong>
-          <span class="mapcard__addr" data-i18n="place.address">[Adresse exacte à confirmer] · à 10 min de Vannes</span>
+        <!-- Plan illustré, simplifié et non à l'échelle (pas de carte tierce : pas de cookies, fonctionne partout). -->
+        <svg class="mapcard__art" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <rect width="640" height="300" fill="#eee7d6"/>
+          <ellipse cx="70" cy="215" rx="110" ry="55" fill="#d4dcb7" opacity=".75"/>
+          <ellipse cx="560" cy="55" rx="120" ry="45" fill="#d4dcb7" opacity=".75"/>
+          <ellipse cx="205" cy="40" rx="70" ry="26" fill="#d4dcb7" opacity=".6"/>
+          <path d="M385 72 C425 60 475 70 505 96 C545 112 592 134 602 172 C612 214 565 254 525 300 L335 300 C345 268 332 232 300 212 C258 195 212 200 190 168 C168 138 200 108 246 104 C292 98 340 104 385 72 Z" fill="#c4d9e6"/>
+          <path d="M385 72 C425 60 475 70 505 96 C545 112 592 134 602 172 C612 214 565 254 525 300" fill="none" stroke="#a9bfcc" stroke-width="2"/>
+          <path d="M380 70 L394 44" stroke="#c4d9e6" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="300" cy="158" rx="30" ry="13" fill="#e4dcc6" stroke="#cdbf9f" stroke-width="1.5"/>
+          <ellipse cx="362" cy="138" rx="22" ry="11" fill="#e4dcc6" stroke="#cdbf9f" stroke-width="1.5"/>
+          <ellipse cx="428" cy="186" rx="11" ry="7" fill="#e4dcc6" stroke="#cdbf9f" stroke-width="1.5"/>
+          <ellipse cx="258" cy="136" rx="14" ry="8" fill="#e4dcc6" stroke="#cdbf9f" stroke-width="1.5"/>
+          <path d="M150 112 C222 70 320 56 394 50" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M60 60 C120 78 150 100 150 112 C148 150 120 190 60 230" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+          <path d="M394 50 C450 40 520 38 600 30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+          <circle cx="394" cy="50" r="6" fill="#4a5560"/>
+          <text class="mapcard__label" x="408" y="44">Vannes</text>
+          <text class="mapcard__label mapcard__label--water" x="450" y="236" text-anchor="middle">Golfe du Morbihan</text>
+          <g class="mapcard__pin" transform="translate(150 112)">
+            <ellipse cx="0" cy="2" rx="9" ry="3.5" fill="#000" opacity=".18"/>
+            <path d="M0 0 C-16 -18 -22 -26 -22 -36 A22 22 0 0 1 22 -36 C22 -26 16 -18 0 0 Z" fill="#a8842f"/>
+            <circle cx="0" cy="-36" r="8.5" fill="#fff"/>
+          </g>
+        </svg>
+        <span class="mapcard__bar">
+          <span class="mapcard__name">Domaine Le Mezo</span>
           <span class="mapcard__cta" data-i18n="venue.mapLink">Ouvrir dans Google Maps →</span>
         </span>
       </a>
@@ -330,6 +376,26 @@
       <p class="footer__note" data-i18n="footer.note">Une question ? Écrivez-nous à l'adresse de contact à venir.</p>
     </div>
   </footer>
+
+  <!-- ============ FENÊTRE : DÉTAIL D'UN HÉBERGEMENT ============ -->
+  <dialog class="stay-modal" id="stayModal" aria-labelledby="stayModalTitle">
+    <div class="stay-modal__panel">
+      <button type="button" class="stay-modal__close" id="stayClose" aria-label="Fermer">&times;</button>
+      <div class="stay-modal__stage">
+        <div class="stay-modal__gallery" id="stayGallery"></div>
+        <div class="stay-modal__nav" id="stayNav" hidden>
+          <button type="button" class="stay-modal__arrow" id="stayPrev" aria-label="Photo précédente">&#8249;</button>
+          <span class="stay-modal__count" id="stayCount" aria-live="polite"></span>
+          <button type="button" class="stay-modal__arrow" id="stayNext" aria-label="Photo suivante">&#8250;</button>
+        </div>
+      </div>
+      <div class="stay-modal__body">
+        <h3 id="stayModalTitle"></h3>
+        <p id="stayModalDesc"></p>
+        <ul id="stayModalList" class="stay-modal__list" hidden></ul>
+      </div>
+    </div>
+  </dialog>
 
   <script src="script.js"></script>
 </body>

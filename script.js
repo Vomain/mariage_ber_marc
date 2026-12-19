@@ -46,7 +46,6 @@
       "place.date": "Samedi 10 juillet 2027",
       "place.venueLabel": "Lieu",
       "place.venue": "Domaine Le Mezo, Golfe du Morbihan, Bretagne Sud",
-      "place.address": "[Adresse exacte à confirmer] · à 10 min de Vannes",
       "place.timeLabel": "Arrivée",
       "place.time": "À partir de 15h00",
       "place.departLabel": "Retour",
@@ -77,6 +76,12 @@
       "stay.yurtsDesc": "10 yourtes de 4 personnes, 40 personnes.",
       "stay.note": "Important : merci de ne pas contacter directement le domaine pour la réservation. Toutes les demandes passent par le formulaire ci-dessous, et nous nous chargeons nous-mêmes de la répartition des hébergements.",
       "stay.cta": "Réserver un hébergement",
+      "stay.more": "Voir le détail →",
+      "stay.close": "Fermer",
+      "stay.prev": "Photo précédente",
+      "stay.next": "Photo suivante",
+      "stay.noPhoto": "Les photos arrivent bientôt.",
+      "stay.castleD1": "Au rez-de-chaussée, des espaces à partager : deux salons avec poêle à bois, une salle à manger, une grande cuisine et une bibliothèque.",
       "stay.hint": "L'ouverture des réservations pour la veille du mariage se fait 90 jours avant l'événement.",
 
       "venue.title": "Comment venir",
@@ -165,7 +170,6 @@
       "place.date": "Saturday 10 July 2027",
       "place.venueLabel": "Venue",
       "place.venue": "Domaine Le Mezo, Gulf of Morbihan, South Brittany",
-      "place.address": "[Exact address to be confirmed] · 10 min from Vannes",
       "place.timeLabel": "Arrival",
       "place.time": "From 3:00 pm",
       "place.departLabel": "Departure",
@@ -196,6 +200,12 @@
       "stay.yurtsDesc": "10 yurts of 4 people, 40 people.",
       "stay.note": "Important: please do not contact the venue directly for bookings. All requests go through the form below, and we handle the room assignments ourselves.",
       "stay.cta": "Book accommodation",
+      "stay.more": "See details →",
+      "stay.close": "Close",
+      "stay.prev": "Previous photo",
+      "stay.next": "Next photo",
+      "stay.noPhoto": "Photos coming soon.",
+      "stay.castleD1": "On the ground floor, shared spaces: two lounges with wood-burning stoves, a dining room, a large kitchen and a library.",
       "stay.hint": "Bookings for the night before the wedding open 90 days before the event.",
 
       "venue.title": "Getting there",
@@ -368,11 +378,95 @@
     if (p && p.catch) p.catch(function () {});
   }
 
+  /* ---------- accommodation: detail window with photos ---------- */
+  // Add more photos to a type by listing them here (files go in img/).
+  var STAY = {
+    castle: { title: "stay.castle", desc: "stay.castleDesc", details: ["stay.castleD1"],
+      photos: [{ src: "img/chambre.jpg", alt: "Une chambre du château." }] },
+    farms:  { title: "stay.farms", desc: "stay.farmsDesc", details: [],
+      photos: [{ src: "img/farmhouse.jpg", alt: "Une des farm houses du domaine." }] },
+    lofts:  { title: "stay.lofts", desc: "stay.loftsDesc", details: [],
+      photos: [{ src: "img/lofts.jpg", alt: "Un des lofts du domaine." }] },
+    yurts:  { title: "stay.yurts", desc: "stay.yurtsDesc", details: [], photos: [] }
+  };
+
+  function initStayModal() {
+    var modal = document.getElementById("stayModal");
+    if (!modal || typeof modal.showModal !== "function") return;
+    var gallery = document.getElementById("stayGallery");
+    var nav = document.getElementById("stayNav");
+    var count = document.getElementById("stayCount");
+    var list = document.getElementById("stayModalList");
+    var closeBtn = document.getElementById("stayClose");
+    var prev = document.getElementById("stayPrev");
+    var next = document.getElementById("stayNext");
+
+    function dict() { return I18N[document.documentElement.lang] || I18N.fr; }
+
+    function updateCount() {
+      var n = gallery.querySelectorAll("img").length;
+      if (n < 2) return;
+      var i = Math.round(gallery.scrollLeft / Math.max(gallery.clientWidth, 1)) + 1;
+      count.textContent = Math.min(i, n) + " / " + n;
+    }
+
+    function open(id) {
+      var s = STAY[id];
+      if (!s) return;
+      var d = dict();
+      document.getElementById("stayModalTitle").innerHTML = d[s.title];
+      document.getElementById("stayModalDesc").innerHTML = d[s.desc];
+      list.innerHTML = "";
+      s.details.forEach(function (k) {
+        var li = document.createElement("li");
+        li.innerHTML = d[k];
+        list.appendChild(li);
+      });
+      list.hidden = s.details.length === 0;
+
+      gallery.innerHTML = "";
+      gallery.scrollLeft = 0;
+      if (s.photos.length) {
+        s.photos.forEach(function (ph) {
+          var img = document.createElement("img");
+          img.src = ph.src;
+          img.alt = ph.alt;
+          gallery.appendChild(img);
+        });
+      } else {
+        var empty = document.createElement("div");
+        empty.className = "stay-modal__empty";
+        empty.textContent = d["stay.noPhoto"];
+        gallery.appendChild(empty);
+      }
+      nav.hidden = s.photos.length < 2;
+      updateCount();
+
+      closeBtn.setAttribute("aria-label", d["stay.close"]);
+      prev.setAttribute("aria-label", d["stay.prev"]);
+      next.setAttribute("aria-label", d["stay.next"]);
+      document.body.classList.add("modal-open");
+      modal.showModal();
+    }
+
+    document.querySelectorAll("[data-stay]").forEach(function (btn) {
+      btn.addEventListener("click", function () { open(btn.getAttribute("data-stay")); });
+    });
+    closeBtn.addEventListener("click", function () { modal.close(); });
+    // a click on the dark area around the window closes it
+    modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
+    modal.addEventListener("close", function () { document.body.classList.remove("modal-open"); });
+    prev.addEventListener("click", function () { gallery.scrollBy({ left: -gallery.clientWidth, behavior: "smooth" }); });
+    next.addEventListener("click", function () { gallery.scrollBy({ left: gallery.clientWidth, behavior: "smooth" }); });
+    gallery.addEventListener("scroll", updateCount);
+  }
+
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initLang();
     initCountdown();
     initCopyIban();
     initHeroVideo();
+    initStayModal();
   });
 })();
