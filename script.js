@@ -370,12 +370,30 @@
   /* ---------- hero video: lighter portrait file on phones ---------- */
   function initHeroVideo() {
     var v = document.querySelector(".hero__video");
-    if (!v || !window.matchMedia("(max-width: 768px)").matches) return;
-    v.poster = "img/hero-poster-mobile.jpg";
-    v.src = "media/hero-mobile.mp4";
-    v.load();
-    var p = v.play();
-    if (p && p.catch) p.catch(function () {});
+    if (!v) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    if (window.matchMedia("(max-width: 768px)").matches) {
+      v.poster = "img/hero-poster-mobile.jpg";
+      v.src = "media/hero-mobile.mp4";
+      v.load();
+    }
+    // Some browsers (low power mode, data saver) refuse autoplay: retry on the first touch, click or scroll.
+    function start() {
+      var p = v.play();
+      if (p && p.catch) {
+        p.catch(function () {
+          var evs = ["touchstart", "click", "scroll", "keydown"];
+          function retry() {
+            evs.forEach(function (e) { window.removeEventListener(e, retry, true); });
+            var q = v.play();
+            if (q && q.catch) q.catch(function () {});
+          }
+          evs.forEach(function (e) { window.addEventListener(e, retry, { capture: true, passive: true }); });
+        });
+      }
+    }
+    start();
   }
 
   /* ---------- accommodation: detail window with photos ---------- */
