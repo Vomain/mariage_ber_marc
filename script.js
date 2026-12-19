@@ -26,8 +26,8 @@
 
       "hero.eyebrow": "Nous nous marions",
       "hero.date": "10 juillet 2027",
-      "hero.place": "Domaine Le Mezo, Golfe du Morbihan",
-      "hero.cta": "Répondre à l'invitation",
+      "hero.venue": "Domaine Le Mezo",
+      "hero.region": "Golfe du Morbihan",
 
       "countdown.days": "jours",
       "countdown.hours": "heures",
@@ -150,8 +150,8 @@
 
       "hero.eyebrow": "We're getting married",
       "hero.date": "10 July 2027",
-      "hero.place": "Domaine Le Mezo, Gulf of Morbihan",
-      "hero.cta": "Reply to the invitation",
+      "hero.venue": "Domaine Le Mezo",
+      "hero.region": "Gulf of Morbihan",
 
       "countdown.days": "days",
       "countdown.hours": "hours",
