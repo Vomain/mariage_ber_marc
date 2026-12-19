@@ -399,12 +399,8 @@ body.modal-open { overflow: hidden; }
   font-style: italic;
   background: repeating-linear-gradient(45deg, #f7f1e8, #f7f1e8 12px, #f1eadf 12px, #f1eadf 24px);
 }
-.stay-modal__body { padding: 22px 26px 28px; }
+.stay-modal__body { padding: 18px 26px 22px; }
 .stay-modal__body h3 { font-size: 1.6rem; }
-.stay-modal__body p { color: var(--muted); }
-.stay-modal__list { margin: 1rem 0 0; padding-left: 1.2rem; color: var(--ink); }
-.stay-modal__list[hidden] { display: none; }
-.stay-modal__list li { margin-bottom: .4rem; }
 
 /* ---------- map card ---------- */
 .mapcard {

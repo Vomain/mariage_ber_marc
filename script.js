@@ -81,7 +81,6 @@
       "stay.prev": "Photo précédente",
       "stay.next": "Photo suivante",
       "stay.noPhoto": "Les photos arrivent bientôt.",
-      "stay.castleD1": "Au rez-de-chaussée, des espaces à partager : deux salons avec poêle à bois, une salle à manger, une grande cuisine et une bibliothèque.",
       "stay.hint": "L'ouverture des réservations pour la veille du mariage se fait 90 jours avant l'événement.",
 
       "venue.title": "Comment venir",
@@ -208,7 +207,6 @@
       "stay.prev": "Previous photo",
       "stay.next": "Next photo",
       "stay.noPhoto": "Photos coming soon.",
-      "stay.castleD1": "On the ground floor, shared spaces: two lounges with wood-burning stoves, a dining room, a large kitchen and a library.",
       "stay.hint": "Bookings for the night before the wedding open 90 days before the event.",
 
       "venue.title": "Getting there",
@@ -387,24 +385,20 @@
   /* ---------- accommodation: detail window with photos ---------- */
   // Up to 4 photos per type are shown in a grid (files go in img/stay/).
   var STAY = {
-    castle: { title: "stay.castle", desc: "stay.castleDesc", details: ["stay.castleD1"],
-      photos: [
+    castle: { title: "stay.castle", photos: [
         { src: "img/stay/chateau-1-suite.jpg", alt: "Une suite du château, aux tons bleu-gris." },
         { src: "img/stay/chateau-2-salon.jpg", alt: "Un salon du château." },
         { src: "img/stay/chateau-3-salle-a-manger.jpg", alt: "La salle à manger du château, avec sa fresque de poissons." },
         { src: "img/stay/chateau-4-chambre.jpg", alt: "Une chambre du château, au papier peint de grenadiers." }
       ] },
-    farms:  { title: "stay.farms", desc: "stay.farmsDesc", details: [],
-      photos: [
+    farms:  { title: "stay.farms", photos: [
         { src: "img/stay/farms-1-terrasse.jpg", alt: "La terrasse et le jardin d'une farm house, en pierre." },
         { src: "img/stay/farms-2-salon.jpg", alt: "Le salon d'une farm house." },
         { src: "img/stay/farms-3-cuisine.jpg", alt: "La cuisine d'une farm house, avec sa grande porte-fenêtre." },
         { src: "img/stay/farms-4-chambre.jpg", alt: "Une chambre d'une farm house." }
       ] },
-    lofts:  { title: "stay.lofts", desc: "stay.loftsDesc", details: [],
-      photos: [{ src: "img/lofts.jpg", alt: "Un des lofts du domaine." }] },
-    yurts:  { title: "stay.yurts", desc: "stay.yurtsDesc", details: [],
-      photos: [
+    lofts:  { title: "stay.lofts", photos: [{ src: "img/lofts.jpg", alt: "Un des lofts du domaine." }] },
+    yurts:  { title: "stay.yurts", photos: [
         { src: "img/stay/yourtes-1-exterieur.jpg", alt: "Une yourte du domaine vue de l'extérieur, avec son toit vitré." },
         { src: "img/stay/yourtes-2-chambre.jpg", alt: "La chambre d'une yourte, avec deux lits." },
         { src: "img/stay/yourtes-3-salon.jpg", alt: "L'intérieur d'une yourte, en bois et toile." },
@@ -416,7 +410,6 @@
     var modal = document.getElementById("stayModal");
     if (!modal || typeof modal.showModal !== "function") return;
     var gallery = document.getElementById("stayGallery");
-    var list = document.getElementById("stayModalList");
     var closeBtn = document.getElementById("stayClose");
 
     function dict() { return I18N[document.documentElement.lang] || I18N.fr; }
@@ -426,14 +419,6 @@
       if (!s) return;
       var d = dict();
       document.getElementById("stayModalTitle").innerHTML = d[s.title];
-      document.getElementById("stayModalDesc").innerHTML = d[s.desc];
-      list.innerHTML = "";
-      s.details.forEach(function (k) {
-        var li = document.createElement("li");
-        li.innerHTML = d[k];
-        list.appendChild(li);
-      });
-      list.hidden = s.details.length === 0;
 
       gallery.innerHTML = "";
       var photos = s.photos.slice(0, 4);
