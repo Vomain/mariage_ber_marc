@@ -1,14 +1,15 @@
 /* =========================================================
    Bérénice & Marc — mariage 2027
-   Palette: soft butter yellow (the moka pot illustration) on warm white.
-     butter   #EED47D   main theme colour
+   Palette taken from the faire-part:
+     butter   #EED47D   main theme colour (the moka pot)
      butter-lt#F7E9B0   pale wash
      butter-dk#D8B94A   deeper yellow for rules and icons
      cream    #FFFDF5   page
      tint     #FBF4D9   alternate sections
-     olive    #4A4126   headings, footer (warm dark neutral)
-     ink      #3A3524   body text
-     amber    #8A6A0E   links and small accents (readable on cream)
+     navy     #1E3A6E   headings, footer (the blue of the lettering)
+     blue     #2F5AA6   buttons, links, small accents
+     sky      #8AA9C8   pale blue of the line drawings
+     ink      #2E3342   body text
    ========================================================= */
 
 :root {
@@ -20,13 +21,14 @@
   --butter-dk: #d8b94a;
   --gold:    #d8b94a;
   --blush:   #f7e9b0;
-  --slate:   #5a4d1e;   /* buttons */
-  --navy:    #4a4126;   /* headings */
-  --ink:     #3a3524;   /* body text */
-  --muted:   #7b7358;
-  --blue:    #8a6a0e;   /* small caps labels */
+  --slate:   #2a4a86;   /* buttons */
+  --navy:    #1e3a6e;   /* headings, footer */
+  --ink:     #2e3342;   /* body text */
+  --muted:   #6b6f80;
+  --blue:    #3d62a8;   /* small caps labels */
+  --sky:     #8aa9c8;   /* pale blue of the drawings */
   --line:    #ece1b8;
-  --amber:   #8a6a0e;
+  --amber:   #2f5aa6;   /* links and small accents (blue) */
 
   --serif: "Cormorant Garamond", Georgia, serif;
   --script: "WindSong", "Cormorant Garamond", Georgia, cursive;
@@ -90,7 +92,7 @@ em { font-style: italic; }
   cursor: pointer;
   transition: background .2s ease, color .2s ease, border-color .2s ease;
 }
-.btn:hover { background: var(--amber); border-color: var(--amber); text-decoration: none; color: #fff; }
+.btn:hover { background: var(--butter); border-color: var(--butter-dk); text-decoration: none; color: var(--navy); }
 .btn--small { padding: 8px 16px; font-size: .78rem; }
 .btn--ghost { background: transparent; color: var(--navy); }
 .btn--ghost:hover { background: var(--navy); color: var(--paper); border-color: var(--navy); }
@@ -176,7 +178,7 @@ em { font-style: italic; }
   inset: 0;
   /* darken edges, lift the middle slightly */
   background:
-    radial-gradient(ellipse at 50% 46%, rgba(255,251,238,.72) 0%, rgba(255,251,238,.34) 34%, rgba(74,65,38,.30) 100%);
+    radial-gradient(ellipse at 50% 46%, rgba(255,251,238,.72) 0%, rgba(255,251,238,.34) 34%, rgba(30,58,110,.28) 100%);
 }
 /* faint grain to echo the watercolour paper */
 .hero__bg::after {
@@ -195,7 +197,7 @@ em { font-style: italic; }
   padding: 40px 34px 44px;
   border-radius: 4px;
   background: linear-gradient(180deg, rgba(255,252,242,.86) 0%, rgba(255,252,242,.94) 100%);
-  box-shadow: 0 22px 60px rgba(74,65,38,.16);
+  box-shadow: 0 22px 60px rgba(30,58,110,.16);
   backdrop-filter: blur(3px);
 }
 .hero__names {
@@ -256,7 +258,7 @@ em { font-style: italic; }
 .section--accent h2, .section--accent .lead { color: var(--navy); }
 .section--accent .btn { background: var(--navy); border-color: var(--navy); color: #fffaf0; }
 .section--accent .btn:hover { background: #fffdf5; border-color: #fffdf5; color: var(--navy); }
-.section--accent .hint { color: #6b5f2e; }
+.section--accent .hint { color: #3d4a6b; }
 .section--accent a:not(.btn) { color: var(--navy); text-decoration: underline; }
 
 /* ---------- split ---------- */
@@ -296,7 +298,7 @@ em { font-style: italic; }
 .timeline__item:last-child, .timeline__item:has(+ .timeline__day) { padding-bottom: 0; }
 /* the connecting line runs from the previous icon to this one, only between two steps of the same day */
 .timeline__item + .timeline__item::before { content: ""; position: absolute; left: 20px; top: -16px; height: 16px; width: 2px; background: var(--butter); }
-.timeline__icon { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: var(--cream); border: 1.5px solid var(--butter-dk); color: var(--navy); }
+.timeline__icon { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: var(--cream); border: 1.5px solid var(--sky); color: var(--navy); }
 .timeline__icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .timeline__content { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; min-width: 0; }
 .timeline__time { font-family: var(--serif); font-size: .95rem; font-weight: 600; color: var(--navy); background: rgba(238,212,125,.45); border-radius: 6px; padding: 1px 9px; white-space: nowrap; }
@@ -320,7 +322,7 @@ em { font-style: italic; }
   padding: 24px 22px;
   transition: transform .18s ease, box-shadow .18s ease;
 }
-.card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(74,65,38,.10); }
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(30,58,110,.10); }
 .card h3 { margin-bottom: .35em; }
 .card p { margin: 0; font-size: .95rem; color: var(--muted); }
 .cards--visit .card { border-top: 3px solid var(--gold); }
@@ -523,11 +525,12 @@ body.modal-open { overflow: hidden; }
 .faq details p { color: var(--muted); padding: 0 30px 10px 0; margin: 0; }
 
 /* ---------- footer ---------- */
-.footer { background: var(--navy); color: #e6dcb8; padding: 56px 0; }
+.footer { background: var(--navy); color: #f1e9c8; padding: 56px 0; }
 .footer__names { font-family: var(--serif); font-size: 1.5rem; color: #fffaf0; margin-bottom: .2em; }
 .footer__date { font-size: .9rem; letter-spacing: .06em; margin-bottom: 1.2rem; }
 .footer__tagline { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: #f3e9c6; margin-bottom: 1.4rem; }
-.footer__note { font-size: .82rem; color: #b9ad82; margin: 0; }
+.footer__note { font-size: .82rem; color: #c3cde4; margin: 0; }
+.footer a { color: var(--butter); text-decoration: underline; }
 
 /* ---------- photo figures ---------- */
 .figure { margin: 0; }
@@ -537,7 +540,7 @@ body.modal-open { overflow: hidden; }
   height: auto;
   border-radius: var(--radius);
   border: 1px solid rgba(138,106,14,.18);
-  box-shadow: 0 14px 40px rgba(74,65,38,.13);
+  box-shadow: 0 14px 40px rgba(30,58,110,.13);
 }
 .figure figcaption {
   margin-top: 10px;
@@ -572,3 +575,48 @@ body.modal-open { overflow: hidden; }
 
 /* sections aligned to the left edge, with a readable line length */
 #venir .mapcard, #venir .access, #contact .lead { max-width: 720px; }
+
+
+/* ---------- faire-part illustrations ---------- */
+.deco { position: absolute; pointer-events: none; user-select: none; height: auto; }
+.section--accent { position: relative; overflow: hidden; }
+.deco--branch-l { top: -8px; left: -6px; width: clamp(70px, 14vw, 170px); }
+.deco--branch-r { top: 10px; right: -4px; width: clamp(46px, 9vw, 110px); }
+.deco--branch-bl { bottom: -6px; left: 4%; width: clamp(60px, 11vw, 140px); }
+
+/* title + text on the left, a drawing on the right */
+.section-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 40px; align-items: end; margin-bottom: 2rem; }
+.section-head > div > :last-child { margin-bottom: 0; }
+.section-head__art { display: block; height: auto; max-width: 100%; opacity: .95; }
+.section-head__art--house { width: min(300px, 38vw); }
+.section-head__art--door  { width: min(210px, 30vw); }
+.section-head__art--boat  { width: min(190px, 26vw); }
+@media (max-width: 640px) {
+  .section-head { grid-template-columns: 1fr; }
+  .section-head__art { justify-self: center; margin-top: 8px; }
+  .section-head__art--house { width: 62%; }
+  .section-head__art--door, .section-head__art--boat { width: 42%; }
+}
+
+/* small travel drawings above the gift pot */
+.travel-icons { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 26px; margin: 1.8rem 0 2.4rem; }
+.travel-icons img { height: 62px; width: auto; }
+.travel-icons img.is-wide { height: 56px; }
+@media (max-width: 520px) { .travel-icons { gap: 12px 18px; } .travel-icons img { height: 48px; } }
+
+/* tiny sprouts behind the FAQ, kept to the sides so they never run through the questions */
+#faq { position: relative; overflow: hidden; }
+#faq::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url(img/faire-part/motif-pousses.webp) center top / 1000px auto repeat;
+  opacity: .5;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 16%, transparent 32%, transparent 68%, #000 84%, #000 100%);
+          mask-image: linear-gradient(90deg, #000 0, #000 16%, transparent 32%, transparent 68%, #000 84%, #000 100%);
+}
+#faq > .wrap { position: relative; }
+@media (max-width: 900px) {
+  #faq::before { opacity: .16; -webkit-mask-image: none; mask-image: none; background-size: 760px auto; }
+}
+
+/* hand-lettered names in the footer */
+.footer__names img { display: block; width: 150px; height: auto; margin: 0 auto 6px; }

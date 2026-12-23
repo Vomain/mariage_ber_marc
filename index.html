@@ -62,6 +62,9 @@
 
   <!-- ============ RSVP ============ -->
   <section class="section section--accent" id="rsvp">
+    <img class="deco deco--branch-l" src="img/faire-part/branches-g.webp" width="547" height="714" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img class="deco deco--branch-r" src="img/faire-part/branches-d.webp" width="307" height="445" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img class="deco deco--branch-bl" src="img/faire-part/branches-bas-d.webp" width="527" height="290" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <div class="wrap wrap--narrow center">
       <h2 data-i18n="rsvp.title">Serez-vous là ?</h2>
       <p class="lead" data-i18n="rsvp.lead">Merci de nous confirmer votre présence avant le 14 février 2027.</p>
@@ -127,8 +130,13 @@
   <!-- ============ DORMIR ============ -->
   <section class="section" id="dormir">
     <div class="wrap">
-      <h2 data-i18n="stay.title">Où dormir</h2>
-      <p class="lead" data-i18n="stay.intro">Des hébergements se trouvent sur place, au Domaine Le Mezo.</p>
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="stay.title">Où dormir</h2>
+          <p class="lead" data-i18n="stay.intro">Des hébergements se trouvent sur place, au Domaine Le Mezo.</p>
+        </div>
+        <img class="section-head__art section-head__art--house" src="img/faire-part/maison.webp" width="650" height="237" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      </div>
 
       <!-- Une carte par type d'hébergement : photo + texte, 4 en ligne (grand écran) ou 2 × 2 (petit écran). -->
       <div class="cards cards--stay">
@@ -208,17 +216,27 @@
   <!-- ============ CONTACT ============ -->
   <section class="section" id="contact">
     <div class="wrap">
-      <h2 data-i18n="contact.title">Une question ?</h2>
-      <p class="lead" data-i18n="contact.body">Écrivez-nous, nous vous répondrons avec plaisir.</p>
-      <p><a class="contact__mail" href="mailto:contact@marcetberenice.fr">contact@marcetberenice.fr</a></p>
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="contact.title">Une question ?</h2>
+          <p class="lead" data-i18n="contact.body">Écrivez-nous, nous vous répondrons avec plaisir.</p>
+          <p><a class="contact__mail" href="mailto:contact@marcetberenice.fr">contact@marcetberenice.fr</a></p>
+        </div>
+        <img class="section-head__art section-head__art--door" src="img/faire-part/porte.webp" width="527" height="481" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      </div>
     </div>
   </section>
 
   <!-- ============ VISITER ============ -->
   <section class="section" id="visiter">
     <div class="wrap">
-      <h2 data-i18n="visit.title">À visiter dans les environs</h2>
-      <p class="lead" data-i18n="visit.intro">Vous venez de loin ? Voici quelques idées pour profiter du Morbihan autour du mariage.</p>
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="visit.title">À visiter dans les environs</h2>
+          <p class="lead" data-i18n="visit.intro">Vous venez de loin ? Voici quelques idées pour profiter du Morbihan autour du mariage.</p>
+        </div>
+        <img class="section-head__art section-head__art--boat" src="img/faire-part/bateau.webp" width="494" height="579" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      </div>
 
       <!-- Carrousel : une photo par idée. Pour changer une photo, remplacer le fichier dans img/visit/ (voir README). -->
       <div class="carousel" id="visitCarousel">
@@ -275,6 +293,10 @@
       <h2 class="center" data-i18n="gifts.title">Liste de cadeaux</h2>
       <p class="lead center" data-i18n="gifts.intro">On a hâte de fêter ce moment avec vous ! Si vous souhaitez participer à notre cagnotte pour nos projets futurs, veuillez cliquer sur le lien ci-dessous.</p>
 
+      <div class="travel-icons" aria-hidden="true">
+        <img class="is-wide" src="img/faire-part/village.webp" width="560" height="411" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="" src="img/faire-part/elephant.webp" width="198" height="302" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="" src="img/faire-part/lanternes.webp" width="172" height="371" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="" src="img/faire-part/huiles.webp" width="93" height="166" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="" src="img/faire-part/batons.webp" width="176" height="186" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="is-wide" src="img/faire-part/livres.webp" width="171" height="115" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      </div>
+
       <div class="gift center">
         <h3 data-i18n="gifts.cagnotteOnline">Cagnotte en ligne</h3>
         <a class="btn" href="https://www.onparticipe.fr" target="_blank" rel="noopener" data-i18n="gifts.cta">Participer à la cagnotte</a>
@@ -320,7 +342,7 @@
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="wrap center">
-      <p class="footer__names">Bérénice &amp; Marc</p>
+      <p class="footer__names"><img src="img/faire-part/noms.webp" width="556" height="541" alt="Bérénice &amp; Marc" loading="lazy" decoding="async"></p>
       <p class="footer__date" data-i18n="footer.date">10 juillet 2027 · Domaine Le Mezo</p>
       <p class="footer__tagline" data-i18n="footer.tagline">Au plaisir de vous retrouver en Bretagne</p>
       <p class="footer__note" data-i18n="footer.note">Une question ? Écrivez-nous à <a href="mailto:contact@marcetberenice.fr">contact@marcetberenice.fr</a></p>
