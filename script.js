@@ -67,12 +67,16 @@
       "stay.intro": "Des hébergements se trouvent sur place, au Domaine Le Mezo.",
       "stay.lodges": "Les Lodges",
       "stay.lodgesDesc": "Lodges en bois au toit végétalisé, dans le parc, au bord des étangs.",
+      "stay.lodgesPrice": "<strong>220 €</strong> par chambre<small>2 personnes par chambre</small>",
       "stay.farms": "Les Farm Houses",
       "stay.farmsDesc": "7 maisons de 2 à 6 chambres, environ 84 personnes.",
+      "stay.farmsPrice": "<strong>180 €</strong> par chambre<small>2 personnes par chambre</small>",
       "stay.lofts": "Les Lofts",
       "stay.loftsDesc": "3 lofts, environ 38 personnes.",
+      "stay.loftsPrice": "<strong>75 €</strong> par lit",
       "stay.yurts": "Les Yourtes",
       "stay.yurtsDesc": "10 yourtes de 4 personnes, 40 personnes.",
+      "stay.yurtsPrice": "<strong>320 €</strong> par yourte<small>jusqu’à 4 personnes</small>",
       "stay.note": "<strong>Important :</strong> merci de ne pas contacter directement le domaine pour la réservation. Toutes les demandes passent par le formulaire ci-dessous, et nous nous chargeons nous-mêmes de la répartition des hébergements.",
       "stay.cta": "Choisir mon hébergement dans le formulaire",
       "stay.other": "Vous préférez ne pas dormir sur place ? Vous pouvez réserver un hôtel ou un Airbnb à proximité : Vannes et Auray sont les villes les plus proches.",
@@ -185,12 +189,16 @@
       "stay.intro": "Accommodation is available on site, at Domaine Le Mezo.",
       "stay.lodges": "The Lodges",
       "stay.lodgesDesc": "Wooden lodges with green roofs, in the park by the ponds.",
+      "stay.lodgesPrice": "<strong>€220</strong> per room<small>2 people per room</small>",
       "stay.farms": "The Farm Houses",
       "stay.farmsDesc": "7 houses of 2 to 6 rooms, about 84 people.",
+      "stay.farmsPrice": "<strong>€180</strong> per room<small>2 people per room</small>",
       "stay.lofts": "The Lofts",
       "stay.loftsDesc": "3 lofts, about 38 people.",
+      "stay.loftsPrice": "<strong>€75</strong> per bed",
       "stay.yurts": "The Yurts",
       "stay.yurtsDesc": "10 yurts of 4 people, 40 people.",
+      "stay.yurtsPrice": "<strong>€320</strong> per yurt<small>up to 4 people</small>",
       "stay.note": "<strong>Important:</strong> please do not contact the venue directly for bookings. All requests go through the form below, and we handle the room assignments ourselves.",
       "stay.cta": "Choose my accommodation in the form",
       "stay.other": "Prefer not to stay on site? You can book a hotel or an Airbnb nearby: Vannes and Auray are the closest towns.",
@@ -365,20 +373,20 @@
   /* ---------- accommodation: detail window with photos ---------- */
   // Up to 4 photos per type are shown in a grid (files go in img/stay/).
   var STAY = {
-    lodges: { title: "stay.lodges", photos: [
+    lodges: { title: "stay.lodges", price: "stay.lodgesPrice", photos: [
         { src: "img/stay/lodges.webp", alt: "Terrasse en bois d'un lodge, fauteuils en rotin face à la forêt." },
         { src: "img/stay/lodges-salon.webp", alt: "Le salon d'un lodge : fauteuil, poêle à bois et plantes." },
         { src: "img/stay/lodges-bain.webp", alt: "Le bain nordique en bois au milieu de la forêt." },
         { src: "img/stay/lodges-exterieur.webp", alt: "Un lodge en bois sombre sur sa butte, entouré de pins et de chênes." }
       ] },
-    farms:  { title: "stay.farms", photos: [
+    farms:  { title: "stay.farms", price: "stay.farmsPrice", photos: [
         { src: "img/stay/card-farms.webp", alt: "Les farm houses : façades en pierre et jardin fleuri." },
         { src: "img/stay/farms-interieur.webp", alt: "L'intérieur d'une farm house : table dressée, poêle à bois et porte-fenêtre." },
         { src: "img/stay/farms-chambre.webp", alt: "Une chambre d'une farm house : papier peint nénuphars et armoire en cannage." },
         { src: "img/stay/farms-salle-de-bain.webp", alt: "La salle de bain d'une farm house : double vasque et carrelage en zellige." }
       ] },
-    lofts:  { title: "stay.lofts", photos: [{ src: "img/lofts.jpg", alt: "Un des lofts du domaine." }] },
-    yurts:  { title: "stay.yurts", photos: [
+    lofts:  { title: "stay.lofts", price: "stay.loftsPrice", photos: [{ src: "img/lofts.jpg", alt: "Un des lofts du domaine." }] },
+    yurts:  { title: "stay.yurts", price: "stay.yurtsPrice", photos: [
         { src: "img/stay/yourtes-1-exterieur.jpg", alt: "Une yourte du domaine vue de l'extérieur, avec son toit vitré." },
         { src: "img/stay/yourtes-2-chambre.jpg", alt: "La chambre d'une yourte, avec deux lits." },
         { src: "img/stay/yourtes-3-salon.jpg", alt: "L'intérieur d'une yourte, en bois et toile." },
@@ -399,6 +407,8 @@
       if (!s) return;
       var d = dict();
       document.getElementById("stayModalTitle").innerHTML = d[s.title];
+      var priceEl = document.getElementById("stayModalPrice");
+      if (priceEl) priceEl.innerHTML = d[s.price] || "";
 
       gallery.innerHTML = "";
       var photos = s.photos.slice(0, 4);
