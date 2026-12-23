@@ -546,12 +546,13 @@ body.modal-open { overflow: hidden; }
 .section-head__art { display: block; height: auto; max-width: 100%; opacity: .95; }
 .section-head__art--house { width: min(300px, 38vw); }
 .section-head__art--door  { width: min(210px, 30vw); }
-.section-head__art--boat  { width: min(190px, 26vw); }
+.section-head__art--boat  { width: min(120px, 18vw); }
 @media (max-width: 640px) {
   .section-head { grid-template-columns: 1fr; }
   .section-head__art { justify-self: center; margin-top: 8px; }
   .section-head__art--house { width: 62%; }
-  .section-head__art--door, .section-head__art--boat { width: 42%; }
+  .section-head__art--door { width: 42%; }
+  .section-head__art--boat { width: 28%; }
 }
 
 /* small travel drawings above the gift pot */
