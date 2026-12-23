@@ -599,3 +599,6 @@ body.modal-open { overflow: hidden; }
 .footer__names img { display: block; width: 150px; height: auto; margin: 0 auto 6px; }
 
 @media (max-width: 380px) { .a-huiles { display: none; } }
+
+.callout .dress ul { margin: 4px 0 12px; padding-left: 1.2em; }
+.callout .dress li { margin: 3px 0; }

@@ -63,7 +63,7 @@
       "programme.d2": "Dimanche 11 juillet",
 
       "dress.title": "Tenues et activités",
-      "dress.body": "Élégant et confortable.<br>Pensez à un maillot et de la crème solaire selon la météo.<br>Pour le brunch du lendemain : <strong>tenue blanche</strong>.<br>Autres activités : piscine, pétanque, mölkky.",
+      "dress.body": "<strong>Tenues</strong><ul><li>Pour la cérémonie le samedi : <strong>tenue élégante</strong></li><li>Pour le brunch du dimanche : <strong>tenue blanche</strong></li></ul><strong>Activités</strong><ul><li>Pour les activités sportives possibles (tennis, volley, piscine) : tenue adaptée</li><li>Bonus : si vous voulez profiter des activités sportives du domaine (tennis, volley, piscine), n’oubliez pas d’apporter votre maillot et une paire de baskets.</li></ul>",
 
       "stay.title": "Où dormir",
       "stay.intro": "Des hébergements se trouvent sur place, au Domaine Le Mezo.",
@@ -186,7 +186,7 @@
       "programme.d2": "Sunday 11 July",
 
       "dress.title": "Outfits &amp; activities",
-      "dress.body": "Elegant and comfortable.<br>Bring a swimsuit and sunscreen, depending on the weather.<br>For the next-day brunch: <strong>all white</strong>.<br>Other activities: swimming pool, pétanque, mölkky.",
+      "dress.body": "<strong>Outfits</strong><ul><li>For the ceremony on Saturday: <strong>elegant attire</strong></li><li>For the Sunday brunch: <strong>all white</strong></li></ul><strong>Activities</strong><ul><li>For the possible sports activities (tennis, volleyball, swimming pool): suitable clothing</li><li>Bonus: if you want to enjoy the sports activities at the domain (tennis, volleyball, swimming pool), remember to bring your swimsuit and a pair of sneakers.</li></ul>",
 
       "stay.title": "Where to stay",
       "stay.intro": "Accommodation is available on site, at Domaine Le Mezo.",
