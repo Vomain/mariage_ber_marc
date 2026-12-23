@@ -131,7 +131,6 @@
       "footer.date": "10 juillet 2027 · Domaine Le Mezo",
       "footer.tagline": "Au plaisir de vous retrouver en Bretagne",
       "footer.note": "Une question ? Écrivez-nous à <a href=\"mailto:contact@marcetberenice.fr\">contact@marcetberenice.fr</a>",
-      "footer.credit": "Un grand merci à Élise pour les illustrations et à Thibault pour le site.",
       "contact.title": "Une question ?",
       "contact.body": "Écrivez-nous, nous vous répondrons avec plaisir.",
       "lang.next": "EN"
@@ -255,7 +254,6 @@
       "footer.date": "10 July 2027 · Domaine Le Mezo",
       "footer.tagline": "Looking forward to seeing you in Brittany",
       "footer.note": "Any questions? Write to us at <a href=\"mailto:contact@marcetberenice.fr\">contact@marcetberenice.fr</a>",
-      "footer.credit": "Many thanks to Élise for the illustrations and to Thibault for the website.",
       "contact.title": "Any questions?",
       "contact.body": "Write to us, we will be happy to answer.",
       "lang.next": "FR"
@@ -523,6 +521,17 @@
     });
   }
 
+  /* ---------- hauteur de la barre du haut, pour que les liens d'ancre s'arrêtent juste dessous ---------- */
+  function initNavHeight() {
+    var nav = document.getElementById("nav");
+    if (!nav) return;
+    function set() { document.documentElement.style.setProperty("--nav-h", nav.getBoundingClientRect().height + "px"); }
+    set();
+    window.addEventListener("resize", set);
+    window.addEventListener("load", set);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
+  }
+
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initLang();
@@ -532,5 +541,6 @@
     initVisitCarousel();
     initFerns();
     initNavMenu();
+    initNavHeight();
   });
 })();
