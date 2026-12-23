@@ -67,7 +67,7 @@
       "dress.body": "Pour le brunch du lendemain : <strong>tenue blanche</strong>. Pour le reste, élégant et confortable — et pensez à un maillot et de la crème solaire selon la météo. Possibilité de faire du sport : volley, tennis, pétanque, molki…",
 
       "stay.title": "Où dormir",
-      "stay.intro": "Tout l'hébergement se trouve sur place, au Domaine Le Mezo — des lodges aux yourtes. Les réservations et la répartition sont gérées par les mariés.",
+      "stay.intro": "Des hébergements se trouvent sur place, au Domaine Le Mezo.",
       "stay.lodges": "Les Lodges",
       "stay.lodgesDesc": "Lodges en bois au toit végétalisé, dans le parc, au bord des étangs.",
       "stay.farms": "Les Farm Houses",
@@ -193,7 +193,7 @@
       "dress.body": "For the next-day brunch: <strong>all white</strong>. Otherwise, elegant and comfortable — and bring a swimsuit and sunscreen depending on the weather. You can also play sports: volleyball, tennis, pétanque, molki…",
 
       "stay.title": "Where to stay",
-      "stay.intro": "All accommodation is on site at Domaine Le Mezo — from the lodges to the yurts. Bookings and room assignments are handled by the couple.",
+      "stay.intro": "Accommodation is available on site, at Domaine Le Mezo.",
       "stay.lodges": "The Lodges",
       "stay.lodgesDesc": "Wooden lodges with green roofs, in the park by the ponds.",
       "stay.farms": "The Farm Houses",
