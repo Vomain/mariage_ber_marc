@@ -69,7 +69,59 @@
       <h2 data-i18n="rsvp.title">Serez-vous là ?</h2>
       <p class="lead" data-i18n="rsvp.lead">Merci de nous confirmer votre présence avant le <strong>14 février 2027</strong>.</p>
       <p class="lead" data-i18n="rsvp.stay">Vous pourrez également y choisir votre hébergement (plus d’informations dans la section <a href="#dormir">découvrir les hébergements</a>).</p>
-      <a class="btn" href="https://google.fr" target="_blank" rel="noopener" data-i18n="rsvp.cta">Remplir le formulaire</a>
+
+      <!-- Formulaire RSVP (version d'essai : rien n'est encore envoyé). Textes FR/EN : voir rsvp.js -->
+      <form id="form" class="rsvpform" novalidate>
+        <p class="rsvpform__test" data-t="test">Version d'essai : aucune réponse n'est encore envoyée.</p>
+
+        <fieldset class="rsvpform__card rsvpform__choice">
+          <legend class="sr-only" data-t="legend">Votre réponse</legend>
+          <label><input type="radio" name="venue" value="oui" /> <span data-t="yes">Oui, avec joie</span></label>
+          <label><input type="radio" name="venue" value="non" /> <span data-t="no">Non, hélas</span></label>
+        </fieldset>
+
+        <div id="details" hidden>
+          <div class="rsvpform__card">
+            <label class="field"><span data-t="email">Votre adresse e-mail</span><input type="email" id="email" autocomplete="email" maxlength="120" /></label>
+            <label class="field"><span data-t="phone">Votre numéro de téléphone (facultatif)</span><input type="tel" id="phone" autocomplete="tel" maxlength="30" /></label>
+          </div>
+
+          <div id="people"></div>
+
+          <div class="rsvpform__add" data-coming>
+            <button type="button" class="btn btn--ghost" data-add="adult" data-t="addAdult">+ Ajouter un adulte</button>
+            <button type="button" class="btn btn--ghost" data-add="child" data-t="addChild">+ Ajouter un enfant</button>
+          </div>
+
+          <div class="rsvpform__card">
+            <label class="check" id="sitter" data-coming hidden><input type="checkbox" /> <span data-t="sitter">Nous aurons besoin de la baby-sitter</span></label>
+            <div data-coming>
+              <label class="field"><span data-t="lodging">Hébergement</span>
+                <select>
+                  <option data-t="lodgingNone">Je me loge ailleurs</option>
+                  <option data-t="lodges">Les Lodges</option>
+                  <option data-t="farms">Les Farm Houses</option>
+                  <option data-t="lofts">Les Lofts</option>
+                  <option data-t="yurts">Les Yourtes</option>
+                </select>
+              </label>
+              <p class="rsvpform__more"><a href="#dormir" data-t="lodgingMore">Voir le détail des hébergements →</a></p>
+            </div>
+            <label class="field"><span data-t="message">Un petit mot</span><textarea rows="3" maxlength="1000"></textarea></label>
+            <p class="rsvpform__small" data-t="privacy">Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.</p>
+          </div>
+
+          <p class="rsvpform__error" id="error" role="alert"></p>
+          <button type="submit" class="btn rsvpform__send" data-t="send">Envoyer ma réponse</button>
+        </div>
+      </form>
+
+      <div class="rsvpform__card rsvpform__done" id="done" hidden tabindex="-1">
+        <h3 id="doneTitle"></h3>
+        <p id="doneNames"></p>
+        <p class="rsvpform__small" data-t="doneNote">Essai terminé : rien n'a été envoyé.</p>
+        <button type="button" class="btn btn--ghost" id="again" data-t="again">Modifier</button>
+      </div>
     </div>
   </section>
 
@@ -344,6 +396,40 @@
     </div>
   </dialog>
 
+  <template id="person">
+    <fieldset class="rsvpform__card person">
+      <legend class="sr-only" data-t="guest">Invité</legend>
+      <h3></h3>
+      <label class="field"><span data-t="name">Prénom et nom</span><input type="text" class="name" maxlength="80" /></label>
+      <div data-child>
+        <p class="rsvpform__small" data-coming data-t="sitterInfo">Nous prévoyons une baby-sitter sur place.</p>
+        <label class="field"><span data-t="age">Âge</span><input type="number" min="0" max="17" inputmode="numeric" /></label>
+      </div>
+      <div data-coming>
+        <p class="rsvpform__small" data-t="presentAt">Présent(e) à :</p>
+        <div class="moments">
+          <label class="check"><input type="checkbox" checked /> <span data-t="ceremony">Cérémonie</span></label>
+          <label class="check"><input type="checkbox" checked /> <span data-t="cocktail">Cocktail</span></label>
+          <label class="check"><input type="checkbox" checked /> <span data-t="dinner">Dîner &amp; soirée</span></label>
+          <label class="check"><input type="checkbox" checked /> <span data-t="brunch">Brunch</span></label>
+        </div>
+        <label class="field"><span data-t="diet">Régime alimentaire</span>
+          <select>
+            <option data-t="dietNone">Pas de régime particulier</option>
+            <option data-t="vegetarian">Végétarien</option>
+            <option data-t="vegan">Végan</option>
+            <option data-t="noPork">Sans porc</option>
+            <option data-t="glutenFree">Sans gluten</option>
+            <option data-t="dietOther">Autre (précisez)</option>
+          </select>
+        </label>
+        <label class="field"><span data-t="allergies">Allergies ou précisions</span><input type="text" maxlength="200" /></label>
+      </div>
+      <button type="button" class="person__remove" data-t="remove">Retirer</button>
+    </fieldset>
+  </template>
+
   <script src="script.js"></script>
+  <script src="rsvp.js"></script>
 </body>
 </html>

@@ -276,6 +276,7 @@
     }
 
     try { localStorage.setItem("wedding-lang", lang); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("langchange", { detail: lang }));
   }
 
   function initLang() {

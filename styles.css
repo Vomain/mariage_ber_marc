@@ -617,3 +617,39 @@ body.modal-open { overflow: hidden; }
 .callout h2, .gift h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: .35em; }
 .callout .dress p { margin: 0; }
 .gift { text-align: center; }
+
+/* ---------- formulaire RSVP intégré (section « Serez-vous là ? ») ---------- */
+.rsvpform { max-width: 640px; margin: 2rem auto 0; text-align: left; }
+.rsvpform [hidden] { display: none !important; }
+.rsvpform__test { text-align: center; font-size: .9rem; font-style: italic; color: var(--muted); margin: 0 0 1rem; }
+.rsvpform__card { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(38, 56, 92, .09); padding: 20px 22px; margin: 0 0 16px; min-width: 0; }
+.rsvpform__choice { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px; border: 1px solid var(--line); }
+.rsvpform__choice label { display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border: 1px solid var(--navy); border-radius: 999px; cursor: pointer; font-weight: 700; transition: background .15s, color .15s; }
+.rsvpform__choice input { accent-color: var(--navy); margin: 0; }
+.rsvpform__choice label:has(input:checked) { background: var(--navy); color: #fffaf0; }
+.rsvpform__choice label:has(input:checked) input { accent-color: var(--butter); }
+.rsvpform label.field { display: block; margin-bottom: 14px; }
+.rsvpform label.field > span { display: block; margin-bottom: 4px; font-size: .95rem; color: var(--muted); }
+.rsvpform input:not([type=checkbox]):not([type=radio]), .rsvpform select, .rsvpform textarea { display: block; width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: #fff; border: 1px solid rgba(38, 56, 92, .3); border-radius: var(--radius); padding: 10px 12px; }
+.rsvpform input:focus-visible, .rsvpform select:focus-visible, .rsvpform textarea:focus-visible { outline: 2px solid var(--slate); outline-offset: 1px; }
+.rsvpform input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--navy); vertical-align: -2px; margin: 0 8px 0 0; }
+.rsvpform label.check { display: block; margin-bottom: 8px; }
+.rsvpform .person h3 { font-size: 1.3rem; margin-bottom: .5em; }
+.rsvpform .moments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 12px; }
+.rsvpform__add { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.rsvpform__add .btn { flex: 1 1 220px; }
+.rsvpform .btn--ghost, .section--accent .rsvpform .btn--ghost { background: #fff; border-color: var(--navy); color: var(--navy); }
+.rsvpform .btn--ghost:hover, .section--accent .rsvpform .btn--ghost:hover { background: var(--navy); color: #fffaf0; }
+.rsvpform__send { display: block; width: 100%; }
+.rsvpform__small { font-size: .9rem; color: var(--muted); margin: 0 0 8px; }
+.rsvpform__more { margin: -4px 0 16px; font-size: .95rem; }
+.rsvpform__error { color: #9b2226; margin: 0 0 12px; }
+.rsvpform__error:empty { display: none; }
+.rsvpform .person__remove { font: inherit; font-size: .95rem; color: var(--muted); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.rsvpform__done { max-width: 640px; margin: 2rem auto 0; text-align: center; }
+.rsvpform__done[hidden] { display: none; }
+.rsvpform__done h3 { font-size: 1.5rem; }
+@media (max-width: 520px) {
+  .rsvpform__card { padding: 16px 16px; }
+  .rsvpform .moments { grid-template-columns: 1fr; }
+}
