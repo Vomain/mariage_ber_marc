@@ -517,16 +517,17 @@
     var ratios = [287 / 224, 240 / 370, 182 / 326, 367 / 279];
     function build() {
       inner.innerHTML = "";
-      var H = document.documentElement.scrollHeight, step = 300, n = Math.floor(H / step);
-      var seed = 7;
+      var W = inner.clientWidth, H = document.documentElement.scrollHeight;
+      var n = Math.round(H / 65), seed = 11;
       function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+      var sizes = [45, 70, 100, 140, 190, 250];
       for (var i = 0; i < n; i++) {
-        var left = i % 2 === 0, k = i % 4;
-        var h = 120 + rnd() * 70, w = h * ratios[k];
+        var k = Math.floor(rnd() * 4), h = sizes[Math.floor(rnd() * sizes.length)] * (0.8 + rnd() * 0.4);
+        var w = h * ratios[k];
         var el = document.createElement("span");
         el.className = "page-laurels__s";
-        el.style.cssText = "top:" + (i * step + rnd() * 120 + 40) + "px;" + (left ? "left:" : "right:") + (-60 + rnd() * 40) + "px;width:" + w + "px;height:" + h +
-          "px;background:" + colors[i % colors.length] + ";-webkit-mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);transform:rotate(" + ((left ? 1 : -1) * (10 + rnd() * 50)) + "deg) scaleX(" + (left ? 1 : -1) + ");";
+        el.style.cssText = "top:" + (rnd() * H - h / 2) + "px;left:" + (rnd() * (W + 60) - 60 - w / 2) + "px;width:" + w + "px;height:" + h +
+          "px;opacity:" + (0.10 + rnd() * 0.10).toFixed(2) + ";background:" + colors[i % colors.length] + ";-webkit-mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);transform:rotate(" + Math.round(rnd() * 360) + "deg) scaleX(" + (rnd() < .5 ? 1 : -1) + ");";
         inner.appendChild(el);
       }
     }
