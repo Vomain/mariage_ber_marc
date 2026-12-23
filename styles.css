@@ -602,3 +602,6 @@ body.modal-open { overflow: hidden; }
 
 .callout .dress ul { margin: 4px 0 12px; padding-left: 1.2em; }
 .callout .dress li { margin: 3px 0; }
+
+.callout .dress h3 { margin: 0 0 .3em; }
+.callout .dress ul + h3 { margin-top: .9em; }
