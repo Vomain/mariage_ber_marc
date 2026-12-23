@@ -37,6 +37,7 @@
       "rsvp.lead": "Merci de nous confirmer votre présence avant le <strong>14 février 2027</strong>.",
       "rsvp.stay": "Vous pourrez également y choisir votre hébergement (plus d’informations dans la section <a href=\"#dormir\">découvrir les hébergements</a>).",
       "rsvp.cta": "Remplir le formulaire",
+      "form.title": "Votre réponse",
 
       "place.title": "Lieu &amp; date",
       "place.intro": "Le 10 juillet 2027, nous vous donnons rendez-vous au Domaine Le Mezo, au cœur du Parc Naturel Régional du Golfe du Morbihan.",
@@ -159,6 +160,7 @@
       "rsvp.lead": "Please let us know before <strong>14 February 2027</strong>.",
       "rsvp.stay": "You can also choose your accommodation there (more information in the <a href=\"#dormir\">accommodation</a> section).",
       "rsvp.cta": "Fill in the form",
+      "form.title": "Your reply",
 
       "place.title": "Place &amp; date",
       "place.intro": "On 10 July 2027, join us at Domaine Le Mezo, in the heart of the Gulf of Morbihan Regional Nature Park.",

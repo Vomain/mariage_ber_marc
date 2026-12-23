@@ -22,10 +22,10 @@ Domaine : **marcetberenice.fr**
   `data-i18n` dans `index.html`.
 - **Date du compte à rebours** : variable `WEDDING_DATE` dans `script.js`.
 - **Palette** : variables CSS dans le bloc `:root` de `styles.css`.
-- **Formulaire RSVP** : intégré à la section « Serez-vous là ? » (`#rsvp` dans
+- **Formulaire RSVP** : dernière section de la page (`#formulaire` dans
   `index.html`). Le comportement et les textes FR/EN sont dans `rsvp.js`, le style
   à la fin de `styles.css`. C'est une version d'essai : rien n'est encore envoyé.
-  L'ancienne adresse `/form/` redirige vers `/#rsvp`.
+  L'ancienne adresse `/form/` redirige vers `/#formulaire`.
 - **Cagnotte** : le lien OnParticipe est un lien provisoire (`https://www.onparticipe.fr`) dans `index.html`.
 
 ## Points à compléter plus tard

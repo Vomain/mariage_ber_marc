@@ -70,58 +70,7 @@
       <p class="lead" data-i18n="rsvp.lead">Merci de nous confirmer votre présence avant le <strong>14 février 2027</strong>.</p>
       <p class="lead" data-i18n="rsvp.stay">Vous pourrez également y choisir votre hébergement (plus d’informations dans la section <a href="#dormir">découvrir les hébergements</a>).</p>
 
-      <!-- Formulaire RSVP (version d'essai : rien n'est encore envoyé). Textes FR/EN : voir rsvp.js -->
-      <form id="form" class="rsvpform" novalidate>
-        <p class="rsvpform__test" data-t="test">Version d'essai : aucune réponse n'est encore envoyée.</p>
-
-        <fieldset class="rsvpform__card rsvpform__choice">
-          <legend class="sr-only" data-t="legend">Votre réponse</legend>
-          <label><input type="radio" name="venue" value="oui" /> <span data-t="yes">Oui, avec joie</span></label>
-          <label><input type="radio" name="venue" value="non" /> <span data-t="no">Non, hélas</span></label>
-        </fieldset>
-
-        <div id="details" hidden>
-          <div class="rsvpform__card">
-            <label class="field"><span data-t="email">Votre adresse e-mail</span><input type="email" id="email" autocomplete="email" maxlength="120" /></label>
-            <label class="field"><span data-t="phone">Votre numéro de téléphone (facultatif)</span><input type="tel" id="phone" autocomplete="tel" maxlength="30" /></label>
-          </div>
-
-          <div id="people"></div>
-
-          <div class="rsvpform__add" data-coming>
-            <button type="button" class="btn btn--ghost" data-add="adult" data-t="addAdult">+ Ajouter un adulte</button>
-            <button type="button" class="btn btn--ghost" data-add="child" data-t="addChild">+ Ajouter un enfant</button>
-          </div>
-
-          <div class="rsvpform__card">
-            <label class="check" id="sitter" data-coming hidden><input type="checkbox" /> <span data-t="sitter">Nous aurons besoin de la baby-sitter</span></label>
-            <div data-coming>
-              <label class="field"><span data-t="lodging">Hébergement</span>
-                <select>
-                  <option data-t="lodgingNone">Je me loge ailleurs</option>
-                  <option data-t="lodges">Les Lodges</option>
-                  <option data-t="farms">Les Farm Houses</option>
-                  <option data-t="lofts">Les Lofts</option>
-                  <option data-t="yurts">Les Yourtes</option>
-                </select>
-              </label>
-              <p class="rsvpform__more"><a href="#dormir" data-t="lodgingMore">Voir le détail des hébergements →</a></p>
-            </div>
-            <label class="field"><span data-t="message">Un petit mot</span><textarea rows="3" maxlength="1000"></textarea></label>
-            <p class="rsvpform__small" data-t="privacy">Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.</p>
-          </div>
-
-          <p class="rsvpform__error" id="error" role="alert"></p>
-          <button type="submit" class="btn rsvpform__send" data-t="send">Envoyer ma réponse</button>
-        </div>
-      </form>
-
-      <div class="rsvpform__card rsvpform__done" id="done" hidden tabindex="-1">
-        <h3 id="doneTitle"></h3>
-        <p id="doneNames"></p>
-        <p class="rsvpform__small" data-t="doneNote">Essai terminé : rien n'a été envoyé.</p>
-        <button type="button" class="btn btn--ghost" id="again" data-t="again">Modifier</button>
-      </div>
+      <a class="btn" href="#formulaire" data-i18n="rsvp.cta">Remplir le formulaire</a>
     </div>
   </section>
 
@@ -227,7 +176,7 @@
 
       <p class="note" data-i18n="stay.note"><strong>Important :</strong> merci de ne pas contacter directement le domaine pour la réservation. Toutes les demandes passent par le formulaire ci-dessous, et nous nous chargeons nous-mêmes de la répartition des hébergements.</p>
       <div class="center">
-        <a class="btn" href="#rsvp" data-i18n="stay.cta">Choisir mon hébergement dans le formulaire</a>
+        <a class="btn" href="#formulaire" data-i18n="stay.cta">Choisir mon hébergement dans le formulaire</a>
       </div>
       <p class="stay-other" data-i18n="stay.other">Vous préférez ne pas dormir sur place ? Vous pouvez réserver un hôtel ou un Airbnb à proximité : Vannes et Auray sont les villes les plus proches.</p>
     </div>
@@ -373,6 +322,65 @@
           <summary data-i18n="faq.q5">Faut-il réserver un hôtel ?</summary>
           <p data-i18n="faq.a5">Non, ce n'est pas obligatoire : l'hébergement est proposé sur place, au domaine. Vous pouvez aussi loger ailleurs (hôtel, Airbnb…) : voir la section « Où dormir ».</p>
         </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FORMULAIRE ============ -->
+  <section class="section section--blue" id="formulaire">
+    <div class="wrap wrap--narrow center">
+      <h2 data-i18n="form.title">Votre réponse</h2>
+      <!-- Formulaire RSVP (version d'essai : rien n'est encore envoyé). Textes FR/EN : voir rsvp.js -->
+      <form id="form" class="rsvpform" novalidate>
+        <p class="rsvpform__test" data-t="test">Version d'essai : aucune réponse n'est encore envoyée.</p>
+
+        <fieldset class="rsvpform__card rsvpform__choice">
+          <legend class="sr-only" data-t="legend">Votre réponse</legend>
+          <label><input type="radio" name="venue" value="oui" /> <span data-t="yes">Oui, avec joie</span></label>
+          <label><input type="radio" name="venue" value="non" /> <span data-t="no">Non, hélas</span></label>
+        </fieldset>
+
+        <div id="details" hidden>
+          <div class="rsvpform__card">
+            <label class="field"><span data-t="email">Votre adresse e-mail</span><input type="email" id="email" autocomplete="email" maxlength="120" /></label>
+            <label class="field"><span data-t="phone">Votre numéro de téléphone (facultatif)</span><input type="tel" id="phone" autocomplete="tel" maxlength="30" /></label>
+          </div>
+
+          <div id="people"></div>
+
+          <div class="rsvpform__add" data-coming>
+            <button type="button" class="btn btn--ghost" data-add="adult" data-t="addAdult">+ Ajouter un adulte</button>
+            <button type="button" class="btn btn--ghost" data-add="child" data-t="addChild">+ Ajouter un enfant</button>
+          </div>
+
+          <div class="rsvpform__card">
+            <label class="check" id="sitter" data-coming hidden><input type="checkbox" /> <span data-t="sitter">Nous aurons besoin de la baby-sitter</span></label>
+            <div data-coming>
+              <label class="field"><span data-t="lodging">Hébergement</span>
+                <select>
+                  <option data-t="lodgingNone">Je me loge ailleurs</option>
+                  <option data-t="lodges">Les Lodges</option>
+                  <option data-t="farms">Les Farm Houses</option>
+                  <option data-t="lofts">Les Lofts</option>
+                  <option data-t="yurts">Les Yourtes</option>
+                </select>
+              </label>
+              <p class="rsvpform__more"><a href="#dormir" data-t="lodgingMore">Voir le détail des hébergements →</a></p>
+            </div>
+            <label class="field"><span data-t="message">Un petit mot</span><textarea rows="3" maxlength="1000"></textarea></label>
+            <p class="rsvpform__small" data-t="privacy">Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.</p>
+          </div>
+
+          <p class="rsvpform__error" id="error" role="alert"></p>
+          <button type="submit" class="btn rsvpform__send" data-t="send">Envoyer ma réponse</button>
+        </div>
+      </form>
+
+      <div class="rsvpform__card rsvpform__done" id="done" hidden tabindex="-1">
+        <h3 id="doneTitle"></h3>
+        <p id="doneNames"></p>
+        <p class="rsvpform__small" data-t="doneNote">Essai terminé : rien n'a été envoyé.</p>
+        <button type="button" class="btn btn--ghost" id="again" data-t="again">Modifier</button>
       </div>
     </div>
   </section>

@@ -139,7 +139,7 @@
   });
 
   function applyLanguage() {
-    translate(document.getElementById("rsvp"));
+    translate(document.getElementById("formulaire"));
     translate($("person").content);
     Array.prototype.forEach.call(people.children, translate);
     refresh(); renderDone(); renderError();
