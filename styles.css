@@ -160,6 +160,8 @@ em { font-style: italic; }
 }
 .hero__frame { width: min(940px, 100%); margin: 0 auto; }
 .hero__art img { position: absolute; height: auto; pointer-events: none; user-select: none; }
+/* le dessin du couple sur les marches, en grand et très pâle derrière le texte */
+.hero__art .hero__bg { left: 50%; top: 50%; width: min(660px, 100%); transform: translate(-50%, -50%); opacity: .12; }
 /* a single yellow laurel above the names: two identical sprigs, the second mirrored */
 .hero__laurel { display: flex; justify-content: center; gap: 4px; margin-bottom: 18px; }
 .hero__laurel img { display: block; width: clamp(80px, 14vw, 150px); height: auto; }
