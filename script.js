@@ -504,6 +504,39 @@
   }
 
   /* ---------- le dessin en arrière-plan de la première section change tout seul toutes les 4 s (et au clic) ---------- */
+  /* ---------- lauriers en arrière-plan de toute la page : discrets, alternance de bleus et de jaunes ---------- */
+  function initPageLaurels() {
+    var wrap = document.createElement("div");
+    wrap.className = "page-laurels";
+    wrap.setAttribute("aria-hidden", "true");
+    var inner = document.createElement("div");
+    inner.className = "page-laurels__in";
+    wrap.appendChild(inner);
+    document.body.insertBefore(wrap, document.body.firstChild);
+    var colors = ["#26385c", "#d6ae3c", "#4a6490", "#eed47d", "#35508a", "#c9a032"];
+    var ratios = [287 / 224, 240 / 370, 182 / 326, 367 / 279];
+    function build() {
+      inner.innerHTML = "";
+      var H = document.documentElement.scrollHeight, step = 330, n = Math.floor(H / step);
+      var seed = 7;
+      function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+      for (var i = 0; i < n; i++) {
+        var left = i % 2 === 0, k = i % 4;
+        var h = 150 + rnd() * 90, w = h * ratios[k];
+        var el = document.createElement("span");
+        el.className = "page-laurels__s";
+        el.style.cssText = "top:" + (i * step + rnd() * 120 + 40) + "px;" + (left ? "left:" : "right:") + (-30 - rnd() * 50) + "px;width:" + w + "px;height:" + h +
+          "px;background:" + colors[i % colors.length] + ";-webkit-mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);transform:rotate(" + ((left ? 1 : -1) * (10 + rnd() * 50)) + "deg) scaleX(" + (left ? 1 : -1) + ");";
+        inner.appendChild(el);
+      }
+    }
+    build();
+    var t;
+    window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(build, 250); });
+    window.addEventListener("load", build);
+    window.addEventListener("langchange", function () { setTimeout(build, 100); });
+  }
+
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initLang();
@@ -513,5 +546,6 @@
     initFerns();
     initNavMenu();
     initNavHeight();
+    initPageLaurels();
   });
 })();
