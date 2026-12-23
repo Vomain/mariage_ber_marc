@@ -450,10 +450,20 @@
     function step(dir) {
       var slide = track.querySelector(".slide");
       var w = slide ? slide.getBoundingClientRect().width + 16 : track.clientWidth;
-      track.scrollBy({ left: dir * w, behavior: "smooth" });
+      var left = Math.round(track.scrollLeft + dir * w);
+      try { track.scrollTo({ left: left, behavior: "smooth" }); } catch (e) { track.scrollLeft = left; }
+    }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      prev.hidden = track.scrollLeft <= 2;
+      next.hidden = track.scrollLeft >= max;
     }
     prev.addEventListener("click", function () { step(-1); });
     next.addEventListener("click", function () { step(1); });
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    window.addEventListener("load", update);
+    update();
     track.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
       if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
