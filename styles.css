@@ -576,8 +576,10 @@ body.modal-open { overflow: hidden; }
 .section > .wrap { position: relative; z-index: 1; }
 .section:not(#rsvp) .wrap:not(.wrap--narrow) { max-width: 1000px; }
 @media (max-width: 700px) {
-  .fern--top { display: none; }
-  .fern--b { width: calc(56px * var(--k, 1)); }
+  .section { padding-top: 70px; padding-bottom: 56px; }
+  .fern--g { width: calc(40px * var(--k, 1)); }
+  .fern--d { width: calc(30px * var(--k, 1)); }
+  .fern--b { width: calc(54px * var(--k, 1)); }
 }
 
 
