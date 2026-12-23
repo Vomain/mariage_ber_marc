@@ -532,7 +532,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
   }
 
-  /* ---------- le dessin en arrière-plan de la première section change tout seul toutes les 5 s (et au clic) ---------- */
+  /* ---------- le dessin en arrière-plan de la première section change tout seul toutes les 4 s (et au clic) ---------- */
   function initHeroBackground() {
     var hero = document.getElementById("top");
     if (!hero) return;
@@ -541,7 +541,7 @@
       var i = views.indexOf(hero.getAttribute("data-bg"));
       hero.setAttribute("data-bg", views[(i + 1) % views.length]);
     }
-    function start() { clearInterval(timer); timer = setInterval(next, 5000); }
+    function start() { clearInterval(timer); timer = setInterval(next, 4000); }
     start();
     hero.addEventListener("click", function (e) {
       if (e.target.closest("a, button")) return;
