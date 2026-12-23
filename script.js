@@ -35,7 +35,7 @@
 
       "rsvp.title": "Serez-vous là ?",
       "rsvp.lead": "Merci de nous confirmer votre présence avant le 14 février 2027.",
-      "rsvp.stay": "Vous pourrez également y choisir votre hébergement : <a href=\"#dormir\">découvrir les hébergements</a>.",
+      "rsvp.stay": "Vous pourrez également y choisir votre hébergement (plus d’informations dans la section <a href=\"#dormir\">découvrir les hébergements</a>).",
       "rsvp.cta": "Remplir le formulaire",
 
       "place.title": "Lieu &amp; date",
@@ -102,9 +102,6 @@
       "visit.quiberon": "Côte sauvage et plages, à environ 45 minutes. Idéal pour une journée.",
       "visit.rochefort": "Classé « Plus Beau Village de France », à 40 minutes. Ruelles fleuries et ateliers d'artisans.",
 
-      "quiz.title": "Le petit jeu",
-      "quiz.intro": "Un plan du domaine, et un défi : retrouvez les lieux cachés du week-end. Détails à venir.",
-      "quiz.placeholder": "[Plan du château — à remplacer]",
 
       "gifts.title": "Liste de cadeaux",
       "gifts.intro": "On a hâte de fêter ce moment avec vous ! Si vous souhaitez participer à notre cagnotte pour nos projets futurs, vous pouvez cliquer sur le lien ci-dessous.",
@@ -156,7 +153,7 @@
 
       "rsvp.title": "Will you be there?",
       "rsvp.lead": "Please let us know before 14 February 2027.",
-      "rsvp.stay": "You can also choose your accommodation there: <a href=\"#dormir\">see the accommodation options</a>.",
+      "rsvp.stay": "You can also choose your accommodation there (more information in the <a href=\"#dormir\">accommodation</a> section).",
       "rsvp.cta": "Fill in the form",
 
       "place.title": "Place &amp; date",
@@ -223,9 +220,6 @@
       "visit.quiberon": "Wild coast and beaches, about 45 minutes away. Ideal for a day out.",
       "visit.rochefort": "Listed among the « Most Beautiful Villages of France », 40 minutes away. Flowered lanes and artisan workshops.",
 
-      "quiz.title": "The little game",
-      "quiz.intro": "A map of the estate, and a challenge: find the weekend's hidden spots. Details to come.",
-      "quiz.placeholder": "[Château map — to be replaced]",
 
       "gifts.title": "Gift list",
       "gifts.intro": "We can't wait to celebrate this moment with you! If you would like to contribute to our fund for our future projects, please use the link below.",

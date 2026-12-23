@@ -33,7 +33,6 @@ Domaine : **marcetberenice.fr**
 - [ ] Lien de la cagnotte OnParticipe
 - [ ] Horaires du programme
 - [ ] Photos réelles (actuellement des emplacements)
-- [ ] Plan du château (petit jeu)
 - [ ] Adresse email de contact
 - [ ] Détails par hébergement (fenêtre ouverte au clic sur une carte) : à compléter dans `STAY` et `I18N`
       (section « Comment venir ») semble inutile et ambiguë, le domaine pouvant accueillir tout le monde
