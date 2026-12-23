@@ -158,22 +158,19 @@ em { font-style: italic; }
 }
 
 .hero__art img { position: absolute; height: auto; pointer-events: none; user-select: none; }
-.a-maison    { left: 36%;  top: 1%;   width: 28%; }
-.a-brg       { left: 0;    top: 0;    width: 9%; }
-.a-brd       { right: 0;   top: 0;    width: 8%; }
-.a-escalier  { left: 5%;   top: 16.5%; width: 16.5%; }
-.a-porte     { right: 4%;  top: 16%;  width: 19%; }
-.a-livres    { left: 24%;  top: 17%;  width: 6%; }
-.a-lanternes { left: 72%;  top: 14%;  width: 4.5%; }
-.a-huiles    { left: 73%;  top: 30%;  width: 3.5%; }
-.a-batons    { right: 11%; top: 40%;  width: 6%; }
-.a-cocktails { right: 20%; top: 45%;  width: 3.5%; }
-.a-elephant  { left: 2%;   top: 39.5%; width: 7%; }
-.a-arbre     { left: 9%;   top: 40%;  width: 12%; }
-.a-bateau    { left: 5%;   top: 70%;  width: 16%; }
-.a-village   { right: 3%;  top: 58%;  width: 22%; }
-.a-brbas     { right: 12%; bottom: 1%; width: 16%; }
-.a-brin      { left: 24%;  bottom: 3%; width: 4%; }
+.a-maison    { left: 36%;  top: 1%;   width: 22.4%; }
+.a-brg       { left: 0;    top: 0;    width: 7.2%; }
+.a-brd       { right: 0;   top: 0;    width: 6.4%; }
+.a-escalier  { left: 5%;   top: 16.5%; width: 13.2%; }
+.a-livres    { left: 24%;  top: 17%;  width: 4.8%; }
+.a-lanternes { left: 72%;  top: 14%;  width: 3.6%; }
+.a-huiles    { left: 73%;  top: 30%;  width: 2.8%; }
+.a-batons    { right: 11%; top: 40%;  width: 4.8%; }
+.a-cocktails { right: 20%; top: 45%;  width: 2.8%; }
+.a-bateau    { left: 5%;   top: 70%;  width: 12.8%; }
+.a-village   { right: 3%;  top: 58%;  width: 17.6%; }
+.a-brbas     { right: 12%; bottom: 1%; width: 12.8%; }
+.a-brin      { left: 24%;  bottom: 3%; width: 3.2%; }
 
 .hero__content { position: relative; z-index: 1; padding-top: 90px; }
 .hero__names { margin: 0; display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3vw, 22px); line-height: 1; }
@@ -200,33 +197,29 @@ em { font-style: italic; }
   .hero__frame { height: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: center; width: min(760px, 100%); }
   .hero__frame::before { display: none; }
   .hero__art { display: contents; }
-  .hero__art img { position: static; justify-self: center; width: auto; height: auto; max-width: 100%; max-height: 110px; }
+  .hero__art img { position: static; justify-self: center; width: auto; height: auto; max-width: 100%; max-height: 88px; }
   .hero__content { grid-column: 1 / 4; grid-row: 2; padding: 10px 0; }
   .a-escalier { grid-column: 1; grid-row: 1; }
-  .a-maison   { grid-column: 2; grid-row: 1; max-height: 90px !important; }
-  .a-porte    { grid-column: 3; grid-row: 1; }
+  .a-batons   { grid-column: 3; grid-row: 1; display: block !important; }
+  .a-maison   { grid-column: 2; grid-row: 1; max-height: 72px !important; }
   .a-bateau   { grid-column: 1; grid-row: 3; }
-  .a-elephant { grid-column: 2; grid-row: 3; }
   .a-village  { grid-column: 3; grid-row: 3; }
-  .a-brg, .a-brd, .a-livres, .a-lanternes, .a-huiles, .a-batons, .a-cocktails, .a-arbre, .a-brbas, .a-brin { display: none; }
+  .a-brg, .a-brd, .a-livres, .a-lanternes, .a-huiles, .a-cocktails, .a-brin { display: none; }
 }
 
 @media (max-width: 440px) {
   .hero { padding-top: 60px; }
   .hero__frame { height: 800px; }
   .hero__content { padding-top: 90px; padding-bottom: 150px; }
-  .a-maison    { left: 30%; top: 1%; width: 40%; }
-  .a-escalier  { left: 1%;  top: 2%; width: 26%; }
-  .a-porte     { right: 1%; top: 2%; width: 27%; }
+  .a-maison    { left: 30%; top: 1%; width: 32%; }
+  .a-escalier  { left: 1%;  top: 2%; width: 20.8%; }
   .a-brg, .a-brd, .a-livres, .a-cocktails, .a-brin { display: none; }
-  .a-lanternes { left: auto; right: 3%; top: 41%; width: 9%; }
-  .a-huiles    { left: auto; right: 4%; top: 55%; width: 6%; }
-  .a-batons    { right: 2%; top: 64%; width: 12%; }
-  .a-elephant  { left: 1%;  top: 41%; width: 13%; }
-  .a-arbre     { left: 0;   top: 63%; width: 14%; }
-  .a-bateau    { left: 2%;  top: auto; bottom: 1%; width: 34%; }
-  .a-village   { right: 2%; top: auto; bottom: 6%; width: 42%; }
-  .a-brbas     { right: auto; left: 38%; bottom: 0; width: 18%; }
+  .a-lanternes { left: auto; right: 3%; top: 41%; width: 7.2%; }
+  .a-huiles    { left: auto; right: 4%; top: 55%; width: 4.8%; }
+  .a-batons    { right: 2%; top: 64%; width: 9.6%; }
+  .a-bateau    { left: 2%;  top: auto; bottom: 1%; width: 27.2%; }
+  .a-village   { right: 2%; top: auto; bottom: 6%; width: 33.6%; }
+  .a-brbas     { right: auto; left: 38%; bottom: 0; width: 14.4%; }
 }
 
 /* ---------- countdown ---------- */
@@ -606,4 +599,3 @@ body.modal-open { overflow: hidden; }
 .footer__names img { display: block; width: 150px; height: auto; margin: 0 auto 6px; }
 
 @media (max-width: 380px) { .a-huiles { display: none; } }
-@media (max-width: 340px) { .a-elephant { display: none; } }
