@@ -676,12 +676,12 @@ body.modal-open { overflow: hidden; }
 .page-laurels { position: absolute; top: 0; left: 0; right: 0; height: 100%; overflow: hidden; z-index: 5; pointer-events: none; }
 .footer, .section, .hero { position: relative; }
 .page-laurels__in { position: relative; width: 100%; height: 100%; }
-.page-laurels__s { position: absolute; opacity: 0; transform: rotate(var(--r, 0deg)) scaleX(var(--sx, 1)); animation: leafIn 1s ease-out var(--d, 0s) forwards, leafSway var(--t, 6s) ease-in-out var(--d, 0s) infinite alternate; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; }
+.page-laurels__s { position: absolute; opacity: 0; transform: rotate(var(--r, 0deg)) scaleX(var(--sx, 1)); animation: leafCycle var(--c, 9s) ease-in-out var(--d, 0s) infinite, leafSway var(--t, 6s) ease-in-out var(--d, 0s) infinite alternate; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; }
 body { position: relative; }
 
 /* lauriers du haut : une moitié derrière le texte, l'autre devant */
 .hero__laurels { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; z-index: 0; pointer-events: none; }
 .hero > *:not(.hero__laurels) { position: relative; z-index: 1; }
 
-@keyframes leafIn { from { opacity: 0; scale: .5; } to { opacity: var(--o, .2); scale: 1; } }
+@keyframes leafCycle { 0% { opacity: 0; scale: .5; } 22% { opacity: var(--o, .2); scale: 1; } 68% { opacity: var(--o, .2); scale: 1; } 100% { opacity: 0; scale: .6; } }
 @keyframes leafSway { from { transform: rotate(calc(var(--r, 0deg) - 10deg)) scaleX(var(--sx, 1)); translate: -3px -2px; } to { transform: rotate(calc(var(--r, 0deg) + 10deg)) scaleX(var(--sx, 1)); translate: 3px 3px; } }
