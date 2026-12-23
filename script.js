@@ -55,7 +55,6 @@
       "visit.caption": "Le Golfe du Morbihan vu du ciel.",
 
       "programme.title": "Le programme",
-      "programme.intro": "Les grandes lignes du week-end. Les horaires sont encore provisoires.",
       "programme.s1": "Cérémonie",
       "programme.s2": "Cocktail",
       "programme.s3": "Dîner &amp; soirée",
@@ -179,7 +178,6 @@
       "visit.caption": "The Gulf of Morbihan from the air.",
 
       "programme.title": "The schedule",
-      "programme.intro": "The outline of the weekend. Times are still provisional.",
       "programme.s1": "Ceremony",
       "programme.s2": "Cocktail",
       "programme.s3": "Dinner &amp; party",
