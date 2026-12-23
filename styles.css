@@ -515,6 +515,13 @@ body.modal-open { overflow: hidden; }
 
 /* sections aligned to the left edge, with a readable line length */
 #venir .mapcard, #venir .access, #contact .lead { max-width: 720px; }
+/* titles centred everywhere; the whole "Comment venir" section is centred */
+.section h2, .section .lead, .section-head { text-align: center; }
+.section-head { grid-template-columns: 1fr; justify-items: center; }
+.section-head__art { justify-self: center; margin-top: 8px; }
+#venir .mapcard, #venir .access { margin-left: auto; margin-right: auto; }
+#venir .access { text-align: center; }
+#venir .mapcard__text { align-items: center; text-align: center; }
 
 
 /* ---------- faire-part illustrations ---------- */
