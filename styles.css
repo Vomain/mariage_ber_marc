@@ -169,6 +169,8 @@ em { font-style: italic; }
 .hero__art .hero__bg--porte { width: min(420px, 82%); }
 .hero__art .hero__bg--arbre { width: min(250px, 56%); }
 .hero__art .hero__bg--village { width: min(460px, 88%); }
+.hero__art .hero__bg--stairs { width: min(520px, 92%); }
+.hero__art .hero__bg--boat { width: min(440px, 80%); }
 .hero__art .hero__bg.on { opacity: .35; }
 /* un clic sur la section change le dessin ; cursor: pointer fait aussi réagir Safari sur iPhone et iPad */
 .hero { cursor: pointer; -webkit-tap-highlight-color: transparent; }
