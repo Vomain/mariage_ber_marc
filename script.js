@@ -557,14 +557,14 @@
         }
       }
       if (boxes.length) {
-        var hl = boxes[0].l - 16, ht = boxes[0].t - 16, hr = boxes[0].r + 16, hb = boxes[0].b + 16, f = W < 600 ? 0.42 : 1;
+        var hl = boxes[0].l - 16, ht = boxes[0].t - 16, hr = boxes[0].r + 16, hb = boxes[0].b + 16, f = W < 600 ? 0.36 : 0.8;
         var spec = [[1, 46, 40, 118, "#26385c", 38], [3, 128, 36, 92, "#d6ae3c", 58], [0, 38, 120, 88, "#4a6490", 18], [2, 94, 108, 62, "#eed47d", 30], [1, 146, 134, 44, "#5f7fb0", 80]];
         [[false, false], [true, false], [true, true]].forEach(function (cn) {
           spec.forEach(function (c) {
             var hh = c[3] * f, ww = hh * ratios[c[0]], e = document.createElement("span");
             var x = cn[0] ? hr - c[1] * f - ww : hl + c[1] * f - 16 * f, y = cn[1] ? hb - c[2] * f - hh : ht + c[2] * f - 16 * f;
             e.className = "page-laurels__s";
-            e.style.cssText = "top:" + y + "px;left:" + x + "px;width:" + ww + "px;height:" + hh + "px;opacity:.92;background:" + c[4] +
+            e.style.cssText = "top:" + y + "px;left:" + x + "px;width:" + ww + "px;height:" + hh + "px;opacity:.55;background:" + c[4] +
               ";-webkit-mask-image:url(img/faire-part/sprig-" + (c[0] + 1) + ".webp);mask-image:url(img/faire-part/sprig-" + (c[0] + 1) + ".webp);transform:scale(" + (cn[0] ? -1 : 1) + "," + (cn[1] ? -1 : 1) + ") rotate(" + c[5] + "deg);";
             inner.appendChild(e);
           });
