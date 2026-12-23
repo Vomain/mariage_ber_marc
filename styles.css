@@ -77,8 +77,8 @@ em { font-style: italic; }
 .btn {
   display: inline-block;
   font-family: var(--sans);
-  font-weight: 400;
-  font-size: .92rem;
+  font-weight: 600;
+  font-size: 1rem;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: #fffaf0;
@@ -90,7 +90,7 @@ em { font-style: italic; }
   transition: background .2s ease, color .2s ease, border-color .2s ease;
 }
 .btn:hover { background: var(--butter); border-color: var(--butter-dk); text-decoration: none; color: var(--navy); }
-.btn--small { padding: 8px 16px; font-size: .78rem; }
+.btn--small { padding: 8px 16px; font-size: .88rem; }
 .btn--ghost { background: transparent; color: var(--navy); }
 .btn--ghost:hover { background: var(--navy); color: var(--paper); border-color: var(--navy); }
 
