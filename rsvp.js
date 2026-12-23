@@ -13,6 +13,7 @@
       lodging: "Hébergement", lodgingNone: "Je ne me loge pas sur le domaine du Mezo",
       lodges: "Les Lodges", farms: "Les Farm Houses", lofts: "Les Lofts", yurts: "Les Yourtes",
       lodgingMore: "Voir le détail des hébergements →",
+      lodgingNote: "Nous vous recontacterons pour confirmer votre réservation et vous envoyer le lien de paiement.",
       message: "Un petit mot",
       privacy: "Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.",
       send: "Envoyer ma réponse",
@@ -35,6 +36,7 @@
       lodging: "Accommodation", lodgingNone: "I won't be staying at Domaine Le Mezo",
       lodges: "The Lodges", farms: "The Farm Houses", lofts: "The Lofts", yurts: "The Yurts",
       lodgingMore: "See accommodation details →",
+      lodgingNote: "We will get back to you to confirm your booking and send you the payment link.",
       message: "A little note",
       privacy: "Your answers, allergies included, will only be used to organise the wedding.",
       send: "Send my answer",
@@ -107,6 +109,7 @@
 
   form.addEventListener("change", function (e) {
     if (e.target.name === "venue") { $("details").hidden = false; refresh(); }
+    if (e.target.id === "lodging") $("lodgingNote").hidden = e.target.selectedIndex === 0;
   });
   form.addEventListener("input", function () { errorShown = false; renderError(); });
   form.querySelectorAll("[data-add]").forEach(function (b) {

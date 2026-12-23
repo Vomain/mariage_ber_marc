@@ -354,7 +354,7 @@
           <div class="rsvpform__card">
             <div data-coming>
               <label class="field"><span data-t="lodging">Hébergement</span>
-                <select>
+                <select id="lodging">
                   <option data-t="lodgingNone">Je ne me loge pas sur le domaine du Mezo</option>
                   <option data-t="lodges">Les Lodges</option>
                   <option data-t="farms">Les Farm Houses</option>
@@ -363,6 +363,7 @@
                 </select>
               </label>
               <p class="rsvpform__more"><a href="#dormir" data-t="lodgingMore">Voir le détail des hébergements →</a></p>
+              <p class="rsvpform__notice" id="lodgingNote" data-t="lodgingNote" hidden>Nous vous recontacterons pour confirmer votre réservation et vous envoyer le lien de paiement.</p>
             </div>
             <label class="field"><span data-t="message">Un petit mot</span><textarea rows="3" maxlength="1000"></textarea></label>
             <p class="rsvpform__small" data-t="privacy">Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.</p>
