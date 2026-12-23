@@ -517,12 +517,12 @@
     var ratios = [287 / 224, 240 / 370, 182 / 326, 367 / 279];
     function build() {
       inner.innerHTML = "";
-      var W = inner.clientWidth, H = document.documentElement.scrollHeight;
-      var cell = 96, cols = Math.max(2, Math.floor(W / cell)), rows = Math.floor(H / cell), cw = W / cols, ch = H / rows, seed = 11;
+      var hero = document.querySelector(".hero"), W = inner.clientWidth, H = hero ? hero.getBoundingClientRect().bottom + (window.pageYOffset || 0) : 0;
+      var cell = 66, cols = Math.max(2, Math.floor(W / cell)), rows = Math.floor(H / cell), cw = W / cols, ch = H / rows, seed = 11;
       function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-      var diags = [36, 52, 68, 84];
+      var diags = [26, 38, 50, 62];
       var sy = window.pageYOffset || 0, sx = window.pageXOffset || 0, ox = inner.getBoundingClientRect().left + sx, boxes = [];
-      Array.prototype.forEach.call(document.querySelectorAll(".hero, .section, .footer"), function (n) {
+      Array.prototype.forEach.call(document.querySelectorAll(".hero"), function (n) {
         var b = n.getBoundingClientRect();
         if (b.height > 0) boxes.push({ l: b.left + sx - ox + 16, r: b.right + sx - ox - 16, t: b.top + sy + 16, b: b.bottom + sy - 16 });
       });
