@@ -366,7 +366,8 @@
   var STAY = {
     lodges: { title: "stay.lodges", photos: [
         { src: "img/stay/lodges.webp", alt: "Terrasse en bois d'un lodge, fauteuils en rotin face à la forêt." },
-        { src: "img/stay/lodges-salon.webp", alt: "Le salon d'un lodge : fauteuil, poêle à bois et plantes." }
+        { src: "img/stay/lodges-salon.webp", alt: "Le salon d'un lodge : fauteuil, poêle à bois et plantes." },
+        { src: "img/stay/lodges-bain.webp", alt: "Le bain nordique en bois au milieu de la forêt." }
       ] },
     farms:  { title: "stay.farms", photos: [
         { src: "img/stay/card-farms.webp", alt: "Les farm houses : façades en pierre et jardin fleuri." },
