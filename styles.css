@@ -161,7 +161,14 @@ em { font-style: italic; }
 .hero__frame { width: min(940px, 100%); margin: 0 auto; }
 .hero__art img { position: absolute; height: auto; pointer-events: none; user-select: none; }
 /* le dessin du couple sur les marches, en grand et très pâle derrière le texte */
-.hero__art .hero__bg { left: 50%; top: 50%; width: min(520px, 92%); transform: translate(-50%, -50%); opacity: .16; }
+.hero__art .hero__bg { left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: 0; transition: opacity .7s ease; }
+.hero__art .hero__bg--stairs { width: min(520px, 92%); }
+.hero__art .hero__bg--boat { width: min(440px, 80%); }
+.hero[data-bg="stairs"] .hero__bg--stairs { opacity: .16; }
+.hero[data-bg="boat"] .hero__bg--boat { opacity: .22; }
+/* un clic sur la section change le dessin ; cursor: pointer fait aussi réagir Safari sur iPhone et iPad */
+.hero { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hero a, .hero button { cursor: pointer; }
 /* a single yellow laurel above the names: two identical sprigs, the second mirrored */
 .hero__laurel { display: flex; justify-content: center; gap: 4px; margin-bottom: 18px; }
 .hero__laurel img { display: block; width: clamp(80px, 14vw, 150px); height: auto; }

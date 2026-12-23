@@ -532,6 +532,20 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
   }
 
+  /* ---------- un clic sur la première section change le dessin en arrière-plan ---------- */
+  function initHeroBackground() {
+    var hero = document.getElementById("top");
+    if (!hero) return;
+    var views = ["stairs", "boat"];
+    hero.addEventListener("click", function (e) {
+      if (e.target.closest("a, button")) return;
+      var sel = window.getSelection && window.getSelection();
+      if (sel && String(sel).length) return;
+      var i = views.indexOf(hero.getAttribute("data-bg"));
+      hero.setAttribute("data-bg", views[(i + 1) % views.length]);
+    });
+  }
+
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initLang();
@@ -542,5 +556,6 @@
     initFerns();
     initNavMenu();
     initNavHeight();
+    initHeroBackground();
   });
 })();
