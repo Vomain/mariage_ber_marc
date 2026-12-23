@@ -63,7 +63,7 @@
       "programme.d2": "Dimanche 11 juillet",
 
       "dress.title": "Dress code",
-      "dress.body": "Pour le brunch du lendemain : <strong>tenue blanche</strong>. Pour le reste, élégant et confortable — et pensez à un maillot et de la crème solaire selon la météo. Possibilité de faire du sport : volley, tennis, pétanque, molki…",
+      "dress.body": "Élégant et confortable — et pensez à un maillot et de la crème solaire selon la météo. Pour le brunch du lendemain : <strong>tenue blanche</strong>. Possibilité de faire du sport : volley, tennis, pétanque, molki…",
 
       "stay.title": "Où dormir",
       "stay.intro": "Des hébergements se trouvent sur place, au Domaine Le Mezo.",
@@ -186,7 +186,7 @@
       "programme.d2": "Sunday 11 July",
 
       "dress.title": "Dress code",
-      "dress.body": "For the next-day brunch: <strong>all white</strong>. Otherwise, elegant and comfortable — and bring a swimsuit and sunscreen depending on the weather. You can also play sports: volleyball, tennis, pétanque, molki…",
+      "dress.body": "Elegant and comfortable — and bring a swimsuit and sunscreen depending on the weather. For the next-day brunch: <strong>all white</strong>. You can also play sports: volleyball, tennis, pétanque, molki…",
 
       "stay.title": "Where to stay",
       "stay.intro": "Accommodation is available on site, at Domaine Le Mezo.",
