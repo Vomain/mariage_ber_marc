@@ -498,9 +498,9 @@ body.modal-open { overflow: hidden; }
 }
 /* illustration, centred and narrower */
 .figure--watercolor img { border: none; box-shadow: none; border-radius: 0;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 94%, transparent);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 94%, transparent);
   mask-composite: intersect; }
 .figure--sketch { max-width: 620px; margin: 2.6rem auto 0; }
 /* the drawing has a lot of empty sky: crop the top, keep the château and the table */
