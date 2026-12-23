@@ -373,7 +373,8 @@
     farms:  { title: "stay.farms", photos: [
         { src: "img/stay/card-farms.webp", alt: "Les farm houses : façades en pierre et jardin fleuri." },
         { src: "img/stay/farms-interieur.webp", alt: "L'intérieur d'une farm house : table dressée, poêle à bois et porte-fenêtre." },
-        { src: "img/stay/farms-chambre.webp", alt: "Une chambre d'une farm house : papier peint nénuphars et armoire en cannage." }
+        { src: "img/stay/farms-chambre.webp", alt: "Une chambre d'une farm house : papier peint nénuphars et armoire en cannage." },
+        { src: "img/stay/farms-salle-de-bain.webp", alt: "La salle de bain d'une farm house : double vasque et carrelage en zellige." }
       ] },
     lofts:  { title: "stay.lofts", photos: [{ src: "img/lofts.jpg", alt: "Un des lofts du domaine." }] },
     yurts:  { title: "stay.yurts", photos: [
