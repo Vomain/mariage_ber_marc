@@ -44,7 +44,7 @@
 
 html { scroll-behavior: smooth; background: var(--page); }
 /* l'ancre d'une section s'arrête juste sous la barre du haut (hauteur mesurée par script.js) */
-.section, .hero { scroll-margin-top: var(--nav-h, 72px); }
+.section, .hero { scroll-margin-top: calc(var(--nav-h, 72px) + 14px); }
 
 body {
   margin: 0;
