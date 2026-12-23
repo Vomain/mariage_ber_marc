@@ -21,7 +21,7 @@
 
   <main class="rsvp">
     <h2>Serez-vous là ?</h2>
-    <p class="rsvp__lead">Merci de nous répondre avant le 14 février 2027.</p>
+    <p class="rsvp__deadline">Réponse attendue avant le <strong>14 février 2027</strong></p>
     <p class="rsvp__test">Version d'essai : aucune réponse n'est encore envoyée.</p>
 
     <form id="form" novalidate>
@@ -34,6 +34,7 @@
       <div id="details" hidden>
         <div class="rsvp__card">
           <label class="field">Votre adresse e-mail<input type="email" id="email" autocomplete="email" maxlength="120" /></label>
+          <label class="field">Votre numéro de téléphone (facultatif)<input type="tel" id="phone" autocomplete="tel" maxlength="30" /></label>
         </div>
 
         <div id="people"></div>
@@ -45,7 +46,8 @@
 
         <div class="rsvp__card">
           <label class="check" id="sitter" data-coming hidden><input type="checkbox" /> Nous aurons besoin de la baby-sitter</label>
-          <label class="field" data-coming>Hébergement
+          <div data-coming>
+          <label class="field">Hébergement
             <select>
               <option>Je me loge ailleurs</option>
               <option>Les Lodges</option>
@@ -54,6 +56,8 @@
               <option>Les Yourtes</option>
             </select>
           </label>
+          <p class="rsvp__more"><a href="../#dormir" target="_blank" rel="noopener">Voir le détail des hébergements →</a></p>
+          </div>
           <label class="field">Un petit mot<textarea rows="3" maxlength="1000"></textarea></label>
           <p class="rsvp__small">Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.</p>
         </div>
@@ -76,7 +80,10 @@
       <legend class="sr-only">Invité</legend>
       <h3></h3>
       <label class="field">Prénom et nom<input type="text" class="name" maxlength="80" /></label>
-      <label class="field" data-child>Âge<input type="number" min="0" max="17" inputmode="numeric" /></label>
+      <div data-child>
+        <p class="rsvp__small" data-coming>Nous prévoyons une baby-sitter sur place.</p>
+        <label class="field">Âge<input type="number" min="0" max="17" inputmode="numeric" /></label>
+      </div>
       <div data-coming>
         <p class="rsvp__small">Présent(e) à :</p>
         <div class="moments">
