@@ -27,9 +27,9 @@
   --blush:   #f7e9b0;
   --slate:   #3b5580;   /* buttons */
   --navy:    #26385c;   /* headings, footer */
-  --ink:     #2e3342;   /* body text */
-  --muted:   #6b6f80;
-  --blue:    #5871a0;   /* small caps labels */
+  --ink:     #26385c;   /* body text */
+  --muted:   #46629a;
+  --blue:    #46629a;   /* small caps labels */
   --sky:     #8aa9c8;   /* pale blue of the drawings */
   --line:    rgba(30,58,110,.14);
   --amber:   #46629a;   /* links and small accents (blue) */
@@ -53,14 +53,7 @@ body {
   font-weight: 500;
   line-height: 1.7;
   color: var(--ink);
-  background-color: var(--cream);
-  /* very soft watercolour wash across the page */
-  background-image:
-    radial-gradient(circle at 12% 8%,  rgba(247,233,176,.55), transparent 42%),
-    radial-gradient(circle at 88% 22%, rgba(238,212,125,.22), transparent 45%),
-    radial-gradient(circle at 22% 88%, rgba(247,233,176,.45), transparent 48%),
-    radial-gradient(circle at 78% 96%, rgba(255,248,222,.60), transparent 46%);
-  background-attachment: fixed;
+  background-color: var(--pastel-y);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -78,7 +71,7 @@ em { font-style: italic; }
 .center { text-align: center; }
 .lead { font-size: 1.06rem; color: var(--muted); }
 .hint { font-size: .85rem; color: var(--muted); font-style: italic; }
-.note { background: #fff; border-left: 3px solid var(--gold); padding: 14px 18px; font-size: .95rem; margin: 0 0 1.8rem; }
+.note { background: var(--pastel-y); border-left: 3px solid var(--gold); padding: 14px 18px; font-size: .95rem; margin: 0 0 1.8rem; }
 
 /* ---------- buttons ---------- */
 .btn {
@@ -147,6 +140,8 @@ em { font-style: italic; }
 .hero {
   position: relative;
   background: #fff;
+  width: min(1180px, calc(100% - 32px)); margin: 16px auto 0;
+  border-radius: 28px; box-shadow: var(--card-shadow);
   padding: 64px 12px 24px;
   overflow: hidden;
   text-align: center;
@@ -233,25 +228,20 @@ em { font-style: italic; }
 .countdown__label { text-transform: uppercase; letter-spacing: .16em; font-size: .62rem; color: var(--muted); margin-top: 6px; }
 
 /* ---------- sections ---------- */
-.section { padding: clamp(56px, 8vw, 96px) 0; }
-/* Section backgrounds: alternating pale yellow / pale blue. Each section starts with a few soft layered waves
-   in the previous section's colour (SVG data URIs), so the colour change fades in as an undulation. */
-:root {
-  --wave-from-white:  url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 140%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0%2C0H1440V105C1200%2C79 960%2C131 720%2C105S240%2C79 0%2C105Z%22 fill=%22%23ffffff%22 fill-opacity=%220.22%22/%3E%3Cpath d=%22M0%2C0H1440V80C1200%2C104 960%2C56 720%2C80S240%2C104 0%2C80Z%22 fill=%22%23ffffff%22 fill-opacity=%220.3%22/%3E%3Cpath d=%22M0%2C0H1440V55C1200%2C35 960%2C75 720%2C55S240%2C35 0%2C55Z%22 fill=%22%23ffffff%22 fill-opacity=%220.45%22/%3E%3Cpath d=%22M0%2C0H1440V30C1200%2C44 960%2C16 720%2C30S240%2C44 0%2C30Z%22 fill=%22%23ffffff%22 fill-opacity=%221%22/%3E%3C/svg%3E");
-  --wave-from-yellow: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 140%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0%2C0H1440V105C1200%2C79 960%2C131 720%2C105S240%2C79 0%2C105Z%22 fill=%22%23fffaea%22 fill-opacity=%220.22%22/%3E%3Cpath d=%22M0%2C0H1440V80C1200%2C104 960%2C56 720%2C80S240%2C104 0%2C80Z%22 fill=%22%23fffaea%22 fill-opacity=%220.3%22/%3E%3Cpath d=%22M0%2C0H1440V55C1200%2C35 960%2C75 720%2C55S240%2C35 0%2C55Z%22 fill=%22%23fffaea%22 fill-opacity=%220.45%22/%3E%3Cpath d=%22M0%2C0H1440V30C1200%2C44 960%2C16 720%2C30S240%2C44 0%2C30Z%22 fill=%22%23fffaea%22 fill-opacity=%221%22/%3E%3C/svg%3E");
-  --wave-from-blue:   url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 140%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0%2C0H1440V105C1200%2C79 960%2C131 720%2C105S240%2C79 0%2C105Z%22 fill=%22%23ffffff%22 fill-opacity=%220.22%22/%3E%3Cpath d=%22M0%2C0H1440V80C1200%2C104 960%2C56 720%2C80S240%2C104 0%2C80Z%22 fill=%22%23ffffff%22 fill-opacity=%220.3%22/%3E%3Cpath d=%22M0%2C0H1440V55C1200%2C35 960%2C75 720%2C55S240%2C35 0%2C55Z%22 fill=%22%23ffffff%22 fill-opacity=%220.45%22/%3E%3Cpath d=%22M0%2C0H1440V30C1200%2C44 960%2C16 720%2C30S240%2C44 0%2C30Z%22 fill=%22%23ffffff%22 fill-opacity=%221%22/%3E%3C/svg%3E");
+/* The page is always pale yellow; every section is a white rounded card with a soft drop shadow. */
+:root { --card-shadow: 0 14px 44px rgba(38, 56, 92, .10), 0 2px 10px rgba(38, 56, 92, .06); --card-radius: 28px; }
+.section {
+  position: relative; overflow: hidden;
+  width: min(1180px, calc(100% - 32px)); margin: 28px auto;
+  padding: clamp(48px, 7vw, 88px) 0;
+  background: #fff; border-radius: var(--card-radius); box-shadow: var(--card-shadow);
 }
-.section--yellow { background: var(--wave-from-blue) top left / 100% 130px no-repeat, var(--pastel-y); }
-.section--blue   { background: var(--wave-from-yellow) top left / 100% 130px no-repeat, var(--pastel-b); }
-#rsvp.section--yellow { background: var(--wave-from-white) top left / 100% 130px no-repeat, var(--pastel-y); }
-@media (max-width: 700px) {
-  .section--yellow, .section--blue, #rsvp.section--yellow { background-size: 100% 80px, auto; }
-}
+@media (max-width: 700px) { .section { width: calc(100% - 20px); margin: 18px auto; --card-radius: 20px; border-radius: 20px; } }
 .section--accent { color: var(--ink); }
 .section--accent h2, .section--accent .lead { color: var(--navy); }
 .section--accent .btn { background: var(--navy); border-color: var(--navy); color: #fffaf0; }
 .section--accent .btn:hover { background: #ffffff; border-color: #fffdf5; color: var(--navy); }
-.section--accent .hint { color: #3d4a6b; }
+.section--accent .hint { color: var(--navy); }
 .section--accent a:not(.btn) { color: var(--navy); text-decoration: underline; }
 
 /* ---------- split ---------- */
@@ -300,7 +290,7 @@ em { font-style: italic; }
 .callout {
   margin-top: 2.5rem;
   padding: 26px 28px;
-  background: var(--paper);
+  background: var(--pastel-y);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
@@ -309,7 +299,7 @@ em { font-style: italic; }
 /* ---------- cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin: 2.4rem 0; }
 .card {
-  background: var(--paper);
+  background: var(--pastel-y);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 24px 22px;
@@ -497,7 +487,7 @@ body.modal-open { overflow: hidden; }
 .access__row p { margin: 0; color: var(--muted); }
 
 /* ---------- gifts ---------- */
-.gift { margin: 1.6rem 0; padding: 24px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.gift { margin: 1.6rem 0; padding: 24px; background: var(--pastel-y); border: 1px solid var(--line); border-radius: var(--radius); }
 .iban { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1rem; letter-spacing: .04em; word-break: break-all; color: var(--navy); }
 
 /* ---------- faq ---------- */
@@ -518,7 +508,7 @@ body.modal-open { overflow: hidden; }
 .faq details p { color: var(--muted); padding: 0 30px 10px 0; margin: 0; }
 
 /* ---------- footer ---------- */
-.footer { background: var(--navy); color: #f1e9c8; padding: 56px 0; }
+.footer { margin-top: 28px; background: var(--navy); color: #f1e9c8; padding: 56px 0; }
 .footer__names { font-family: var(--serif); font-size: 1.5rem; color: #fffaf0; margin-bottom: .2em; }
 .footer__date { font-size: .9rem; letter-spacing: .06em; margin-bottom: 1.2rem; }
 .footer__tagline { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: #f3e9c6; margin-bottom: 1.4rem; }
