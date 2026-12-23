@@ -62,7 +62,7 @@
       "programme.d1": "Samedi 10 juillet",
       "programme.d2": "Dimanche 11 juillet",
       "dress.tenues": "<h2>Tenues</h2><ul><li>Pour la cérémonie le samedi : <strong>tenue élégante</strong></li><li>Pour le brunch du dimanche : <strong>tenue blanche</strong></li></ul>",
-      "dress.activites": "<h2>Activités</h2><p>Bonus : si vous voulez profiter des activités sportives du domaine (tennis, volley, piscine), n’oubliez pas d’apporter votre maillot et une paire de baskets.</p>",
+      "dress.activites": "<h2>Activités</h2><p>Si vous voulez profiter des activités sportives du domaine (tennis, volley, piscine), n’oubliez pas d’apporter votre maillot et une paire de baskets.</p>",
 
       "stay.title": "Où dormir",
       "stay.intro": "Des hébergements se trouvent sur place, au Domaine Le Mezo.",
@@ -108,7 +108,7 @@
       "quiz.placeholder": "[Plan du château — à remplacer]",
 
       "gifts.title": "Liste de cadeaux",
-      "gifts.intro": "On a hâte de fêter ce moment avec vous ! Si vous souhaitez participer à notre cagnotte pour nos projets futurs, veuillez cliquer sur le lien ci-dessous.",
+      "gifts.intro": "On a hâte de fêter ce moment avec vous ! Si vous souhaitez participer à notre cagnotte pour nos projets futurs, vous pouvez cliquer sur le lien ci-dessous.",
       "gifts.cagnotteOnline": "Cagnotte en ligne",
       "gifts.cta": "Participer à la cagnotte",
       "gifts.cagnotteTitle": "Sur place",
@@ -184,7 +184,7 @@
       "programme.d1": "Saturday 10 July",
       "programme.d2": "Sunday 11 July",
       "dress.tenues": "<h2>Outfits</h2><ul><li>For the ceremony on Saturday: <strong>elegant attire</strong></li><li>For the Sunday brunch: <strong>all white</strong></li></ul>",
-      "dress.activites": "<h2>Activities</h2><p>Bonus: if you want to enjoy the sports activities at the domain (tennis, volleyball, swimming pool), remember to bring your swimsuit and a pair of sneakers.</p>",
+      "dress.activites": "<h2>Activities</h2><p>If you want to enjoy the sports activities at the domain (tennis, volleyball, swimming pool), remember to bring your swimsuit and a pair of sneakers.</p>",
 
       "stay.title": "Where to stay",
       "stay.intro": "Accommodation is available on site, at Domaine Le Mezo.",
