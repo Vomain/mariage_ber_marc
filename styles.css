@@ -289,7 +289,7 @@ em { font-style: italic; }
 
 /* ---------- timeline ---------- */
 .timeline { list-style: none; margin: 2.4rem 0; padding: 0; position: relative; }
-.timeline__day { font-family: var(--serif); font-size: 1.45rem; color: var(--navy); padding: 22px 0 2px; }
+.timeline__day { font-family: var(--serif); font-weight: 600; font-size: 1.45rem; color: var(--navy); padding: 22px 0 2px; }
 .timeline__day:first-child { padding-top: 0; }
 .timeline__item { display: grid; grid-template-columns: 100px 1fr; gap: 12px; padding: 8px 0 8px 2.2rem; align-items: baseline; }
 .timeline__time { font-family: var(--serif); font-size: 1.25rem; color: var(--amber); text-align: left; }
