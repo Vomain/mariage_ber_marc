@@ -36,8 +36,7 @@
 
   --display: "Tall Films", "Cormorant Garamond", Georgia, serif;
   --serif: "Cormorant Garamond", Georgia, serif;
-  --script: "WindSong", "Cormorant Garamond", Georgia, cursive;
-  --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Cormorant Garamond", Georgia, serif;
 
   --maxw: 1080px;
   --radius: 3px;
@@ -50,8 +49,8 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: var(--sans);
-  font-weight: 300;
-  font-size: 17px;
+  font-size: 19px;
+  font-weight: 500;
   line-height: 1.7;
   color: var(--ink);
   background-color: var(--cream);
