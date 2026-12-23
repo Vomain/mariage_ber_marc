@@ -161,8 +161,9 @@ em { font-style: italic; }
   overflow: hidden;
   text-align: center;
 }
-.hero::before { content: ""; position: absolute; inset: 16px; border: 1px solid rgba(214, 174, 60, .75); border-radius: 18px; pointer-events: none; }
-.hero::after { content: ""; position: absolute; inset: 22px; border: 1px solid rgba(214, 174, 60, .35); border-radius: 13px; pointer-events: none; }
+.hero::before { content: ""; position: absolute; inset: 20px; border: 1px solid rgba(214, 174, 60, .8); border-radius: 3px; pointer-events: none; }
+.hero::after { content: ""; position: absolute; inset: 16px; pointer-events: none;
+  background: linear-gradient(var(--gold), var(--gold)) 0 0 / 9px 9px no-repeat, linear-gradient(var(--gold), var(--gold)) 100% 0 / 9px 9px no-repeat, linear-gradient(var(--gold), var(--gold)) 0 100% / 9px 9px no-repeat, linear-gradient(var(--gold), var(--gold)) 100% 100% / 9px 9px no-repeat; } }
 .hero__frame { width: min(940px, 100%); margin: 0 auto; }
 /* a single yellow laurel above the names: two identical sprigs, the second mirrored */
 .hero__laurel { display: flex; justify-content: center; gap: 4px; margin-bottom: 18px; }
