@@ -26,7 +26,8 @@
   --gold:    #d8b94a;
   --blush:   #f7e9b0;
   --slate:   #3b5580;   /* buttons */
-  --navy:    #26385c;   /* headings, footer */
+  --navy:    #26385c;   /* headings */
+  --band:    #4a6490;   /* top bar and footer: softer blue, closer to the pale yellow */
   --ink:     #26385c;   /* body text */
   --muted:   #46629a;
   --blue:    #46629a;   /* small caps labels */
@@ -99,9 +100,9 @@ em { font-style: italic; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--navy);
+  background: var(--band);
   color: #f1e9c8;
-  box-shadow: 0 2px 14px rgba(38, 56, 92, .25);
+  box-shadow: 0 2px 14px rgba(38, 56, 92, .18);
 }
 .nav__inner {
   max-width: var(--maxw);
@@ -468,7 +469,8 @@ body.modal-open { overflow: hidden; }
 .faq details p { color: var(--muted); padding: 0 30px 10px 0; margin: 0; }
 
 /* ---------- footer ---------- */
-.footer { margin-top: 28px; background: var(--navy); color: #f1e9c8; padding: 56px 0; }
+.footer { margin-top: 0; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 140%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0%2C0H1440V105C1200%2C79 960%2C131 720%2C105S240%2C79 0%2C105Z%22 fill=%22%23fffaea%22 fill-opacity=%220.22%22/%3E%3Cpath d=%22M0%2C0H1440V80C1200%2C104 960%2C56 720%2C80S240%2C104 0%2C80Z%22 fill=%22%23fffaea%22 fill-opacity=%220.3%22/%3E%3Cpath d=%22M0%2C0H1440V55C1200%2C35 960%2C75 720%2C55S240%2C35 0%2C55Z%22 fill=%22%23fffaea%22 fill-opacity=%220.45%22/%3E%3Cpath d=%22M0%2C0H1440V30C1200%2C44 960%2C16 720%2C30S240%2C44 0%2C30Z%22 fill=%22%23fffaea%22 fill-opacity=%221%22/%3E%3C/svg%3E") top left / 100% 110px no-repeat, var(--band); color: #f1e9c8; padding: 118px 0 56px; }
+@media (max-width: 700px) { .footer { background-size: 100% 70px, auto; padding-top: 84px; } }
 .footer__names { font-family: var(--serif); font-size: 1.5rem; color: #fffaf0; margin-bottom: .2em; }
 .footer__date { font-size: .9rem; letter-spacing: .06em; margin-bottom: 1.2rem; }
 .footer__tagline { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: #f3e9c6; margin-bottom: 1.4rem; }
