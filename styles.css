@@ -605,3 +605,5 @@ body.modal-open { overflow: hidden; }
 
 .callout .dress h3 { margin: 0 0 .3em; }
 .callout .dress ul + h3 { margin-top: .9em; }
+
+.hero__venue-art { display: block; width: clamp(170px, 46vw, 230px); height: auto; }
