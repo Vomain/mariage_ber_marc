@@ -569,24 +569,36 @@ body.modal-open { overflow: hidden; }
 
 .hero__venue-art { display: block; width: clamp(170px, 46vw, 230px); height: auto; }
 
-/* laurel sprigs in the corners of every section card (RSVP has its own as <img>) */
+/* laurel sprigs in the corners of every section card; position and size differ a little from one section to the next */
 .section:not(#rsvp) {
+  --ax: -4px; --ay: -6px; --ak: 1;
+  --bx: -3px; --by: 8px;  --bk: 1;
+  --cx: 3%;   --cy: -4px; --ck: 1;
   background-image:
     url(img/faire-part/branches-g.webp),
     url(img/faire-part/branches-d.webp),
     url(img/faire-part/branches-bas-d.webp);
   background-repeat: no-repeat;
-  background-position: left -4px top -6px, right -3px top 8px, left 3% bottom -4px;
-  background-size: clamp(56px, 7vw, 92px) auto, clamp(38px, 5vw, 66px) auto, clamp(54px, 8vw, 110px) auto;
+  background-position: left var(--ax) top var(--ay), right var(--bx) top var(--by), left var(--cx) bottom var(--cy);
+  background-size: calc(clamp(56px, 7vw, 92px) * var(--ak)) auto, calc(clamp(38px, 5vw, 66px) * var(--bk)) auto, calc(clamp(54px, 8vw, 110px) * var(--ck)) auto;
 }
+#programme { --ax: -4px; --ay: -6px;  --ak: 1;    --bx: -3px;  --by: 8px;  --bk: .9;   --cx: 3%;  --cy: -4px; --ck: 1; }
+#dormir    { --ax: 10px; --ay: -12px; --ak: .85;  --bx: -8px;  --by: 30px; --bk: 1.1;  --cx: 7%;  --cy: -2px; --ck: .8; }
+#venir     { --ax: -10px; --ay: 14px; --ak: 1.05; --bx: 6px;   --by: -4px; --bk: .8;   --cx: 2%;  --cy: -8px; --ck: 1.15; }
+#contact   { --ax: 4px;  --ay: -10px; --ak: .9;   --bx: -4px;  --by: 22px; --bk: 1;    --cx: 12%; --cy: -3px; --ck: .9; }
+#visiter   { --ax: -6px; --ay: 6px;   --ak: 1.1;  --bx: 2px;   --by: 4px;  --bk: .85;  --cx: 5%;  --cy: -6px; --ck: 1; }
+#plan      { --ax: 8px;  --ay: -4px;  --ak: .8;   --bx: -10px; --by: 16px; --bk: 1.05; --cx: 1%;  --cy: -2px; --ck: 1.1; }
+#cadeaux   { --ax: -2px; --ay: -14px; --ak: 1;    --bx: 4px;   --by: 28px; --bk: .9;   --cx: 9%;  --cy: -5px; --ck: .85; }
+#faq       { --ax: 6px;  --ay: 8px;   --ak: .95;  --bx: -6px;  --by: 10px; --bk: 1;    --cx: 4%;  --cy: -7px; --ck: 1.05; }
 .section:not(#rsvp) .wrap:not(.wrap--narrow) { max-width: 1000px; }
 @media (max-width: 700px) {
   .section:not(#rsvp) {
     background-image: url(img/faire-part/branches-bas-d.webp);
-    background-position: left 3% bottom -3px;
-    background-size: 56px auto;
+    background-position: left var(--cx) bottom var(--cy);
+    background-size: calc(56px * var(--ck)) auto;
   }
 }
+
 
 .callout h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: .35em; }
 .callout .dress p { margin: 0; }
