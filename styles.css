@@ -563,3 +563,4 @@ body.modal-open { overflow: hidden; }
   html { scroll-behavior: auto; }
   .card:hover { transform: none; }
 }
+.hero__agenda { margin: 1.6rem 0 0; }
