@@ -178,7 +178,10 @@ em { font-style: italic; }
 
 .hero__content { position: relative; z-index: 1; padding: 4px 0; }
 .hero__names { margin: 0; display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3vw, 22px); line-height: 1; }
-.hero__names img { height: clamp(50px, 14.5vw, 84px); width: auto; }
+/* both names use the same scale, so the strokes have the same thickness */
+.hero__names { --u: clamp(.211px, .0612vw, .354px); }
+.hero__names .n-ber { width: calc(556 * var(--u)); height: auto; }
+.hero__names .n-marc { width: calc(340 * var(--u)); height: auto; }
 .hero__names .amp { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: clamp(2rem, 8vw, 3.2rem); color: var(--butter); line-height: 1; }
 .hero__date-art { display: block; width: clamp(110px, 30vw, 160px); height: auto; margin: 10px auto 0; }
 .hero__where { display: flex; flex-direction: column; align-items: center; gap: .15rem; margin: 1.1rem 0 2rem; }
