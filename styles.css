@@ -99,9 +99,9 @@ em { font-style: italic; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 251, 236, .88);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
+  background: var(--navy);
+  color: #f1e9c8;
+  box-shadow: 0 2px 14px rgba(38, 56, 92, .25);
 }
 .nav__inner {
   max-width: var(--maxw);
@@ -111,14 +111,14 @@ em { font-style: italic; }
   align-items: center;
   gap: 20px;
 }
-.nav__brand { font-family: var(--serif); font-size: 1.15rem; letter-spacing: .06em; color: var(--navy); font-weight: 600; }
+.nav__brand { font-family: var(--serif); font-size: 1.15rem; letter-spacing: .06em; color: #fffaf0; font-weight: 600; }
 .nav__brand:hover { text-decoration: none; }
 .nav__links { display: flex; gap: 18px; margin-left: auto; flex-wrap: wrap; }
-.nav__links a { font-size: .82rem; letter-spacing: .04em; color: var(--ink); opacity: .85; }
-.nav__links a:hover { opacity: 1; color: var(--amber); text-decoration: none; }
+.nav__links a { font-size: .95rem; letter-spacing: .04em; color: #f1e9c8; opacity: .9; }
+.nav__links a:hover { opacity: 1; color: var(--butter); text-decoration: none; }
 .nav__right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
 .nav__right .lang { margin-right: 4px; }
-.nav__links + .nav__right { padding-left: 20px; border-left: 1px solid var(--line); }
+.nav__links + .nav__right { padding-left: 20px; border-left: 1px solid rgba(241, 233, 200, .3); }
 .nav__links + .nav__right { margin-left: 0; }
 
 .lang {
@@ -126,13 +126,15 @@ em { font-style: italic; }
   align-items: center;
   justify-content: center;
   background: transparent;
-  border: 1px solid var(--slate);
+  border: 1px solid rgba(241, 233, 200, .55);
   border-radius: var(--radius);
   padding: 6px 9px;
   cursor: pointer;
 }
 .lang svg { display: block; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
-.lang:hover { border-color: var(--amber); }
+.lang:hover { border-color: var(--butter); }
+.nav .btn { background: var(--butter); border-color: var(--butter); color: var(--navy); }
+.nav .btn:hover { background: #fffaf0; border-color: #fffaf0; color: var(--navy); }
 
 /* ---------- hero ---------- */
 /* White page, like the front of the faire-part: names and date in the middle,
