@@ -71,7 +71,7 @@ em { font-style: italic; }
 .center { text-align: center; }
 .lead { font-size: 1.06rem; color: var(--muted); }
 .hint { font-size: .85rem; color: var(--muted); font-style: italic; }
-.note { background: var(--pastel-y); border-left: 3px solid var(--gold); padding: 14px 18px; font-size: .95rem; margin: 0 0 1.8rem; }
+.note { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(38, 56, 92, .09); padding: 16px 22px; font-size: .95rem; margin: 0 0 1.8rem; }
 
 /* ---------- buttons ---------- */
 .btn {
@@ -243,7 +243,7 @@ em { font-style: italic; }
   min-height: 320px;
   border: 1px dashed var(--slate);
   border-radius: var(--radius);
-  background: repeating-linear-gradient(45deg, #fbf5de, #fbf5de 12px, #f5ecc6 12px, #f5ecc6 24px);
+  background: repeating-linear-gradient(45deg, #f4f6fa, #f4f6fa 12px, #eaeef5 12px, #eaeef5 24px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -280,17 +280,18 @@ em { font-style: italic; }
   padding: 26px 28px;
   background: var(--cream);
   border: 1px solid var(--line);
-  border-radius: 6px;
-  box-shadow: 0 10px 30px rgba(38, 56, 92, .10);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(38, 56, 92, .09);
 }
 .callout h3 { margin-bottom: .4em; }
 
 /* ---------- cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin: 2.4rem 0; }
 .card {
-  background: var(--pastel-y);
+  background: var(--cream);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(38, 56, 92, .09);
   padding: 24px 22px;
   transition: transform .18s ease, box-shadow .18s ease;
 }
@@ -315,7 +316,7 @@ em { font-style: italic; }
   font-style: italic;
   color: var(--muted);
   border-bottom: 1px dashed var(--slate);
-  background: repeating-linear-gradient(45deg, #fbf5de, #fbf5de 12px, #f5ecc6 12px, #f5ecc6 24px);
+  background: repeating-linear-gradient(45deg, #f4f6fa, #f4f6fa 12px, #eaeef5 12px, #eaeef5 24px);
 }
 .card__body { padding: 18px 18px 22px; }
 @media (max-width: 900px) {
@@ -379,7 +380,7 @@ body.modal-open { overflow: hidden; }
   justify-content: center;
   color: var(--muted);
   font-style: italic;
-  background: repeating-linear-gradient(45deg, #fbf5de, #fbf5de 12px, #f5ecc6 12px, #f5ecc6 24px);
+  background: repeating-linear-gradient(45deg, #f4f6fa, #f4f6fa 12px, #eaeef5 12px, #eaeef5 24px);
 }
 .stay-modal__body { padding: 18px 26px 22px; }
 .stay-modal__body h3 { font-size: 1.6rem; }
@@ -392,10 +393,10 @@ body.modal-open { overflow: hidden; }
   margin: 2.2rem 0 0;
   background: var(--cream);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 14px;
   overflow: hidden;
   color: var(--ink);
-  box-shadow: 0 10px 30px rgba(74, 65, 38, .10);
+  box-shadow: 0 10px 30px rgba(38, 56, 92, .09);
   transition: transform .18s ease, box-shadow .18s ease;
 }
 .mapcard:hover { text-decoration: none; transform: translateY(-3px); box-shadow: 0 16px 38px rgba(74, 65, 38, .16); }
@@ -445,7 +446,7 @@ body.modal-open { overflow: hidden; }
   font-size: .85rem;
   font-style: italic;
   color: var(--muted);
-  background: repeating-linear-gradient(45deg, #fbf5de, #fbf5de 12px, #f5ecc6 12px, #f5ecc6 24px);
+  background: repeating-linear-gradient(45deg, #f4f6fa, #f4f6fa 12px, #eaeef5 12px, #eaeef5 24px);
 }
 .slide__body { padding: 16px 18px 20px; }
 .slide__body h3 { margin-bottom: .3em; }
@@ -476,7 +477,7 @@ body.modal-open { overflow: hidden; }
 .access__row p { margin: 0; color: var(--muted); }
 
 /* ---------- gifts ---------- */
-.gift { margin: 1.6rem 0; padding: 24px; background: var(--pastel-y); border: 1px solid var(--line); border-radius: var(--radius); }
+.gift { margin: 1.6rem 0; padding: 26px 28px; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(38, 56, 92, .09); }
 .iban { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1rem; letter-spacing: .04em; word-break: break-all; color: var(--navy); }
 
 /* ---------- faq ---------- */
