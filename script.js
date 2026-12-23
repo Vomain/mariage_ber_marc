@@ -84,7 +84,6 @@
       "stay.prev": "Photo précédente",
       "stay.next": "Photo suivante",
       "stay.noPhoto": "Les photos arrivent bientôt.",
-      "stay.hint": "L'ouverture des réservations pour la veille du mariage se fait 90 jours avant l'événement.",
 
       "venue.title": "Comment venir",
       "venue.train": "En train",
@@ -209,7 +208,6 @@
       "stay.prev": "Previous photo",
       "stay.next": "Next photo",
       "stay.noPhoto": "Photos coming soon.",
-      "stay.hint": "Bookings for the night before the wedding open 90 days before the event.",
 
       "venue.title": "Getting there",
       "venue.train": "By train",
