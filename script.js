@@ -517,6 +517,7 @@
     var ratios = [287 / 224, 240 / 370, 182 / 326, 367 / 279];
     function build() {
       inner.innerHTML = "";
+      var old = document.querySelector(".hero__laurels"); if (old) old.remove();
       var hero = document.querySelector(".hero"), W = inner.clientWidth, H = hero ? hero.getBoundingClientRect().bottom + (window.pageYOffset || 0) : 0;
       var cell = 66, cols = Math.max(2, Math.floor(W / cell)), rows = Math.floor(H / cell), cw = W / cols, ch = H / rows, seed = 11;
       function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -526,6 +527,13 @@
         var b = n.getBoundingClientRect();
         if (b.height > 0) boxes.push({ l: b.left + sx - ox + 16, r: b.right + sx - ox - 16, t: b.top + sy + 16, b: b.bottom + sy - 16 });
       });
+      var back = null;
+      if (hero && boxes.length) {
+        back = document.createElement("div");
+        back.className = "hero__laurels";
+        back.setAttribute("aria-hidden", "true");
+        hero.insertBefore(back, hero.firstChild);
+      }
       function inside(x1, y1, x2, y2) {
         for (var i = 0; i < boxes.length; i++) { var o = boxes[i]; if (x1 >= o.l && x2 <= o.r && y1 >= o.t && y2 <= o.b) return true; }
         return false;
@@ -540,7 +548,11 @@
           el.className = "page-laurels__s";
           el.style.cssText = "top:" + (cy - h / 2) + "px;left:" + (cx - w / 2) + "px;width:" + w + "px;height:" + h +
             "px;opacity:" + (0.14 + rnd() * 0.12).toFixed(2) + ";background:" + colors[Math.floor(rnd() * colors.length)] + ";-webkit-mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);transform:rotate(" + Math.round(rnd() * 360) + "deg) scaleX(" + (rnd() < .5 ? 1 : -1) + ");";
-          inner.appendChild(el);
+          if (back && rnd() < 0.5) {
+            el.style.top = (cy - h / 2 - (boxes[0].t - 16)) + "px";
+            el.style.left = (cx - w / 2 - (boxes[0].l - 16)) + "px";
+            back.appendChild(el);
+          } else { el.style.opacity = (0.5 + rnd() * 0.25).toFixed(2); inner.appendChild(el); }
         }
       }
     }
