@@ -364,12 +364,7 @@
   /* ---------- accommodation: detail window with photos ---------- */
   // Up to 4 photos per type are shown in a grid (files go in img/stay/).
   var STAY = {
-    lodges: { title: "stay.lodges", photos: [
-        { src: "img/stay/chateau-1-suite.jpg", alt: "Une suite du château, aux tons bleu-gris." },
-        { src: "img/stay/chateau-2-salon.jpg", alt: "Un salon du château." },
-        { src: "img/stay/chateau-3-salle-a-manger.jpg", alt: "La salle à manger du château, avec sa fresque de poissons." },
-        { src: "img/stay/chateau-4-chambre.jpg", alt: "Une chambre du château, au papier peint de grenadiers." }
-      ] },
+    lodges: { title: "stay.lodges", photos: [{ src: "img/stay/lodges.webp", alt: "Terrasse en bois d'un lodge, fauteuils en rotin face à la forêt." }] },
     farms:  { title: "stay.farms", photos: [
         { src: "img/stay/card-farms.webp", alt: "Les farm houses : façades en pierre et jardin fleuri." },
         { src: "img/stay/farms-interieur.webp", alt: "L'intérieur d'une farm house : table dressée, poêle à bois et porte-fenêtre." },
