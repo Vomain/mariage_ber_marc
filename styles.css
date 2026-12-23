@@ -71,7 +71,7 @@ em { font-style: italic; }
 .center { text-align: center; }
 .lead { font-size: 1.06rem; color: var(--muted); }
 .hint { font-size: .85rem; color: var(--muted); font-style: italic; }
-.note { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(38, 56, 92, .09); padding: 16px 22px; font-size: .95rem; margin: 0 0 1.8rem; }
+.note { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(38, 56, 92, .09); padding: 16px 22px; font-size: .95rem; margin: 0 0 1.8rem; }
 
 /* ---------- buttons ---------- */
 .btn {
@@ -266,7 +266,7 @@ em { font-style: italic; }
 .callout {
   margin-top: 1.4rem;
   padding: 26px 28px;
-  background: var(--cream);
+  background: #fff;
   border: 1px solid var(--line);
   border-radius: 14px;
   box-shadow: 0 10px 30px rgba(38, 56, 92, .09);
@@ -276,7 +276,7 @@ em { font-style: italic; }
 /* ---------- cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin: 2.4rem 0; }
 .card {
-  background: var(--cream);
+  background: #fff;
   border: 1px solid var(--line);
   border-radius: 14px;
   box-shadow: 0 10px 30px rgba(38, 56, 92, .09);
@@ -379,7 +379,7 @@ body.modal-open { overflow: hidden; }
   grid-template-columns: clamp(104px, 28vw, 190px) 1fr;
   align-items: stretch;
   margin: 2.2rem 0 0;
-  background: var(--cream);
+  background: #fff;
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
@@ -465,7 +465,7 @@ body.modal-open { overflow: hidden; }
 .access__row p { margin: 0; color: var(--muted); }
 
 /* ---------- gifts ---------- */
-.gift { margin: 1.6rem 0; padding: 26px 28px; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(38, 56, 92, .09); }
+.gift { margin: 1.6rem 0; padding: 26px 28px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(38, 56, 92, .09); }
 .iban { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1rem; letter-spacing: .04em; word-break: break-all; color: var(--navy); }
 
 /* ---------- faq ---------- */
@@ -606,4 +606,5 @@ body.modal-open { overflow: hidden; }
   }
 }
 
-.callout h3 { font-weight: 700; }
+.callout h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: .35em; }
+.callout .dress p { margin: 0; }
