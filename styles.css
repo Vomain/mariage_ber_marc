@@ -684,5 +684,4 @@ body { position: relative; }
 .hero > *:not(.hero__laurels) { position: relative; z-index: 1; }
 
 @keyframes leafIn { from { opacity: 0; scale: .5; } to { opacity: var(--o, .2); scale: 1; } }
-@keyframes leafSway { from { transform: rotate(calc(var(--r, 0deg) - 7deg)) scaleX(var(--sx, 1)); } to { transform: rotate(calc(var(--r, 0deg) + 7deg)) scaleX(var(--sx, 1)); } }
-@media (prefers-reduced-motion: reduce) { .page-laurels__s { animation: none; opacity: var(--o, .2); } }
+@keyframes leafSway { from { transform: rotate(calc(var(--r, 0deg) - 10deg)) scaleX(var(--sx, 1)); translate: -3px -2px; } to { transform: rotate(calc(var(--r, 0deg) + 10deg)) scaleX(var(--sx, 1)); translate: 3px 3px; } }
