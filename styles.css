@@ -276,11 +276,12 @@ em { font-style: italic; }
 .timeline__what { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--navy); }
 
 .callout {
-  margin-top: 2.5rem;
+  margin-top: 1.4rem;
   padding: 26px 28px;
-  background: var(--pastel-y);
+  background: var(--cream);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(38, 56, 92, .10);
 }
 .callout h3 { margin-bottom: .4em; }
 
@@ -615,3 +616,5 @@ body.modal-open { overflow: hidden; }
     background-size: 56px auto;
   }
 }
+
+.callout h3 { font-weight: 700; }
