@@ -49,3 +49,6 @@ séparément).
 `img/faire-part/` contient les dessins du faire-part, détourés (fond transparent, WebP).
 Utilisés : branches (RSVP), maison (Où dormir), porte (Contact), bateau (À visiter), icônes de voyage (Cadeaux), pousses (FAQ), lettrage des noms (pied de page).
 Disponibles mais pas encore placés : escalier, arbre, cocktails, brin.
+
+## Police Tall Films
+`fonts/TallFilmsExpanded.woff` : Tall Films Expanded (Graham Meade), licence « usage personnel » fournie par l'utilisateur. Utilisée pour les titres de section (h2). Pour un usage commercial, contacter l'auteur.
