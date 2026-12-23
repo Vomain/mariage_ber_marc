@@ -343,35 +343,6 @@
     var timer = setInterval(tick, 1000);
   }
 
-  /* ---------- hero video: lighter portrait file on phones ---------- */
-  function initHeroVideo() {
-    var v = document.querySelector(".hero__video");
-    if (!v) return;
-    v.muted = true;
-    v.defaultMuted = true;
-    if (window.matchMedia("(max-width: 768px)").matches) {
-      v.poster = "img/hero-poster-mobile.jpg";
-      v.src = "media/hero-mobile.mp4";
-      v.load();
-    }
-    // Some browsers (low power mode, data saver) refuse autoplay: retry on the first touch, click or scroll.
-    function start() {
-      var p = v.play();
-      if (p && p.catch) {
-        p.catch(function () {
-          var evs = ["touchstart", "click", "scroll", "keydown"];
-          function retry() {
-            evs.forEach(function (e) { window.removeEventListener(e, retry, true); });
-            var q = v.play();
-            if (q && q.catch) q.catch(function () {});
-          }
-          evs.forEach(function (e) { window.addEventListener(e, retry, { capture: true, passive: true }); });
-        });
-      }
-    }
-    start();
-  }
-
   /* ---------- accommodation: detail window with photos ---------- */
   // Up to 4 photos per type are shown in a grid (files go in img/stay/).
   var STAY = {
@@ -388,15 +359,15 @@
         { src: "img/stay/farms-salle-de-bain.webp", alt: "La salle de bain d'une farm house : double vasque et carrelage en zellige." }
       ] },
     lofts:  { title: "stay.lofts", price: "stay.loftsPrice", photos: [
-        { src: "img/lofts.jpg", alt: "Un des lofts du domaine." },
+        { src: "img/lofts.webp", alt: "Un des lofts du domaine." },
         { src: "img/stay/lofts-lits.webp", alt: "Le grand espace d'un loft : lits sous rideaux, table et suspensions en rotin." },
         { src: "img/stay/lofts-cuisine.webp", alt: "La cuisine d'un loft, en bois clair." }
       ] },
     yurts:  { title: "stay.yurts", price: "stay.yurtsPrice", photos: [
-        { src: "img/stay/yourtes-1-exterieur.jpg", alt: "Une yourte du domaine vue de l’extérieur, sur son cercle de gravier." },
-        { src: "img/stay/yourtes-2-chambre.jpg", alt: "La chambre d'une yourte, avec deux lits." },
-        { src: "img/stay/yourtes-3-salon.jpg", alt: "L'intérieur d'une yourte, en bois et toile." },
-        { src: "img/stay/yourtes-4-salle-d-eau.jpg", alt: "Le coin salle d'eau d'une yourte." }
+        { src: "img/stay/yourtes-1-exterieur.webp", alt: "Une yourte du domaine vue de l’extérieur, sur son cercle de gravier." },
+        { src: "img/stay/yourtes-2-chambre.webp", alt: "La chambre d'une yourte, avec deux lits." },
+        { src: "img/stay/yourtes-3-salon.webp", alt: "L'intérieur d'une yourte, en bois et toile." },
+        { src: "img/stay/yourtes-4-salle-d-eau.webp", alt: "Le coin salle d'eau d'une yourte." }
       ] }
   };
 
@@ -559,7 +530,6 @@
   document.addEventListener("DOMContentLoaded", function () {
     initLang();
     initCountdown();
-    initHeroVideo();
     initStayModal();
     initVisitCarousel();
     initFerns();
