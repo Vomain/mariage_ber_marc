@@ -532,17 +532,23 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
   }
 
-  /* ---------- un clic sur la première section change le dessin en arrière-plan ---------- */
+  /* ---------- le dessin en arrière-plan de la première section change tout seul toutes les 2 s (et au clic) ---------- */
   function initHeroBackground() {
     var hero = document.getElementById("top");
     if (!hero) return;
-    var views = ["stairs", "boat"];
+    var views = ["stairs", "boat"], timer = null;
+    function next() {
+      var i = views.indexOf(hero.getAttribute("data-bg"));
+      hero.setAttribute("data-bg", views[(i + 1) % views.length]);
+    }
+    function start() { clearInterval(timer); timer = setInterval(next, 2000); }
+    start();
     hero.addEventListener("click", function (e) {
       if (e.target.closest("a, button")) return;
       var sel = window.getSelection && window.getSelection();
       if (sel && String(sel).length) return;
-      var i = views.indexOf(hero.getAttribute("data-bg"));
-      hero.setAttribute("data-bg", views[(i + 1) % views.length]);
+      next();
+      start();   // le prochain changement automatique repart de zéro
     });
   }
 

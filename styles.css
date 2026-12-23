@@ -164,8 +164,8 @@ em { font-style: italic; }
 .hero__art .hero__bg { left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: 0; transition: opacity .7s ease; }
 .hero__art .hero__bg--stairs { width: min(520px, 92%); }
 .hero__art .hero__bg--boat { width: min(440px, 80%); }
-.hero[data-bg="stairs"] .hero__bg--stairs { opacity: .16; }
-.hero[data-bg="boat"] .hero__bg--boat { opacity: .18; }
+.hero[data-bg="stairs"] .hero__bg--stairs { opacity: .3; }
+.hero[data-bg="boat"] .hero__bg--boat { opacity: .3; }
 /* un clic sur la section change le dessin ; cursor: pointer fait aussi réagir Safari sur iPhone et iPad */
 .hero { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .hero a, .hero button { cursor: pointer; }
