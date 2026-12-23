@@ -519,9 +519,9 @@
       inner.innerHTML = "";
       var old = document.querySelector(".hero__laurels"); if (old) old.remove();
       var hero = document.querySelector(".hero"), W = inner.clientWidth, H = hero ? hero.getBoundingClientRect().bottom + (window.pageYOffset || 0) : 0;
-      var cell = 66, cols = Math.max(2, Math.floor(W / cell)), rows = Math.floor(H / cell), cw = W / cols, ch = H / rows, seed = 11;
+      var cell = 92, cols = Math.max(2, Math.floor(W / cell)), rows = Math.floor(H / cell), cw = W / cols, ch = H / rows, seed = 11;
       function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-      var diags = [26, 38, 50, 62];
+      var diags = [30, 44, 58, 72];
       var sy = window.pageYOffset || 0, sx = window.pageXOffset || 0, ox = inner.getBoundingClientRect().left + sx, boxes = [];
       Array.prototype.forEach.call(document.querySelectorAll(".hero"), function (n) {
         var b = n.getBoundingClientRect();
