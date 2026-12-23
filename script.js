@@ -457,6 +457,41 @@
     });
   }
 
+  /* ---------- laurel sprigs: a different arrangement in the corners of each section card ---------- */
+  /* Seeded by the section id, so every card differs from the others but the page always looks the same. */
+  function initFerns() {
+    var imgs = { g: "img/faire-part/branches-g.webp", d: "img/faire-part/branches-d.webp", b: "img/faire-part/branches-bas-d.webp" };
+    var dims = { g: [547, 714], d: [307, 445], b: [527, 290] };
+    var sections = document.querySelectorAll(".section:not(#rsvp)");
+    Array.prototype.forEach.call(sections, function (sec) {
+      var h = 2166136261, id = sec.id || "section";
+      for (var i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); }
+      var a = h >>> 0;
+      function rnd() { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+      function between(lo, hi) { return lo + (hi - lo) * rnd(); }
+      var corners = ["tl", "tr", "bl", "br"];
+      corners.splice(Math.floor(rnd() * 4), 1);            // one corner stays empty
+      corners.forEach(function (c) {
+        var top = c.charAt(0) === "t", left = c.charAt(1) === "l";
+        var kind = top ? (rnd() < 0.5 ? "g" : "d") : "b";
+        var img = document.createElement("img");
+        img.className = "fern fern--" + (top ? "top" : "bottom") + " fern--" + kind;
+        img.src = imgs[kind]; img.width = dims[kind][0]; img.height = dims[kind][1];
+        img.alt = ""; img.setAttribute("aria-hidden", "true"); img.decoding = "async";
+        // g and d are drawn for the left and right top corners; bottom sprigs for the left. Mirror when on the other side.
+        var natural = kind === "g" || kind === "b";
+        var flip = (natural === left) ? 1 : -1;
+        var along = top ? between(-10, 14) + "px" : between(1, 12) + "%";
+        var across = top ? between(-14, 16) + "px" : between(-8, -2) + "px";
+        img.style.setProperty("--k", between(0.75, 1.2).toFixed(2));
+        img.style.setProperty("--fx", flip);
+        img.style[left ? "left" : "right"] = along;
+        img.style[top ? "top" : "bottom"] = across;
+        sec.insertBefore(img, sec.firstChild);
+      });
+    });
+  }
+
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initLang();
@@ -464,5 +499,6 @@
     initHeroVideo();
     initStayModal();
     initVisitCarousel();
+    initFerns();
   });
 })();
