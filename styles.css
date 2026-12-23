@@ -61,7 +61,7 @@ h3 { font-size: 1.25rem; }
 p { margin: 0 0 1em; }
 a { color: var(--amber); text-decoration: none; }
 a:hover { text-decoration: underline; }
-strong { font-weight: 500; }
+strong { font-weight: 700; }
 em { font-style: italic; }
 
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
