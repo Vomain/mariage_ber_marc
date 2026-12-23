@@ -582,10 +582,6 @@ body.modal-open { overflow: hidden; }
 }
 
 /* small travel drawings above the gift pot */
-.travel-icons { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 26px; margin: 1.8rem 0 2.4rem; }
-.travel-icons img { height: 62px; width: auto; }
-.travel-icons img.is-wide { height: 56px; }
-@media (max-width: 520px) { .travel-icons { gap: 12px 18px; } .travel-icons img { height: 48px; } }
 
 /* tiny sprouts behind the FAQ, kept to the sides so they never run through the questions */
 #faq { position: relative; overflow: hidden; }
