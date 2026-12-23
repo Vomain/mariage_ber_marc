@@ -19,20 +19,20 @@
   --cream:   #fffdf5;
   --tint:    #fdf4d3;
   --pastel-y: #fef9e4;  /* pastel yellow section background */
-  --pastel-b: #eef3fa;  /* pastel blue section background */
+  --pastel-b: #eef1f6;  /* pastel blue section background */
   --butter:  #eed47d;
   --butter-lt: #f7e9b0;
   --butter-dk: #d8b94a;
   --gold:    #d8b94a;
   --blush:   #f7e9b0;
-  --slate:   #2a4a86;   /* buttons */
-  --navy:    #1e3a6e;   /* headings, footer */
+  --slate:   #3b5580;   /* buttons */
+  --navy:    #26385c;   /* headings, footer */
   --ink:     #2e3342;   /* body text */
   --muted:   #6b6f80;
-  --blue:    #3d62a8;   /* small caps labels */
+  --blue:    #5871a0;   /* small caps labels */
   --sky:     #8aa9c8;   /* pale blue of the drawings */
   --line:    rgba(30,58,110,.14);
-  --amber:   #2f5aa6;   /* links and small accents (blue) */
+  --amber:   #46629a;   /* links and small accents (blue) */
 
   --display: "Tall Films", "Cormorant Garamond", Georgia, serif;
   --serif: "Cormorant Garamond", Georgia, serif;
