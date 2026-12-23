@@ -528,7 +528,7 @@
         if (b.width > 0) { L = Math.min(L, b.left + sx - ox); R = Math.max(R, b.right + sx - ox); T = Math.min(T, b.top + sy); B = Math.max(B, b.bottom + sy); }
       });
       if (L > R) return;
-      var mob = hb.width < 600, px = mob ? 12 : 170, py = mob ? 26 : 70, m = mob ? 14 : 26;
+      var mob = hb.width < 600, px = mob ? 14 : 230, py = mob ? 30 : 90, m = mob ? 14 : 26;
       L = Math.max(HL + m, L - px); R = Math.min(HR - m, R + px); T = Math.max(HT + m, T - py); B = Math.min(HB - m, B + py);
       var texts = [];
       Array.prototype.forEach.call(document.querySelectorAll(".hero img, .hero__names .amp, .hero__region, .countdown__unit, .hero__agenda a"), function (n) {
