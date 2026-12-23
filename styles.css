@@ -685,3 +685,20 @@ body { position: relative; }
 
 @keyframes leafCycle { 0% { opacity: 0; scale: .5; } 22% { opacity: var(--o, .2); scale: 1; } 68% { opacity: var(--o, .2); scale: 1; } 100% { opacity: 0; scale: .6; } }
 @keyframes leafSway { from { transform: rotate(calc(var(--r, 0deg) - 10deg)) scaleX(var(--sx, 1)); translate: -3px -2px; } to { transform: rotate(calc(var(--r, 0deg) + 10deg)) scaleX(var(--sx, 1)); translate: 3px 3px; } }
+
+/* ---------- timeline : version plus soignée ---------- */
+.timeline { margin: 2rem 0; }
+.timeline__day { display: flex; align-items: center; gap: 16px; font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: .02em; color: var(--navy); padding: 30px 0 22px; }
+.timeline__day::after { content: ""; flex: 1; max-width: 140px; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(214, 174, 60, 0)); }
+.timeline__day:first-child { padding-top: 0; }
+.timeline__item { grid-template-columns: 54px 1fr; gap: 20px; padding: 0 0 30px; align-items: center; }
+.timeline__item:last-child, .timeline__item:has(+ .timeline__day) { padding-bottom: 0; }
+.timeline__item + .timeline__item::before { left: 26px; top: -30px; height: 30px; width: 1px; background: var(--gold); }
+.timeline__icon { width: 54px; height: 54px; background: var(--navy); border: 0; color: var(--butter); box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--gold), 0 10px 22px rgba(38, 56, 92, .22); }
+.timeline__icon svg { width: 23px; height: 23px; stroke-width: 1.5; }
+.timeline__content { flex-direction: column; align-items: flex-start; gap: 2px; }
+.timeline__time { order: 1; font-family: var(--display); font-weight: 400; font-size: 1.7rem; line-height: 1.1; letter-spacing: .03em; color: var(--navy); background: none; border-radius: 0; padding: 0; }
+.timeline__what { order: 2; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.2rem; letter-spacing: .02em; color: var(--slate); }
+.timeline__day, .timeline__time { -webkit-text-stroke: .7px var(--navy); }
+.timeline__day { font-size: 2rem; }
+.timeline__time { font-size: 1.8rem; }
