@@ -387,7 +387,11 @@
         { src: "img/stay/farms-chambre.webp", alt: "Une chambre d'une farm house : papier peint nénuphars et armoire en cannage." },
         { src: "img/stay/farms-salle-de-bain.webp", alt: "La salle de bain d'une farm house : double vasque et carrelage en zellige." }
       ] },
-    lofts:  { title: "stay.lofts", price: "stay.loftsPrice", photos: [{ src: "img/lofts.jpg", alt: "Un des lofts du domaine." }] },
+    lofts:  { title: "stay.lofts", price: "stay.loftsPrice", photos: [
+        { src: "img/lofts.jpg", alt: "Un des lofts du domaine." },
+        { src: "img/stay/lofts-lits.webp", alt: "Le grand espace d'un loft : lits sous rideaux, table et suspensions en rotin." },
+        { src: "img/stay/lofts-cuisine.webp", alt: "La cuisine d'un loft, en bois clair." }
+      ] },
     yurts:  { title: "stay.yurts", price: "stay.yurtsPrice", photos: [
         { src: "img/stay/yourtes-1-exterieur.jpg", alt: "Une yourte du domaine vue de l’extérieur, sur son cercle de gravier." },
         { src: "img/stay/yourtes-2-chambre.jpg", alt: "La chambre d'une yourte, avec deux lits." },
