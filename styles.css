@@ -162,12 +162,6 @@ em { font-style: italic; }
   text-align: center;
 }
 .hero__frame { width: min(940px, 100%); margin: 0 auto; }
-/* ambiance de fête : confettis discrets */
-.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .7;
-  background-image: radial-gradient(circle, var(--gold) 0 3px, transparent 3.6px), radial-gradient(circle, var(--sky) 0 2.4px, transparent 3px), radial-gradient(circle, var(--butter) 0 2px, transparent 2.6px), radial-gradient(circle, var(--slate) 0 1.6px, transparent 2.2px);
-  background-size: 173px 197px, 131px 151px, 97px 113px, 211px 169px;
-  background-position: 24px 46px, 71px 103px, 13px 9px, 140px 60px;
-  -webkit-mask-image: radial-gradient(ellipse 46% 58% at 50% 48%, transparent 55%, #000 100%); mask-image: radial-gradient(ellipse 46% 58% at 50% 48%, transparent 55%, #000 100%); }
 /* a single yellow laurel above the names: two identical sprigs, the second mirrored */
 .hero__laurel { display: flex; justify-content: center; gap: 4px; margin-bottom: 18px; }
 .hero__laurel img { display: block; width: clamp(80px, 14vw, 150px); height: auto; }
