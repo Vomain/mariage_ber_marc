@@ -1,15 +1,11 @@
 /* =========================================================
    Bérénice & Marc — mariage 2027
-   Palette taken from the faire-part:
-     butter   #EED47D   main theme colour (the moka pot)
-     butter-lt#F7E9B0   pale wash
-     butter-dk#D8B94A   deeper yellow for rules and icons
-     cream    #FFFDF5   page
-     tint     #FBF4D9   alternate sections
-     navy     #1E3A6E   headings, footer (the blue of the lettering)
-     blue     #2F5AA6   buttons, links, small accents
-     sky      #8AA9C8   pale blue of the line drawings
-     ink      #2E3342   body text
+   Palette (5 colours, from the faire-part):
+     navy   #26385C  headings and body text
+     blue   #4A6490  top bar, footer, buttons, links, secondary text
+     butter #EED47D  the yellow of the ampersand, RSVP button, hovers
+     gold   #D6AE3C  deeper yellow for drawings, rules and icons
+     pale   #FFFAEA  page background (sections are white cards on it)
    ========================================================= */
 
 @font-face { font-family: "Tall Films"; src: url(fonts/TallFilmsExpanded.woff) format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -22,18 +18,18 @@
   --pastel-b: #ffffff;  /* white section background (alternates with pastel yellow) */
   --butter:  #eed47d;
   --butter-lt: #f7e9b0;
-  --butter-dk: #d8b94a;
-  --gold:    #d8b94a;
+  --butter-dk: #d6ae3c;
+  --gold:    #d6ae3c;
   --blush:   #f7e9b0;
-  --slate:   #3b5580;   /* buttons */
+  --slate:   #4a6490;   /* buttons */
   --navy:    #26385c;   /* headings */
   --band:    #4a6490;   /* top bar and footer: softer blue, closer to the pale yellow */
   --ink:     #26385c;   /* body text */
-  --muted:   #46629a;
-  --blue:    #46629a;   /* small caps labels */
+  --muted:   #4a6490;
+  --blue:    #4a6490;   /* small caps labels */
   --sky:     #8aa9c8;   /* pale blue of the drawings */
   --line:    rgba(30,58,110,.14);
-  --amber:   #46629a;   /* links and small accents (blue) */
+  --amber:   #4a6490;   /* links and small accents (blue) */
 
   --display: "Tall Films", "Cormorant Garamond", Georgia, serif;
   --serif: "Cormorant Garamond", Georgia, serif;
