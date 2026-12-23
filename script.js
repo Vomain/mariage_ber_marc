@@ -125,8 +125,6 @@
       "faq.a4": "Non, il n'y a pas de navettes prévues.",
       "faq.q9": "Y a-t-il un parking disponible sur place ?",
       "faq.a9": "Oui, le domaine dispose d'un parking spacieux pouvant accueillir jusqu'à 450 véhicules. Des places pour personnes à mobilité réduite sont également disponibles, ainsi que 6 bornes de recharge pour véhicules électriques.",
-      "faq.q5": "Faut-il réserver un hôtel ?",
-      "faq.a5": "Non, ce n'est pas obligatoire : l'hébergement est proposé sur place, au domaine. Vous pouvez aussi loger ailleurs (hôtel, Airbnb…) : voir la section « Où dormir ».",
 
       "common.photo": "[Photo du domaine]",
       "footer.date": "10 juillet 2027 · Domaine Le Mezo",
@@ -249,8 +247,6 @@
       "faq.a4": "No, there are no shuttles planned.",
       "faq.q9": "Is there parking on site?",
       "faq.a9": "Yes, the venue has a spacious car park for up to 450 vehicles. Spaces for people with reduced mobility are also available, along with 6 charging points for electric vehicles.",
-      "faq.q5": "Do I need to book a hotel?",
-      "faq.a5": "No, it is optional: accommodation is available on site at the venue. You can also stay elsewhere (hotel, Airbnb…): see the « Where to stay » section.",
 
       "common.photo": "[Venue photo]",
       "footer.date": "10 July 2027 · Domaine Le Mezo",
