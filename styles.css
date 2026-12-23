@@ -66,7 +66,7 @@ body {
 }
 
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; color: var(--navy); margin: 0 0 .5em; }
-h2 { font-family: var(--display); font-weight: 400; letter-spacing: .02em; font-size: clamp(2.1rem, 5vw, 3.1rem); }
+h2 { font-family: var(--display); font-weight: 400; letter-spacing: .03em; -webkit-text-stroke: .03em currentColor; paint-order: stroke fill; font-size: clamp(2.1rem, 5vw, 3.1rem); }
 h3 { font-size: 1.25rem; }
 p { margin: 0 0 1em; }
 a { color: var(--amber); text-decoration: none; }
