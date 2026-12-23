@@ -154,15 +154,15 @@ em { font-style: italic; }
    the little drawings all around. Drawings are positioned in % of the frame. */
 .hero {
   position: relative;
-  background: #fff;
+  background: radial-gradient(ellipse at 50% 38%, #fff 0%, #fff 45%, #f4f8fc 100%);
   width: min(1180px, calc(100% - 32px)); margin: 16px auto 0;
   border-radius: 28px; box-shadow: var(--card-shadow);
   padding: 112px 16px 100px;
   overflow: hidden;
   text-align: center;
 }
-.hero::before { content: ""; position: absolute; inset: 16px; border: 1px solid rgba(38, 56, 92, .28); border-radius: 18px; pointer-events: none; }
-.hero::after { content: ""; position: absolute; inset: 22px; border: 1px solid rgba(38, 56, 92, .12); border-radius: 13px; pointer-events: none; }
+.hero::before { content: ""; position: absolute; inset: 16px; border: 1px solid rgba(214, 174, 60, .75); border-radius: 18px; pointer-events: none; }
+.hero::after { content: ""; position: absolute; inset: 22px; border: 1px solid rgba(214, 174, 60, .35); border-radius: 13px; pointer-events: none; }
 .hero__frame { width: min(940px, 100%); margin: 0 auto; }
 /* a single yellow laurel above the names: two identical sprigs, the second mirrored */
 .hero__laurel { display: flex; justify-content: center; gap: 4px; margin-bottom: 18px; }
@@ -175,7 +175,7 @@ em { font-style: italic; }
 .hero__names { --u: clamp(.211px, .0612vw, .354px); }
 .hero__names .n-ber { width: calc(556 * var(--u)); height: auto; }
 .hero__names .n-marc { width: calc(340 * var(--u)); height: auto; }
-.hero__names .amp { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(1.6rem, 6vw, 2.4rem); color: var(--slate); line-height: 1; }
+.hero__names .amp { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(1.8rem, 6.5vw, 2.7rem); color: var(--gold); line-height: 1; }
 .hero__date-art { display: block; width: clamp(110px, 30vw, 160px); height: auto; margin: 10px auto 0; }
 .hero__where { display: flex; flex-direction: column; align-items: center; gap: .15rem; margin: 1.6rem 0 2.2rem; }
 .hero__venue {
@@ -187,7 +187,7 @@ em { font-style: italic; }
   color: var(--ink);
 }
 .hero__region { font-family: var(--sans); font-style: normal; font-weight: 500; font-size: clamp(.8rem, 2.4vw, .95rem); text-transform: uppercase; letter-spacing: .34em; padding-left: .34em; color: var(--slate); margin-top: .5rem; }
-.hero__rule { display: block; width: 56px; height: 1px; background: var(--gold); margin: 0 auto 2rem; }
+.hero__rule { display: block; width: 120px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0 auto 2rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 @media (max-width: 440px) {
@@ -672,3 +672,13 @@ body.modal-open { overflow: hidden; }
 .stay-modal__price strong { font-size: 1.25rem; }
 
 .rsvpform__notice { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; background: rgba(138, 169, 200, .18); color: var(--navy); font-size: .95rem; line-height: 1.45; }
+
+/* première section : lauriers plus présents dans les coins */
+.hero .fern--g { width: calc(clamp(80px, 11vw, 160px) * var(--k, 1)); }
+.hero .fern--d { width: calc(clamp(56px, 8vw, 116px) * var(--k, 1)); }
+.hero .fern--b { width: calc(clamp(84px, 12vw, 170px) * var(--k, 1)); }
+@media (max-width: 640px) {
+  .hero .fern--g { width: calc(66px * var(--k, 1)); }
+  .hero .fern--d { width: calc(48px * var(--k, 1)); }
+  .hero .fern--b { width: calc(80px * var(--k, 1)); }
+}
