@@ -35,8 +35,7 @@
 
       "rsvp.title": "Serez-vous là ?",
       "rsvp.lead": "Merci de nous confirmer votre présence avant le 14 février 2027.",
-      "rsvp.stay": "Vous y choisirez aussi votre hébergement : <a href=\"#dormir\">découvrir les hébergements</a>.",
-      "rsvp.lead2": "Le formulaire nous permet de vous compter pour chaque moment : cérémonie, cocktail, dîner &amp; soirée, brunch.",
+      "rsvp.stay": "Vous pourrez également y choisir votre hébergement : <a href=\"#dormir\">découvrir les hébergements</a>.",
       "rsvp.cta": "Remplir le formulaire",
 
       "place.title": "Lieu &amp; date",
@@ -157,8 +156,7 @@
 
       "rsvp.title": "Will you be there?",
       "rsvp.lead": "Please let us know before 14 February 2027.",
-      "rsvp.stay": "You will also choose your accommodation there: <a href=\"#dormir\">see the accommodation options</a>.",
-      "rsvp.lead2": "The form lets us count you for each moment: ceremony, cocktail, dinner &amp; party, brunch.",
+      "rsvp.stay": "You can also choose your accommodation there: <a href=\"#dormir\">see the accommodation options</a>.",
       "rsvp.cta": "Fill in the form",
 
       "place.title": "Place &amp; date",
