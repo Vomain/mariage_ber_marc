@@ -2,7 +2,7 @@
    Bérénice & Marc — mariage 2027
    Palette (5 colours, from the faire-part):
      navy   #26385C  headings and body text
-     blue   #4A6490  top bar, footer, buttons, links, secondary text
+     blue   #4A6490  buttons, links, secondary text (top bar and footer stay navy)
      butter #EED47D  light yellow: RSVP button, hovers, timeline pills
      gold   #D6AE3C  deeper yellow: ampersand, Château du Mezo, drawings, rules
      pale   #FFFAEA  page background (sections are white cards on it)
@@ -23,7 +23,7 @@
   --blush:   #f7e9b0;
   --slate:   #4a6490;   /* buttons */
   --navy:    #26385c;   /* headings */
-  --band:    #4a6490;   /* top bar and footer: softer blue, closer to the pale yellow */
+  --band:    #26385c;   /* top bar and footer (same as the navy) */
   --ink:     #26385c;   /* body text */
   --muted:   #4a6490;
   --blue:    #4a6490;   /* small caps labels */
