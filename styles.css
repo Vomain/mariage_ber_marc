@@ -13,9 +13,11 @@
    ========================================================= */
 
 :root {
-  --paper:   #fbf5de;
+  --paper:   #ffffff;   /* inner blocks (cards, callouts) */
   --cream:   #fffdf5;
-  --tint:    #fbf4d9;
+  --tint:    #fdf4d3;
+  --pastel-y: #fdf3cf;  /* pastel yellow section background */
+  --pastel-b: #e0eaf6;  /* pastel blue section background */
   --butter:  #eed47d;
   --butter-lt: #f7e9b0;
   --butter-dk: #d8b94a;
@@ -27,7 +29,7 @@
   --muted:   #6b6f80;
   --blue:    #3d62a8;   /* small caps labels */
   --sky:     #8aa9c8;   /* pale blue of the drawings */
-  --line:    #ece1b8;
+  --line:    rgba(30,58,110,.14);
   --amber:   #2f5aa6;   /* links and small accents (blue) */
 
   --serif: "Cormorant Garamond", Georgia, serif;
@@ -230,11 +232,12 @@ em { font-style: italic; }
 
 /* ---------- sections ---------- */
 .section { padding: clamp(56px, 8vw, 96px) 0; }
-.section--tint { background: var(--tint); }
-.section--accent { background: var(--butter); color: var(--ink); }
+.section--yellow { background: var(--pastel-y); }
+.section--blue { background: var(--pastel-b); }
+.section--accent { color: var(--ink); }
 .section--accent h2, .section--accent .lead { color: var(--navy); }
 .section--accent .btn { background: var(--navy); border-color: var(--navy); color: #fffaf0; }
-.section--accent .btn:hover { background: #fffdf5; border-color: #fffdf5; color: var(--navy); }
+.section--accent .btn:hover { background: #ffffff; border-color: #fffdf5; color: var(--navy); }
 .section--accent .hint { color: #3d4a6b; }
 .section--accent a:not(.btn) { color: var(--navy); text-decoration: underline; }
 
