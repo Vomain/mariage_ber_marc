@@ -487,7 +487,6 @@ body.modal-open { overflow: hidden; }
 .footer__date { font-size: .9rem; letter-spacing: .06em; margin-bottom: 1.2rem; }
 .footer__tagline { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--navy); margin-bottom: 1.4rem; }
 .footer__note { font-size: .82rem; color: var(--amber); margin: 0; }
-.footer__credit { font-size: .82rem; font-style: italic; color: var(--slate); margin: 1rem 0 0; }
 .footer a { color: var(--amber); text-decoration: underline; }
 
 /* ---------- photo figures ---------- */

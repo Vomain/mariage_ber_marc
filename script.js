@@ -131,7 +131,6 @@
       "footer.date": "10 juillet 2027 · Domaine Le Mezo",
       "footer.tagline": "Au plaisir de vous retrouver en Bretagne",
       "footer.note": "Une question ? Écrivez-nous à <a href=\"mailto:contact@marcetberenice.fr\">contact@marcetberenice.fr</a>",
-      "footer.credit": "Un grand merci à Elise pour les illustrations et à Thibaut pour le site.",
       "contact.title": "Une question ?",
       "contact.body": "Écrivez-nous, nous vous répondrons avec plaisir.",
       "lang.next": "EN"
@@ -255,7 +254,6 @@
       "footer.date": "10 July 2027 · Domaine Le Mezo",
       "footer.tagline": "Looking forward to seeing you in Brittany",
       "footer.note": "Any questions? Write to us at <a href=\"mailto:contact@marcetberenice.fr\">contact@marcetberenice.fr</a>",
-      "footer.credit": "Many thanks to Elise for the illustrations and to Thibaut for the website.",
       "contact.title": "Any questions?",
       "contact.body": "Write to us, we will be happy to answer.",
       "lang.next": "FR"
