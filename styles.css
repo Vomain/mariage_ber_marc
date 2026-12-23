@@ -154,7 +154,7 @@ em { font-style: italic; }
    the little drawings all around. Drawings are positioned in % of the frame. */
 .hero {
   position: relative;
-  background: radial-gradient(ellipse at 50% 40%, #8eb0d6 0%, #7ea1c9 55%, #7499c3 100%);
+  background: radial-gradient(ellipse at 50% 38%, #fff 0%, #fff 45%, #f4f8fc 100%);
   width: min(1180px, calc(100% - 32px)); margin: 16px auto 0;
   border-radius: 28px; box-shadow: var(--card-shadow);
   padding: 104px 16px 96px;
@@ -670,12 +670,3 @@ body.modal-open { overflow: hidden; }
 .stay-modal__price strong { font-size: 1.25rem; }
 
 .rsvpform__notice { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; background: rgba(138, 169, 200, .18); color: var(--navy); font-size: .95rem; line-height: 1.45; }
-
-/* première section façon faire-part bleu : dessins et textes en blanc */
-.hero__names .amp { color: var(--butter); }
-.hero__region { color: #fff; }
-.hero__rule { background: linear-gradient(90deg, transparent, var(--butter), transparent); }
-.hero .countdown__num { color: #fff; }
-.hero .countdown__label { color: rgba(255, 255, 255, .85); }
-.hero .btn--ghost { color: #fff; border-color: rgba(255, 255, 255, .9); }
-.hero .btn--ghost:hover { background: #fff; color: #5f86b3; border-color: #fff; }
