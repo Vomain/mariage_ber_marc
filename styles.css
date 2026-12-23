@@ -3,8 +3,8 @@
    Palette (5 colours, from the faire-part):
      navy   #26385C  headings and body text
      blue   #4A6490  top bar, footer, buttons, links, secondary text
-     butter #EED47D  the yellow of the ampersand, RSVP button, hovers
-     gold   #D6AE3C  deeper yellow for drawings, rules and icons
+     butter #EED47D  light yellow: RSVP button, hovers, timeline pills
+     gold   #D6AE3C  deeper yellow: ampersand, Château du Mezo, drawings, rules
      pale   #FFFAEA  page background (sections are white cards on it)
    ========================================================= */
 
@@ -158,7 +158,7 @@ em { font-style: italic; }
 .hero__names { --u: clamp(.211px, .0612vw, .354px); }
 .hero__names .n-ber { width: calc(556 * var(--u)); height: auto; }
 .hero__names .n-marc { width: calc(340 * var(--u)); height: auto; }
-.hero__names .amp { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: clamp(2rem, 8vw, 3.2rem); color: var(--butter); line-height: 1; }
+.hero__names .amp { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: clamp(2rem, 8vw, 3.2rem); color: var(--gold); line-height: 1; }
 .hero__date-art { display: block; width: clamp(110px, 30vw, 160px); height: auto; margin: 10px auto 0; }
 .hero__where { display: flex; flex-direction: column; align-items: center; gap: .15rem; margin: 1.1rem 0 2rem; }
 .hero__venue {
