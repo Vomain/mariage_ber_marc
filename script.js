@@ -463,7 +463,7 @@
   function initFerns() {
     var imgs = { g: "img/faire-part/branches-g.webp", d: "img/faire-part/branches-d.webp", b: "img/faire-part/branches-bas-d.webp" };
     var dims = { g: [547, 714], d: [307, 445], b: [527, 290] };
-    var sections = document.querySelectorAll(".section:not(#rsvp)");
+    var sections = document.querySelectorAll(".section:not(#rsvp), .hero");
     Array.prototype.forEach.call(sections, function (sec) {
       var h = 2166136261, id = sec.id || "section";
       for (var i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); }
