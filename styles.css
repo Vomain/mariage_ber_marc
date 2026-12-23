@@ -672,11 +672,7 @@ body.modal-open { overflow: hidden; }
 .rsvpform__notice { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; background: rgba(138, 169, 200, .18); color: var(--navy); font-size: .95rem; line-height: 1.45; }
 
 /* première section : gros bouquet de lauriers en arrière-plan, au centre */
-.hero__bouquet { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(1060px, 98%); height: auto; opacity: .55; pointer-events: none; user-select: none; z-index: 0; }
-.hero__bouquet--m { display: none; }
-@media (max-width: 640px) {
-  .hero__bouquet--d { display: none; }
-  .hero__bouquet--m { display: block; width: 118%; max-width: none; height: auto; }
-}
+.hero__bouquet { position: absolute; left: 50%; top: 56px; transform: translateX(-50%); width: 680px; max-width: 92%; height: auto; opacity: .55; pointer-events: none; user-select: none; z-index: 0; }
+@media (max-width: 640px) { .hero__bouquet { top: 66px; width: 106%; max-width: none; } }
   .hero .fern--b { width: calc(80px * var(--k, 1)); }
 }
