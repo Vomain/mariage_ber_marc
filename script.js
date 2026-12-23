@@ -547,12 +547,12 @@
           var el = document.createElement("span");
           el.className = "page-laurels__s";
           el.style.cssText = "top:" + (cy - h / 2) + "px;left:" + (cx - w / 2) + "px;width:" + w + "px;height:" + h +
-            "px;opacity:" + (0.14 + rnd() * 0.12).toFixed(2) + ";background:" + colors[Math.floor(rnd() * colors.length)] + ";-webkit-mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);transform:rotate(" + Math.round(rnd() * 360) + "deg) scaleX(" + (rnd() < .5 ? 1 : -1) + ");";
+            "px;--o:" + (0.14 + rnd() * 0.12).toFixed(2) + ";--d:" + (rnd() * 12).toFixed(2) + "s;--t:" + (4 + rnd() * 4).toFixed(2) + "s;background:" + colors[Math.floor(rnd() * colors.length)] + ";-webkit-mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);--r:" + Math.round(rnd() * 360) + "deg;--sx:" + (rnd() < .5 ? 1 : -1) + ";";
           if (back && rnd() < 0.5) {
             el.style.top = (cy - h / 2 - (boxes[0].t - 16)) + "px";
             el.style.left = (cx - w / 2 - (boxes[0].l - 16)) + "px";
             back.appendChild(el);
-          } else { el.style.opacity = (0.4 + rnd() * 0.2).toFixed(2); inner.appendChild(el); }
+          } else { el.style.setProperty("--o", (0.4 + rnd() * 0.2).toFixed(2)); inner.appendChild(el); }
         }
       }
     }
