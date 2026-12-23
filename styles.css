@@ -617,6 +617,3 @@ body.modal-open { overflow: hidden; }
 .callout h2, .gift h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: .35em; }
 .callout .dress p { margin: 0; }
 .gift { text-align: center; }
-
-/* RSVP deadline: stands out from the sentence */
-.deadline { display: inline-block; font-size: 1.3em; line-height: 1.25; color: var(--navy); padding: 0 .35em; margin: .1em 0; background: linear-gradient(transparent 55%, var(--butter) 55%); border-radius: 3px; }

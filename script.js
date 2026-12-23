@@ -34,7 +34,7 @@
       "countdown.secs": "secondes",
 
       "rsvp.title": "Serez-vous là ?",
-      "rsvp.lead": "Merci de nous confirmer votre présence avant le <strong class=\"deadline\">14 février 2027</strong>.",
+      "rsvp.lead": "Merci de nous confirmer votre présence avant le <strong>14 février 2027</strong>.",
       "rsvp.stay": "Vous pourrez également y choisir votre hébergement (plus d’informations dans la section <a href=\"#dormir\">découvrir les hébergements</a>).",
       "rsvp.cta": "Remplir le formulaire",
 
@@ -152,7 +152,7 @@
       "countdown.secs": "seconds",
 
       "rsvp.title": "Will you be there?",
-      "rsvp.lead": "Please let us know before <strong class=\"deadline\">14 February 2027</strong>.",
+      "rsvp.lead": "Please let us know before <strong>14 February 2027</strong>.",
       "rsvp.stay": "You can also choose your accommodation there (more information in the <a href=\"#dormir\">accommodation</a> section).",
       "rsvp.cta": "Fill in the form",
 
