@@ -19,7 +19,7 @@
   <header class="nav" id="nav">
     <div class="nav__inner">
       <a href="#top" class="nav__brand">B&nbsp;&amp;&nbsp;M</a>
-      <nav class="nav__links">
+      <nav class="nav__links" id="navLinks">
         <a href="#programme" data-i18n="nav.programme">Programme</a>
         <a href="#dormir" data-i18n="nav.stay">Où dormir</a>
         <a href="#venir" data-i18n="nav.venue">Venir</a>
@@ -29,6 +29,7 @@
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
       </nav>
       <div class="nav__right">
+        <button class="nav__toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
         <button class="lang" id="langToggle" type="button" aria-label="Switch language"></button>
         <a href="#rsvp" class="btn btn--small" data-i18n="nav.rsvp">RSVP</a>
       </div>

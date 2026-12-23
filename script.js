@@ -439,6 +439,17 @@
   }
 
   /* ---------- "À visiter" carousel ---------- */
+  function initNavMenu() {
+    var nav = document.getElementById("nav");
+    var btn = document.getElementById("navToggle");
+    var links = document.getElementById("navLinks");
+    if (!nav || !btn || !links) return;
+    function setOpen(o) { nav.classList.toggle("nav--open", o); btn.setAttribute("aria-expanded", o ? "true" : "false"); }
+    btn.addEventListener("click", function () { setOpen(!nav.classList.contains("nav--open")); });
+    links.addEventListener("click", function (e) { if (e.target.tagName === "A") setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+  }
+
   function initVisitCarousel() {
     var track = document.getElementById("visitCards");
     var prev = document.getElementById("visitPrev");
@@ -499,5 +510,6 @@
     initStayModal();
     initVisitCarousel();
     initFerns();
+    initNavMenu();
   });
 })();
