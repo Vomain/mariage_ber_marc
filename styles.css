@@ -148,11 +148,10 @@ em { font-style: italic; }
 }
 .hero__frame { width: min(940px, 100%); margin: 0 auto; }
 .hero__art img { position: absolute; height: auto; pointer-events: none; user-select: none; }
-/* yellow laurel sprigs in the four corners of the hero card, nothing else */
-.a-brg  { left: -8px;  top: -8px;     width: clamp(70px, 11vw, 150px); }
-.a-brd  { right: -6px; top: 10px;     width: clamp(48px, 7.5vw, 104px); }
-.a-brbl { left: 4%;    bottom: -6px;  width: clamp(80px, 12vw, 170px); }
-.a-brbr { right: 4%;   bottom: -6px;  width: clamp(80px, 12vw, 170px); transform: scaleX(-1); }
+/* a single yellow laurel above the names: two identical sprigs, the second mirrored */
+.hero__laurel { display: flex; justify-content: center; gap: 4px; margin-bottom: 18px; }
+.hero__laurel img { display: block; width: clamp(80px, 14vw, 150px); height: auto; }
+.hero__laurel .flip { transform: scaleX(-1); }
 
 .hero__content { position: relative; z-index: 1; padding: 24px 0 8px; }
 .hero__names { margin: 0; display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3vw, 22px); line-height: 1; }
