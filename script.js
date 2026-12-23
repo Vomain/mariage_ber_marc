@@ -521,11 +521,21 @@
       var cell = 96, cols = Math.max(2, Math.floor(W / cell)), rows = Math.floor(H / cell), cw = W / cols, ch = H / rows, seed = 11;
       function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
       var diags = [36, 52, 68, 84];
+      var sy = window.pageYOffset || 0, sx = window.pageXOffset || 0, ox = inner.getBoundingClientRect().left + sx, boxes = [];
+      Array.prototype.forEach.call(document.querySelectorAll(".hero, .section, .footer"), function (n) {
+        var b = n.getBoundingClientRect();
+        if (b.height > 0) boxes.push({ l: b.left + sx - ox + 16, r: b.right + sx - ox - 16, t: b.top + sy + 16, b: b.bottom + sy - 16 });
+      });
+      function inside(x1, y1, x2, y2) {
+        for (var i = 0; i < boxes.length; i++) { var o = boxes[i]; if (x1 >= o.l && x2 <= o.r && y1 >= o.t && y2 <= o.b) return true; }
+        return false;
+      }
       for (var r = 0; r < rows; r++) {
         for (var q = 0; q < cols; q++) {
           var k = Math.floor(rnd() * 4), d = diags[Math.floor(rnd() * diags.length)] * (0.9 + rnd() * 0.1);
           var ra = ratios[k], h = d / Math.sqrt(1 + ra * ra), w = h * ra;
           var cx = q * cw + cw / 2 + (rnd() - .5) * Math.max(0, cw - d - 4), cy = r * ch + ch / 2 + (rnd() - .5) * Math.max(0, ch - d - 4);
+          if (!inside(cx - d / 2, cy - d / 2, cx + d / 2, cy + d / 2)) continue;
           var el = document.createElement("span");
           el.className = "page-laurels__s";
           el.style.cssText = "top:" + (cy - h / 2) + "px;left:" + (cx - w / 2) + "px;width:" + w + "px;height:" + h +
