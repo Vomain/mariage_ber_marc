@@ -291,6 +291,8 @@ em { font-style: italic; }
 .timeline { list-style: none; margin: 2.4rem 0; padding: 0; position: relative; }
 .timeline::before { content: ""; position: absolute; left: 124px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
 .timeline__item { display: grid; grid-template-columns: 112px 1fr; gap: 24px; padding: 14px 0; align-items: baseline; }
+.timeline__day { padding: 18px 0 2px 136px; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.timeline__day:first-child { padding-top: 0; }
 .timeline__time { font-family: var(--serif); font-size: 1.25rem; color: var(--amber); text-align: right; }
 .timeline__what { font-size: 1.05rem; }
 
@@ -557,6 +559,7 @@ body.modal-open { overflow: hidden; }
   .timeline::before { left: 100px; }
   .timeline__item { grid-template-columns: 88px 1fr; gap: 16px; }
   .timeline__time { font-size: 1.1rem; }
+  .timeline__day { padding-left: 104px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

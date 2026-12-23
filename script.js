@@ -59,7 +59,9 @@
       "programme.s1": "Cérémonie",
       "programme.s2": "Cocktail",
       "programme.s3": "Dîner &amp; soirée",
-      "programme.s4": "Brunch (le lendemain)",
+      "programme.s4": "Brunch",
+      "programme.d1": "Samedi 10 juillet",
+      "programme.d2": "Dimanche 11 juillet",
 
       "dress.title": "Dress code",
       "dress.body": "Pour le brunch du lendemain : <strong>tenue blanche</strong>. Pour le reste, élégant et confortable — et pensez à un maillot et de la crème solaire selon la météo. Possibilité de faire du sport : volley, tennis, pétanque, molki…",
@@ -183,7 +185,9 @@
       "programme.s1": "Ceremony",
       "programme.s2": "Cocktail",
       "programme.s3": "Dinner &amp; party",
-      "programme.s4": "Brunch (next day)",
+      "programme.s4": "Brunch",
+      "programme.d1": "Saturday 10 July",
+      "programme.d2": "Sunday 11 July",
 
       "dress.title": "Dress code",
       "dress.body": "For the next-day brunch: <strong>all white</strong>. Otherwise, elegant and comfortable — and bring a swimsuit and sunscreen depending on the weather. You can also play sports: volleyball, tennis, pétanque, molki…",
