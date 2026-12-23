@@ -376,10 +376,10 @@
   // Up to 4 photos per type are shown in a grid (files go in img/stay/).
   var STAY = {
     lodges: { title: "stay.lodges", price: "stay.lodgesPrice", photos: [
+        { src: "img/stay/lodges-exterieur.webp", alt: "Un lodge en bois sombre sur sa butte, entouré de pins et de chênes." },
         { src: "img/stay/lodges.webp", alt: "Terrasse en bois d'un lodge, fauteuils en rotin face à la forêt." },
         { src: "img/stay/lodges-salon.webp", alt: "Le salon d'un lodge : fauteuil, poêle à bois et plantes." },
-        { src: "img/stay/lodges-bain.webp", alt: "Le bain nordique en bois au milieu de la forêt." },
-        { src: "img/stay/lodges-exterieur.webp", alt: "Un lodge en bois sombre sur sa butte, entouré de pins et de chênes." }
+        { src: "img/stay/lodges-bain.webp", alt: "Le bain nordique en bois au milieu de la forêt." }
       ] },
     farms:  { title: "stay.farms", price: "stay.farmsPrice", photos: [
         { src: "img/stay/card-farms.webp", alt: "Les farm houses : façades en pierre et jardin fleuri." },
