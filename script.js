@@ -470,13 +470,14 @@
       var a = h >>> 0;
       function rnd() { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
       function between(lo, hi) { return lo + (hi - lo) * rnd(); }
+      var mix = sec.classList.contains("hero") ? "-mix" : "";
       var corners = ["tl", "tr", "bl", "br"];
       corners.forEach(function (c) {
         var top = c.charAt(0) === "t", left = c.charAt(1) === "l";
         var kind = top ? (rnd() < 0.5 ? "g" : "d") : "b";
         var img = document.createElement("img");
         img.className = "fern fern--" + (top ? "top" : "bottom") + " fern--" + kind;
-        img.src = imgs[kind]; img.width = dims[kind][0]; img.height = dims[kind][1];
+        img.src = imgs[kind].replace(".webp", mix + ".webp"); img.width = dims[kind][0]; img.height = dims[kind][1];
         img.alt = ""; img.setAttribute("aria-hidden", "true"); img.decoding = "async";
         // g and d are drawn for the left and right top corners; bottom sprigs for the left. Mirror when on the other side.
         var natural = kind === "g" || kind === "b";

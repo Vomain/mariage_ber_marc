@@ -157,13 +157,24 @@ em { font-style: italic; }
   background: radial-gradient(ellipse at 50% 38%, #fff 0%, #fff 45%, #f4f8fc 100%);
   width: min(1180px, calc(100% - 32px)); margin: 16px auto 0;
   border-radius: 28px; box-shadow: var(--card-shadow);
-  padding: 112px 16px 100px;
+  padding: 104px 16px 96px;
   overflow: hidden;
   text-align: center;
 }
-.hero::before { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(214, 174, 60, .85); border-radius: 40px; pointer-events: none; }
-.hero::after { content: ""; position: absolute; inset: 24px; border: 1px solid rgba(214, 174, 60, .35); border-radius: 34px; pointer-events: none; } }
 .hero__frame { width: min(940px, 100%); margin: 0 auto; }
+/* ambiance de fête : confettis discrets et lanternes suspendues */
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .7;
+  background-image: radial-gradient(circle, var(--gold) 0 3px, transparent 3.6px), radial-gradient(circle, var(--sky) 0 2.4px, transparent 3px), radial-gradient(circle, var(--butter) 0 2px, transparent 2.6px), radial-gradient(circle, var(--slate) 0 1.6px, transparent 2.2px);
+  background-size: 173px 197px, 131px 151px, 97px 113px, 211px 169px;
+  background-position: 24px 46px, 71px 103px, 13px 9px, 140px 60px;
+  -webkit-mask-image: radial-gradient(ellipse 46% 58% at 50% 48%, transparent 55%, #000 100%); mask-image: radial-gradient(ellipse 46% 58% at 50% 48%, transparent 55%, #000 100%); }
+.hero__lantern { position: absolute; top: 0; height: auto; pointer-events: none; user-select: none; width: clamp(70px, 9vw, 118px); z-index: 0; transform-origin: 50% 0; animation: lantern-sway 6s ease-in-out infinite; }
+.hero__lantern--l { left: 16%; }
+.hero__lantern--r { right: 16%; transform: scaleX(-1); animation-delay: -3s; animation-name: lantern-sway-r; }
+@keyframes lantern-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes lantern-sway-r { 0%, 100% { transform: scaleX(-1) rotate(-2.5deg); } 50% { transform: scaleX(-1) rotate(2.5deg); } }
+@media (prefers-reduced-motion: reduce) { .hero__lantern { animation: none; } }
+@media (max-width: 640px) { .hero__lantern { display: none; } }
 /* a single yellow laurel above the names: two identical sprigs, the second mirrored */
 .hero__laurel { display: flex; justify-content: center; gap: 4px; margin-bottom: 18px; }
 .hero__laurel img { display: block; width: clamp(80px, 14vw, 150px); height: auto; }
