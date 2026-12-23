@@ -21,4 +21,6 @@
 .rsvp__error { color: #9b2226; background: #fff; border-radius: var(--radius); padding: 8px 12px; }
 .rsvp__error:empty { display: none; }
 .person__remove { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.rsvp__trap { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.rsvp__turnstile { display: flex; justify-content: center; margin-bottom: 14px; }
 .rsvp [hidden] { display: none !important; }

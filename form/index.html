@@ -22,9 +22,10 @@
   <main class="rsvp">
     <h2>Serez-vous là ?</h2>
     <p class="rsvp__deadline">Réponse attendue avant le <strong>14 février 2027</strong></p>
-    <p class="rsvp__test">Version d'essai : aucune réponse n'est encore envoyée.</p>
+    <p class="rsvp__test" id="test">Version d'essai : aucune réponse n'est encore envoyée.</p>
 
     <form id="form" novalidate>
+      <input type="text" name="website" id="website" class="rsvp__trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <fieldset class="rsvp__card rsvp__choice">
         <legend class="sr-only">Votre réponse</legend>
         <label><input type="radio" name="venue" value="oui" /> Oui, avec joie</label>
@@ -48,7 +49,7 @@
           <label class="check" id="sitter" data-coming hidden><input type="checkbox" /> Nous aurons besoin de la baby-sitter</label>
           <div data-coming>
           <label class="field">Hébergement
-            <select>
+            <select id="stay">
               <option>Je me loge ailleurs</option>
               <option>Les Lodges</option>
               <option>Les Farm Houses</option>
@@ -58,19 +59,20 @@
           </label>
           <p class="rsvp__more"><a href="../#dormir" target="_blank" rel="noopener">Voir le détail des hébergements →</a></p>
           </div>
-          <label class="field">Un petit mot<textarea rows="3" maxlength="1000"></textarea></label>
+          <label class="field">Un petit mot<textarea id="message" rows="3" maxlength="1000"></textarea></label>
           <p class="rsvp__small">Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.</p>
         </div>
 
+        <div class="rsvp__turnstile" id="turnstile"></div>
         <p class="rsvp__error" id="error" role="alert"></p>
-        <button type="submit" class="btn rsvp__send">Envoyer ma réponse</button>
+        <button type="submit" class="btn rsvp__send" id="send">Envoyer ma réponse</button>
       </div>
     </form>
 
     <div class="rsvp__card center" id="done" hidden tabindex="-1">
       <h3 id="doneTitle"></h3>
       <p id="doneNames"></p>
-      <p class="rsvp__small">Essai terminé : rien n'a été envoyé.</p>
+      <p class="rsvp__small" id="testDone">Essai terminé : rien n'a été envoyé.</p>
       <button type="button" class="btn btn--ghost" id="again">Modifier</button>
     </div>
   </main>
@@ -93,7 +95,7 @@
           <label class="check"><input type="checkbox" checked /> Brunch</label>
         </div>
         <label class="field">Régime alimentaire
-          <select>
+          <select class="diet">
             <option>Pas de régime particulier</option>
             <option>Végétarien</option>
             <option>Végan</option>
@@ -102,12 +104,13 @@
             <option>Autre (précisez)</option>
           </select>
         </label>
-        <label class="field">Allergies ou précisions<input type="text" maxlength="200" /></label>
+        <label class="field">Allergies ou précisions<input type="text" class="allergies" maxlength="200" /></label>
       </div>
       <button type="button" class="person__remove">Retirer</button>
     </fieldset>
   </template>
 
   <script src="form.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=turnstileReady" async defer></script>
 </body>
 </html>
