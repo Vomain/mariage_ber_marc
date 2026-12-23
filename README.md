@@ -11,7 +11,7 @@ Domaine : **marcetberenice.fr**
 |---|---|
 | `index.html` | Structure de la page (FR par défaut) |
 | `styles.css` | Thème visuel (palette issue de la charte) |
-| `script.js` | Traductions FR/EN, compte à rebours, copie IBAN |
+| `script.js` | Traductions FR/EN, compte à rebours |
 | `CNAME` | Domaine personnalisé pour GitHub Pages |
 | `.nojekyll` | Empêche Jekyll de traiter le site |
 
@@ -24,13 +24,13 @@ Domaine : **marcetberenice.fr**
 - **Palette** : variables CSS dans le bloc `:root` de `styles.css`.
 - **Liens de formulaires** : chercher `https://google.fr` dans `index.html`
   (RSVP et hébergement) et remplacer par les vrais liens.
-- **IBAN** : chercher `[IBAN à confirmer]` dans `index.html`.
+- **Cagnotte** : le lien OnParticipe est un lien provisoire (`https://www.onparticipe.fr`) dans `index.html`.
 
 ## Points à compléter plus tard
 
 - [ ] Date limite RSVP
 - [ ] Liens Google Form (RSVP + hébergement)
-- [ ] IBAN
+- [ ] Lien de la cagnotte OnParticipe
 - [ ] Horaires du programme
 - [ ] Photos réelles (actuellement des emplacements)
 - [ ] Plan du château (petit jeu)

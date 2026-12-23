@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//marcetberenice.fr//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:mariage-berenice-marc-20270710@marcetberenice.fr
+DTSTAMP:20261223T120000Z
+DTSTART:20270710T143000Z
+DTEND:20270711T120000Z
+SUMMARY:Mariage de Bérénice & Marc
+LOCATION:Domaine Le Mezo\, Route d'Arradon\, 56880 Ploeren
+DESCRIPTION:Cérémonie à 16h30\, cocktail à 18h\, dîner et soirée à 20h\, brunch le lendemain de 10h30 à 14h. Plus d'infos : https://marcetberenice.fr
+URL:https://marcetberenice.fr
+END:VEVENT
+END:VCALENDAR

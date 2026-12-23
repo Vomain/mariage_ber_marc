@@ -2,7 +2,6 @@
    Bérénice & Marc — site logic
    - i18n FR (default) / EN toggle, persisted in localStorage
    - live countdown to the wedding
-   - copy IBAN button
    ========================================================= */
 
 (function () {
@@ -10,7 +9,7 @@
 
   /* ---------- config ---------- */
   // Change this single line when the real date/time is confirmed.
-  var WEDDING_DATE = new Date("2027-07-10T15:00:00+02:00");
+  var WEDDING_DATE = new Date("2027-07-10T16:30:00+02:00");
 
   /* ---------- translations ---------- */
   var I18N = {
@@ -19,6 +18,7 @@
       "nav.programme": "Programme",
       "nav.stay": "Où dormir",
       "nav.venue": "Venir",
+      "nav.contact": "Contact",
       "nav.visit": "À visiter",
       "nav.gifts": "Cadeaux",
       "nav.faq": "FAQ",
@@ -34,19 +34,20 @@
       "countdown.secs": "secondes",
 
       "rsvp.title": "Serez-vous là ?",
-      "rsvp.lead": "Merci de nous confirmer votre présence avant le [date limite à confirmer].",
+      "rsvp.lead": "Merci de nous confirmer votre présence avant le 14 février 2027.",
+      "rsvp.stay": "Vous y choisirez aussi votre hébergement : <a href=\"#dormir\">découvrir les hébergements</a>.",
       "rsvp.lead2": "Le formulaire nous permet de vous compter pour chaque moment : cérémonie, cocktail, dîner &amp; soirée, brunch.",
       "rsvp.cta": "Remplir le formulaire",
-      "rsvp.hint": "Vous pourrez modifier votre réponse plus tard avec le lien reçu par email.",
 
       "place.title": "Lieu &amp; date",
       "place.intro": "Le 10 juillet 2027, nous vous donnons rendez-vous au Domaine Le Mezo, au cœur du Parc Naturel Régional du Golfe du Morbihan.",
       "place.dateLabel": "Date",
       "place.date": "Samedi 10 juillet 2027",
       "place.venueLabel": "Lieu",
-      "place.venue": "Domaine Le Mezo, Golfe du Morbihan, Bretagne Sud",
-      "place.timeLabel": "Arrivée",
-      "place.time": "À partir de 15h00",
+      "place.venue": "Domaine Le Mezo, Golfe du Morbihan, Bretagne",
+      "place.timeLabel": "Check-in",
+      "place.time": "À partir de 16h. Pour toute arrivée plus tôt, vous pouvez nous contacter.",
+      "place.agenda": "Ajouter à l'agenda",
       "place.departLabel": "Retour",
       "place.depart": "Départ le lendemain avant 12h00",
       "place.hint": "Les horaires définitifs vous seront confirmés plus tard.",
@@ -61,12 +62,12 @@
       "programme.s4": "Brunch (le lendemain)",
 
       "dress.title": "Dress code",
-      "dress.body": "Pour le brunch du lendemain : <strong>tenue blanche</strong>. Pour le reste, élégant et confortable — et pensez à un maillot et de la crème solaire selon la météo.",
+      "dress.body": "Pour le brunch du lendemain : <strong>tenue blanche</strong>. Pour le reste, élégant et confortable — et pensez à un maillot et de la crème solaire selon la météo. Possibilité de faire du sport : volley, tennis, pétanque, molki…",
 
       "stay.title": "Où dormir",
-      "stay.intro": "Tout l'hébergement se trouve sur place, au Domaine Le Mezo — du château aux yourtes. Les réservations et la répartition sont gérées par les mariés.",
-      "stay.castle": "Le Château",
-      "stay.castleDesc": "2 suites et 4 chambres, jusqu'à 14 personnes.",
+      "stay.intro": "Tout l'hébergement se trouve sur place, au Domaine Le Mezo — des lodges aux yourtes. Les réservations et la répartition sont gérées par les mariés.",
+      "stay.lodges": "Les Lodges",
+      "stay.lodgesDesc": "Lodges en bois au toit végétalisé, dans le parc, au bord des étangs.",
       "stay.farms": "Les Farm Houses",
       "stay.farmsDesc": "7 maisons de 2 à 6 chambres, environ 84 personnes.",
       "stay.lofts": "Les Lofts",
@@ -74,7 +75,9 @@
       "stay.yurts": "Les Yourtes",
       "stay.yurtsDesc": "10 yourtes de 4 personnes, 40 personnes.",
       "stay.note": "Important : merci de ne pas contacter directement le domaine pour la réservation. Toutes les demandes passent par le formulaire ci-dessous, et nous nous chargeons nous-mêmes de la répartition des hébergements.",
-      "stay.cta": "Réserver un hébergement",
+      "stay.cta": "Choisir mon hébergement dans le formulaire",
+      "stay.formHint": "C'est le même formulaire que pour confirmer votre présence : vous y indiquez aussi l'hébergement souhaité.",
+      "stay.other": "Vous préférez ne pas dormir sur place ? Vous pouvez réserver un hôtel ou un Airbnb à proximité : Vannes et Auray sont les villes les plus proches.",
       "stay.more": "Voir le détail →",
       "stay.close": "Fermer",
       "stay.prev": "Photo précédente",
@@ -93,10 +96,12 @@
       "venue.mapSub": "À 10 minutes de Vannes",
 
       "visit.title": "À visiter dans les environs",
-      "visit.intro": "Vous venez de loin ? Voici quelques idées pour profiter du Morbihan autour du mariage.",
+      "visit.intro": "Vous venez de loin ? Voici quelques idées pour profiter du Morbihan autour du mariage. Et si vraiment vous le voulez, vous pouvez même aller dans le Finistère !",
+      "visit.noPhoto": "[Photo à ajouter]",
       "visit.vannes": "Cité médiévale pleine de charme : remparts, port, ruelles pavées et marché. À 10 minutes du domaine.",
       "visit.golfe": "Iles et îlots par dizaines, balades en bateau au départ de Vannes. Un paysage unique.",
-      "visit.sene": "Bourgs de pêcheurs typiques, avec leurs alignements de menhirs à Carnac à proximité.",
+      "visit.sene": "Marais et réserve naturelle à Séné, petit port et vues sur le Golfe à Arradon. À quelques minutes du domaine.",
+      "visit.trinite": "Grand port de plaisance, à proximité des alignements de menhirs de Carnac.",
       "visit.quiberon": "Côte sauvage et plages, à environ 45 minutes. Idéal pour une journée.",
       "visit.rochefort": "Classé « Plus Beau Village de France », à 40 minutes. Ruelles fleuries et ateliers d'artisans.",
 
@@ -105,17 +110,15 @@
       "quiz.placeholder": "[Plan du château — à remplacer]",
 
       "gifts.title": "Liste de cadeaux",
-      "gifts.intro": "Votre présence est le plus beau des cadeaux. Si vous souhaitez tout de même participer, voici deux options.",
-      "gifts.ibanTitle": "Par virement",
-      "gifts.copy": "Copier l'IBAN",
+      "gifts.intro": "On a hâte de fêter ce moment avec vous ! Si vous souhaitez participer à notre cagnotte pour nos projets futurs, veuillez cliquer sur le lien ci-dessous.",
+      "gifts.cagnotteOnline": "Cagnotte en ligne",
+      "gifts.cta": "Participer à la cagnotte",
       "gifts.cagnotteTitle": "Sur place",
       "gifts.cagnotteBody": "Une urne sera disponible au domaine le jour du mariage.",
 
       "faq.title": "Questions fréquentes",
-      "faq.q1": "Puis-je venir avec un accompagnant ?",
-      "faq.a1": "Les invitations sont nominatives et les places sont limitées. Écrivez-nous si vous avez un doute, nous en parlerons.",
       "faq.q2": "Les enfants sont-ils invités ?",
-      "faq.a2": "Oui, les enfants sont les bienvenus. Merci de nous le préciser dans votre réponse pour que nous puissions tout prévoir.",
+      "faq.a2": "Oui, les enfants sont les bienvenus. Une baby-sitter sera présente sur place. Merci de nous le préciser dans votre réponse pour que nous puissions tout prévoir.",
       "faq.q3": "Allergies et régimes alimentaires ?",
       "faq.a3": "Indiquez-les dans le formulaire de réponse, le domaine s'adapte.",
       "faq.q4": "Y a-t-il une navette ?",
@@ -123,18 +126,14 @@
       "faq.q9": "Y a-t-il un parking disponible sur place ?",
       "faq.a9": "Oui, le domaine dispose d'un parking spacieux pouvant accueillir jusqu'à 450 véhicules. Des places pour personnes à mobilité réduite sont également disponibles, ainsi que 6 bornes de recharge pour véhicules électriques.",
       "faq.q5": "Faut-il réserver un hôtel ?",
-      "faq.a5": "Non. Tout l'hébergement est sur place, au domaine. Voir la section « Où dormir ».",
-      "faq.q6": "Puis-je proposer une chanson ?",
-      "faq.a6": "Oui, avec plaisir ! Indiquez-la dans le formulaire de réponse.",
-      "faq.q7": "Que faut-il apporter ?",
-      "faq.a7": "Un maillot de bain, de la crème solaire, et une tenue blanche pour le brunch du lendemain.",
-      "faq.q8": "Comment être prévenu des mises à jour ?",
-      "faq.a8": "Un groupe WhatsApp sera créé pour le week-end. Vous recevrez aussi un email de confirmation avec les détails à ajouter à votre agenda.",
+      "faq.a5": "Non, ce n'est pas obligatoire : l'hébergement est proposé sur place, au domaine. Vous pouvez aussi loger ailleurs (hôtel, Airbnb…) : voir la section « Où dormir ».",
 
       "common.photo": "[Photo du domaine]",
       "footer.date": "10 juillet 2027 · Domaine Le Mezo",
       "footer.tagline": "Au plaisir de vous retrouver en Bretagne",
-      "footer.note": "Une question ? Écrivez-nous à l'adresse de contact à venir.",
+      "footer.note": "Une question ? Écrivez-nous à <a href=\"mailto:contact@marcetberenice.fr\">contact@marcetberenice.fr</a>",
+      "contact.title": "Une question ?",
+      "contact.body": "Écrivez-nous, nous vous répondrons avec plaisir.",
       "lang.next": "EN"
     },
 
@@ -143,6 +142,7 @@
       "nav.programme": "Schedule",
       "nav.stay": "Where to stay",
       "nav.venue": "Getting there",
+      "nav.contact": "Contact",
       "nav.visit": "Things to do",
       "nav.gifts": "Gifts",
       "nav.faq": "FAQ",
@@ -158,19 +158,20 @@
       "countdown.secs": "seconds",
 
       "rsvp.title": "Will you be there?",
-      "rsvp.lead": "Please let us know before [deadline to be confirmed].",
+      "rsvp.lead": "Please let us know before 14 February 2027.",
+      "rsvp.stay": "You will also choose your accommodation there: <a href=\"#dormir\">see the accommodation options</a>.",
       "rsvp.lead2": "The form lets us count you for each moment: ceremony, cocktail, dinner &amp; party, brunch.",
       "rsvp.cta": "Fill in the form",
-      "rsvp.hint": "You can change your answer later with the link you receive by email.",
 
       "place.title": "Place &amp; date",
       "place.intro": "On 10 July 2027, join us at Domaine Le Mezo, in the heart of the Gulf of Morbihan Regional Nature Park.",
       "place.dateLabel": "Date",
       "place.date": "Saturday 10 July 2027",
       "place.venueLabel": "Venue",
-      "place.venue": "Domaine Le Mezo, Gulf of Morbihan, South Brittany",
-      "place.timeLabel": "Arrival",
-      "place.time": "From 3:00 pm",
+      "place.venue": "Domaine Le Mezo, Gulf of Morbihan, Brittany",
+      "place.timeLabel": "Check-in",
+      "place.time": "From 4:00 pm. If you would like to arrive earlier, feel free to contact us.",
+      "place.agenda": "Add to calendar",
       "place.departLabel": "Departure",
       "place.depart": "Departure the next day before 12:00 pm",
       "place.hint": "Final times will be confirmed later.",
@@ -185,12 +186,12 @@
       "programme.s4": "Brunch (next day)",
 
       "dress.title": "Dress code",
-      "dress.body": "For the next-day brunch: <strong>all white</strong>. Otherwise, elegant and comfortable — and bring a swimsuit and sunscreen depending on the weather.",
+      "dress.body": "For the next-day brunch: <strong>all white</strong>. Otherwise, elegant and comfortable — and bring a swimsuit and sunscreen depending on the weather. You can also play sports: volleyball, tennis, pétanque, molki…",
 
       "stay.title": "Where to stay",
-      "stay.intro": "All accommodation is on site at Domaine Le Mezo — from the château to the yurts. Bookings and room assignments are handled by the couple.",
-      "stay.castle": "The Château",
-      "stay.castleDesc": "2 suites and 4 rooms, up to 14 people.",
+      "stay.intro": "All accommodation is on site at Domaine Le Mezo — from the lodges to the yurts. Bookings and room assignments are handled by the couple.",
+      "stay.lodges": "The Lodges",
+      "stay.lodgesDesc": "Wooden lodges with green roofs, in the park by the ponds.",
       "stay.farms": "The Farm Houses",
       "stay.farmsDesc": "7 houses of 2 to 6 rooms, about 84 people.",
       "stay.lofts": "The Lofts",
@@ -198,7 +199,9 @@
       "stay.yurts": "The Yurts",
       "stay.yurtsDesc": "10 yurts of 4 people, 40 people.",
       "stay.note": "Important: please do not contact the venue directly for bookings. All requests go through the form below, and we handle the room assignments ourselves.",
-      "stay.cta": "Book accommodation",
+      "stay.cta": "Choose my accommodation in the form",
+      "stay.formHint": "It is the same form as the one to confirm your attendance: you also pick your accommodation there.",
+      "stay.other": "Prefer not to stay on site? You can book a hotel or an Airbnb nearby: Vannes and Auray are the closest towns.",
       "stay.more": "See details →",
       "stay.close": "Close",
       "stay.prev": "Previous photo",
@@ -217,10 +220,12 @@
       "venue.mapSub": "10 minutes from Vannes",
 
       "visit.title": "Things to do nearby",
-      "visit.intro": "Coming from far away? Here are a few ideas to enjoy Morbihan around the wedding.",
+      "visit.intro": "Coming from far away? Here are a few ideas to enjoy Morbihan around the wedding. And if you really want to, you can even go to Finistère!",
+      "visit.noPhoto": "[Photo to add]",
       "visit.vannes": "A charming medieval town: ramparts, harbour, cobbled lanes and a market. 10 minutes from the venue.",
       "visit.golfe": "Dozens of islands and islets, boat trips from Vannes. A unique landscape.",
-      "visit.sene": "Typical fishing villages, with the Carnac standing stones nearby.",
+      "visit.sene": "Marshes and nature reserve at Séné, a small harbour and views over the Gulf at Arradon. A few minutes from the venue.",
+      "visit.trinite": "A large marina, close to the Carnac standing stones.",
       "visit.quiberon": "Wild coast and beaches, about 45 minutes away. Ideal for a day out.",
       "visit.rochefort": "Listed among the « Most Beautiful Villages of France », 40 minutes away. Flowered lanes and artisan workshops.",
 
@@ -229,17 +234,15 @@
       "quiz.placeholder": "[Château map — to be replaced]",
 
       "gifts.title": "Gift list",
-      "gifts.intro": "Your presence is the greatest gift. If you would still like to contribute, here are two options.",
-      "gifts.ibanTitle": "By bank transfer",
-      "gifts.copy": "Copy IBAN",
+      "gifts.intro": "We can't wait to celebrate this moment with you! If you would like to contribute to our fund for our future projects, please use the link below.",
+      "gifts.cagnotteOnline": "Online fund",
+      "gifts.cta": "Contribute to the fund",
       "gifts.cagnotteTitle": "On site",
       "gifts.cagnotteBody": "A collection box will be available at the venue on the wedding day.",
 
       "faq.title": "Frequently asked questions",
-      "faq.q1": "Can I bring a plus one?",
-      "faq.a1": "Invitations are personal and places are limited. Get in touch if you're unsure, we'll sort it out together.",
       "faq.q2": "Are children invited?",
-      "faq.a2": "Yes, children are welcome. Please let us know in your reply so we can plan accordingly.",
+      "faq.a2": "Yes, children are welcome. A babysitter will be on site. Please let us know in your reply so we can plan accordingly.",
       "faq.q3": "Allergies and dietary requirements?",
       "faq.a3": "Mention them in the reply form — the venue adapts.",
       "faq.q4": "Is there a shuttle?",
@@ -247,20 +250,22 @@
       "faq.q9": "Is there parking on site?",
       "faq.a9": "Yes, the venue has a spacious car park for up to 450 vehicles. Spaces for people with reduced mobility are also available, along with 6 charging points for electric vehicles.",
       "faq.q5": "Do I need to book a hotel?",
-      "faq.a5": "No. All accommodation is on site at the venue. See the « Where to stay » section.",
-      "faq.q6": "Can I suggest a song?",
-      "faq.a6": "Yes, please! Mention it in the reply form.",
-      "faq.q7": "What should I bring?",
-      "faq.a7": "A swimsuit, sunscreen, and something white for the next-day brunch.",
-      "faq.q8": "How will I hear about updates?",
-      "faq.a8": "A WhatsApp group will be created for the weekend. You'll also get a confirmation email with the details to add to your calendar.",
+      "faq.a5": "No, it is optional: accommodation is available on site at the venue. You can also stay elsewhere (hotel, Airbnb…): see the « Where to stay » section.",
 
       "common.photo": "[Venue photo]",
       "footer.date": "10 July 2027 · Domaine Le Mezo",
       "footer.tagline": "Looking forward to seeing you in Brittany",
-      "footer.note": "Any questions? Write to us at the contact address to come.",
+      "footer.note": "Any questions? Write to us at <a href=\"mailto:contact@marcetberenice.fr\">contact@marcetberenice.fr</a>",
+      "contact.title": "Any questions?",
+      "contact.body": "Write to us, we will be happy to answer.",
       "lang.next": "FR"
     }
+  };
+
+  /* ---------- flags for the language button (shows the language you switch TO) ---------- */
+  var FLAGS = {
+    fr: '<svg viewBox="0 0 3 2" width="26" height="17" aria-hidden="true"><rect width="1" height="2" fill="#2b4a9b"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#d6342c"/></svg>',
+    en: '<svg viewBox="0 0 60 40" width="26" height="17" aria-hidden="true"><rect width="60" height="40" fill="#233a7d"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#d6342c" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#d6342c" stroke-width="8"/></svg>'
   };
 
   /* ---------- i18n ---------- */
@@ -276,8 +281,11 @@
     });
 
     var toggle = document.getElementById("langToggle");
-    if (toggle) toggle.textContent = dict["lang.next"];
-    toggle.setAttribute("aria-label", lang === "fr" ? "Switch to English" : "Passer en français");
+    if (toggle) {
+      toggle.innerHTML = FLAGS[lang === "fr" ? "en" : "fr"];
+      toggle.setAttribute("aria-label", lang === "fr" ? "Switch to English" : "Passer en français");
+      toggle.setAttribute("title", lang === "fr" ? "English" : "Français");
+    }
 
     try { localStorage.setItem("wedding-lang", lang); } catch (e) {}
   }
@@ -336,37 +344,6 @@
     var timer = setInterval(tick, 1000);
   }
 
-  /* ---------- copy IBAN ---------- */
-  function initCopyIban() {
-    var btn = document.getElementById("copyIban");
-    var iban = document.getElementById("iban");
-    if (!btn || !iban) return;
-
-    btn.addEventListener("click", function () {
-      var text = iban.textContent.trim();
-      function done() {
-        var original = btn.getAttribute("data-i18n");
-        var dict = I18N[document.documentElement.lang] || I18N.fr;
-        btn.textContent = document.documentElement.lang === "en" ? "Copied!" : "Copié !";
-        setTimeout(function () { btn.textContent = dict["gifts.copy"] || "Copier l'IBAN"; }, 1600);
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); });
-      } else { fallback(); }
-
-      function fallback() {
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); done(); } catch (e) {}
-        document.body.removeChild(ta);
-      }
-    });
-  }
-
   /* ---------- hero video: lighter portrait file on phones ---------- */
   function initHeroVideo() {
     var v = document.querySelector(".hero__video");
@@ -399,7 +376,7 @@
   /* ---------- accommodation: detail window with photos ---------- */
   // Up to 4 photos per type are shown in a grid (files go in img/stay/).
   var STAY = {
-    castle: { title: "stay.castle", photos: [
+    lodges: { title: "stay.lodges", photos: [
         { src: "img/stay/chateau-1-suite.jpg", alt: "Une suite du château, aux tons bleu-gris." },
         { src: "img/stay/chateau-2-salon.jpg", alt: "Un salon du château." },
         { src: "img/stay/chateau-3-salle-a-manger.jpg", alt: "La salle à manger du château, avec sa fresque de poissons." },
@@ -465,12 +442,31 @@
     modal.addEventListener("close", function () { document.body.classList.remove("modal-open"); });
   }
 
+  /* ---------- "À visiter" carousel ---------- */
+  function initVisitCarousel() {
+    var track = document.getElementById("visitCards");
+    var prev = document.getElementById("visitPrev");
+    var next = document.getElementById("visitNext");
+    if (!track || !prev || !next) return;
+    function step(dir) {
+      var slide = track.querySelector(".slide");
+      var w = slide ? slide.getBoundingClientRect().width + 16 : track.clientWidth;
+      track.scrollBy({ left: dir * w, behavior: "smooth" });
+    }
+    prev.addEventListener("click", function () { step(-1); });
+    next.addEventListener("click", function () { step(1); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    });
+  }
+
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initLang();
     initCountdown();
-    initCopyIban();
     initHeroVideo();
     initStayModal();
+    initVisitCarousel();
   });
 })();
