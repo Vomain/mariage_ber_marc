@@ -519,14 +519,23 @@
       inner.innerHTML = "";
       var old = document.querySelector(".hero__laurels"); if (old) old.remove();
       var hero = document.querySelector(".hero"), W = inner.clientWidth, H = hero ? hero.getBoundingClientRect().bottom + (window.pageYOffset || 0) : 0;
-      var cell = 92, cols = Math.max(2, Math.floor(W / cell)), rows = Math.floor(H / cell), cw = W / cols, ch = H / rows, seed = 11;
+      var cell = W < 600 ? 60 : 92, cols = Math.max(2, Math.floor(W / cell)), rows = Math.floor(H / cell), cw = W / cols, ch = H / rows, seed = 11;
       function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-      var diags = [30, 44, 58, 72];
+      var diags = W < 600 ? [22, 30, 40, 50] : [30, 44, 58, 72];
       var sy = window.pageYOffset || 0, sx = window.pageXOffset || 0, ox = inner.getBoundingClientRect().left + sx, boxes = [];
       Array.prototype.forEach.call(document.querySelectorAll(".hero"), function (n) {
         var b = n.getBoundingClientRect();
         if (b.height > 0) boxes.push({ l: b.left + sx - ox + 16, r: b.right + sx - ox - 16, t: b.top + sy + 16, b: b.bottom + sy - 16 });
       });
+      var texts = [];
+      Array.prototype.forEach.call(document.querySelectorAll(".hero img, .hero__names .amp, .hero__region, .countdown__unit, .hero__agenda a"), function (n) {
+        var b = n.getBoundingClientRect();
+        if (b.width > 0) texts.push({ l: b.left + sx - ox - 12, r: b.right + sx - ox + 12, t: b.top + sy - 12, b: b.bottom + sy + 12 });
+      });
+      function onText(x1, y1, x2, y2) {
+        for (var i = 0; i < texts.length; i++) { var o = texts[i]; if (x2 > o.l && x1 < o.r && y2 > o.t && y1 < o.b) return true; }
+        return false;
+      }
       var back = null;
       if (hero && boxes.length) {
         back = document.createElement("div");
@@ -544,11 +553,14 @@
           var ra = ratios[k], h = d / Math.sqrt(1 + ra * ra), w = h * ra;
           var cx = q * cw + cw / 2 + (rnd() - .5) * Math.max(0, cw - d - 4), cy = r * ch + ch / 2 + (rnd() - .5) * Math.max(0, ch - d - 4);
           if (!inside(cx - d / 2, cy - d / 2, cx + d / 2, cy + d / 2)) continue;
+          if (onText(cx - d / 2, cy - d / 2, cx + d / 2, cy + d / 2)) continue;
           var el = document.createElement("span");
           el.className = "page-laurels__s";
           el.style.cssText = "top:" + (cy - h / 2) + "px;left:" + (cx - w / 2) + "px;width:" + w + "px;height:" + h +
             "px;--o:" + (0.14 + rnd() * 0.12).toFixed(2) + ";--d:" + (rnd() * 3.5).toFixed(2) + "s;--t:" + (4 + rnd() * 4).toFixed(2) + "s;background:" + colors[Math.floor(rnd() * colors.length)] + ";-webkit-mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);--r:" + Math.round(rnd() * 360) + "deg;--sx:" + (rnd() < .5 ? 1 : -1) + ";";
-          if (back && rnd() < 0.5) {
+          var pick = rnd();
+          if (back && pick < 0.5 && pick >= 0.25) continue;
+          if (back && pick < 0.25) {
             el.style.top = (cy - h / 2 - (boxes[0].t - 16)) + "px";
             el.style.left = (cx - w / 2 - (boxes[0].l - 16)) + "px";
             back.appendChild(el);
