@@ -370,12 +370,7 @@
         { src: "img/stay/chateau-3-salle-a-manger.jpg", alt: "La salle à manger du château, avec sa fresque de poissons." },
         { src: "img/stay/chateau-4-chambre.jpg", alt: "Une chambre du château, au papier peint de grenadiers." }
       ] },
-    farms:  { title: "stay.farms", photos: [
-        { src: "img/stay/farms-1-terrasse.jpg", alt: "La terrasse et le jardin d'une farm house, en pierre." },
-        { src: "img/stay/farms-2-salon.jpg", alt: "Le salon d'une farm house." },
-        { src: "img/stay/farms-3-cuisine.jpg", alt: "La cuisine d'une farm house, avec sa grande porte-fenêtre." },
-        { src: "img/stay/farms-4-chambre.jpg", alt: "Une chambre d'une farm house." }
-      ] },
+    farms:  { title: "stay.farms", photos: [{ src: "img/stay/card-farms.webp", alt: "Les farm houses : façades en pierre et jardin fleuri." }] },
     lofts:  { title: "stay.lofts", photos: [{ src: "img/lofts.jpg", alt: "Un des lofts du domaine." }] },
     yurts:  { title: "stay.yurts", photos: [
         { src: "img/stay/yourtes-1-exterieur.jpg", alt: "Une yourte du domaine vue de l'extérieur, avec son toit vitré." },
