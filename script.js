@@ -518,55 +518,35 @@
     function build() {
       inner.innerHTML = "";
       var old = document.querySelector(".hero__laurels"); if (old) old.remove();
-      var hero = document.querySelector(".hero"), W = inner.clientWidth, H = hero ? hero.getBoundingClientRect().bottom + (window.pageYOffset || 0) : 0;
-      var cell = W < 600 ? 60 : 92, cols = Math.max(2, Math.floor(W / cell)), rows = Math.floor(H / cell), cw = W / cols, ch = H / rows, seed = 11;
-      function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-      var diags = W < 600 ? [22, 30, 40, 50] : [30, 44, 58, 72];
-      var sy = window.pageYOffset || 0, sx = window.pageXOffset || 0, ox = inner.getBoundingClientRect().left + sx, boxes = [];
-      Array.prototype.forEach.call(document.querySelectorAll(".hero"), function (n) {
-        var b = n.getBoundingClientRect();
-        if (b.height > 0) boxes.push({ l: b.left + sx - ox + 16, r: b.right + sx - ox - 16, t: b.top + sy + 16, b: b.bottom + sy - 16 });
-      });
-      var texts = [];
+      var hero = document.querySelector(".hero");
+      if (!hero) return;
+      var sy = window.pageYOffset || 0, sx = window.pageXOffset || 0, ox = inner.getBoundingClientRect().left + sx;
+      var hb = hero.getBoundingClientRect(), HL = hb.left + sx - ox, HT = hb.top + sy, HR = hb.right + sx - ox, HB = hb.bottom + sy;
+      var L = 1e9, T = 1e9, R = -1e9, B = -1e9;
       Array.prototype.forEach.call(document.querySelectorAll(".hero img, .hero__names .amp, .hero__region, .countdown__unit, .hero__agenda a"), function (n) {
         var b = n.getBoundingClientRect();
-        if (b.width > 0) texts.push({ l: b.left + sx - ox - 12, r: b.right + sx - ox + 12, t: b.top + sy - 12, b: b.bottom + sy + 12 });
+        if (b.width > 0) { L = Math.min(L, b.left + sx - ox); R = Math.max(R, b.right + sx - ox); T = Math.min(T, b.top + sy); B = Math.max(B, b.bottom + sy); }
       });
-      function onText(x1, y1, x2, y2) {
-        for (var i = 0; i < texts.length; i++) { var o = texts[i]; if (x2 > o.l && x1 < o.r && y2 > o.t && y1 < o.b) return true; }
-        return false;
-      }
-      var back = null;
-      if (hero && boxes.length) {
-        back = document.createElement("div");
-        back.className = "hero__laurels";
-        back.setAttribute("aria-hidden", "true");
-        hero.insertBefore(back, hero.firstChild);
-      }
-      function inside(x1, y1, x2, y2) {
-        for (var i = 0; i < boxes.length; i++) { var o = boxes[i]; if (x1 >= o.l && x2 <= o.r && y1 >= o.t && y2 <= o.b) return true; }
-        return false;
-      }
-      for (var r = 0; r < rows; r++) {
-        for (var q = 0; q < cols; q++) {
-          var k = Math.floor(rnd() * 4), d = diags[Math.floor(rnd() * diags.length)] * (0.9 + rnd() * 0.1);
-          var ra = ratios[k], h = d / Math.sqrt(1 + ra * ra), w = h * ra;
-          var cx = q * cw + cw / 2 + (rnd() - .5) * Math.max(0, cw - d - 4), cy = r * ch + ch / 2 + (rnd() - .5) * Math.max(0, ch - d - 4);
-          if (!inside(cx - d / 2, cy - d / 2, cx + d / 2, cy + d / 2)) continue;
-          if (onText(cx - d / 2, cy - d / 2, cx + d / 2, cy + d / 2)) continue;
+      if (L > R) return;
+      var mob = hb.width < 600, px = mob ? 12 : 100, py = mob ? 26 : 56, m = mob ? 14 : 26;
+      L = Math.max(HL + m, L - px); R = Math.min(HR - m, R + px); T = Math.max(HT + m, T - py); B = Math.min(HB - m, B + py);
+      var step = mob ? 38 : 50, seed = 5, c = 0;
+      function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+      var diags = mob ? [26, 34, 42] : [34, 46, 58, 70];
+      var edges = [[L, T, R, T, 0], [R, T, R, B, 90], [R, B, L, B, 180], [L, B, L, T, 270]], idx = 0;
+      edges.forEach(function (e) {
+        var len = Math.hypot(e[2] - e[0], e[3] - e[1]), n = Math.max(2, Math.round(len / step));
+        for (var i = 0; i < n; i++) {
+          var t = (i + 0.5) / n, cx = e[0] + (e[2] - e[0]) * t + (rnd() - .5) * 8, cy = e[1] + (e[3] - e[1]) * t + (rnd() - .5) * 8;
+          var k = Math.floor(rnd() * 4), d = diags[Math.floor(rnd() * diags.length)], ra = ratios[k], h = d / Math.sqrt(1 + ra * ra), w = h * ra;
           var el = document.createElement("span");
           el.className = "page-laurels__s";
           el.style.cssText = "top:" + (cy - h / 2) + "px;left:" + (cx - w / 2) + "px;width:" + w + "px;height:" + h +
-            "px;--o:" + (0.14 + rnd() * 0.12).toFixed(2) + ";--d:" + (rnd() * 3.5).toFixed(2) + "s;--t:" + (4 + rnd() * 4).toFixed(2) + "s;background:" + colors[Math.floor(rnd() * colors.length)] + ";-webkit-mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);--r:" + Math.round(rnd() * 360) + "deg;--sx:" + (rnd() < .5 ? 1 : -1) + ";";
-          var pick = rnd();
-          if (back && pick < 0.5 && pick >= 0.25) continue;
-          if (back && pick < 0.25) {
-            el.style.top = (cy - h / 2 - (boxes[0].t - 16)) + "px";
-            el.style.left = (cx - w / 2 - (boxes[0].l - 16)) + "px";
-            back.appendChild(el);
-          } else { el.style.setProperty("--o", (0.4 + rnd() * 0.2).toFixed(2)); inner.appendChild(el); }
+            "px;--o:" + (0.45 + rnd() * 0.2).toFixed(2) + ";--d:" + (idx++ * 0.06 + rnd() * 0.5).toFixed(2) + "s;--t:" + (4 + rnd() * 4).toFixed(2) + "s;background:" + colors[c++ % colors.length] +
+            ";-webkit-mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);mask-image:url(img/faire-part/sprig-" + (k + 1) + ".webp);--r:" + Math.round(e[4] + (rnd() < .5 ? 0 : 180) + (rnd() - .5) * 30) + "deg;--sx:" + (rnd() < .5 ? 1 : -1) + ";";
+          inner.appendChild(el);
         }
-      }
+      });
     }
     build();
     var t;
