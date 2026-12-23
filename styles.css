@@ -170,7 +170,7 @@ em { font-style: italic; }
 .hero__art .hero__bg--arbre { width: min(250px, 56%); }
 .hero__art .hero__bg--village { width: min(460px, 88%); }
 .hero__art .hero__bg--stairs { width: min(380px, 70%); }
-.hero__art .hero__bg--boat { width: min(320px, 60%); }
+.hero__art .hero__bg--boat { width: min(380px, 70%); }
 .hero__art .hero__bg.on { opacity: .35; }
 /* un clic sur la section change le dessin ; cursor: pointer fait aussi réagir Safari sur iPhone et iPad */
 .hero { cursor: pointer; -webkit-tap-highlight-color: transparent; }
