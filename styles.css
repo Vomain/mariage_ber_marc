@@ -675,7 +675,7 @@ body.modal-open { overflow: hidden; }
 .hero__deco { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .hero__deco .d { position: absolute; height: auto; user-select: none; }
 .d--arbre { width: 9%; left: 8%; top: 7%; }
-.d--escalier { width: 16%; left: 5%; top: 36%; }
+.d--escalier { width: 11%; left: 8%; top: 39%; }
 .d--bateau { width: 12%; left: 9%; bottom: 7%; }
 .d--maison { width: 20%; right: 7%; top: 6%; }
 .d--porte { width: 17%; right: 5%; top: 34%; }
