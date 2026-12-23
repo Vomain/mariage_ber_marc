@@ -150,7 +150,7 @@ em { font-style: italic; }
   width: min(940px, 100%);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1.3fr 1fr;
+  grid-template-columns: 1fr .8fr 1.5fr 1.2fr;
   column-gap: clamp(10px, 3vw, 40px);
   row-gap: 8px;
   align-items: end;
@@ -158,10 +158,11 @@ em { font-style: italic; }
 .hero__art { display: contents; }
 .hero__art img { height: auto; pointer-events: none; user-select: none; }
 /* big scenes: one aligned row above the text */
-.a-escalier, .a-maison, .a-village { position: static; grid-row: 1; justify-self: center; width: auto; max-width: 100%; max-height: clamp(66px, 15vw, 160px); }
+.a-escalier, .a-maison, .a-bateau, .a-village { position: static; grid-row: 1; justify-self: center; width: auto; max-width: 100%; max-height: clamp(66px, 15vw, 160px); }
 .a-escalier { grid-column: 1; }
-.a-maison   { grid-column: 2; max-height: clamp(50px, 11vw, 115px); }
-.a-village  { grid-column: 3; }
+.a-bateau   { grid-column: 2; }
+.a-maison   { grid-column: 3; max-height: clamp(50px, 12vw, 130px); }
+.a-village  { grid-column: 4; }
 /* laurel sprigs in the card corners */
 .a-brg, .a-brd { position: absolute; }
 .a-brg { left: -6px; top: -6px; width: clamp(50px, 8vw, 100px); }
@@ -170,7 +171,7 @@ em { font-style: italic; }
 .hero__icons { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 30px; margin-top: 30px; }
 .hero__icons img { height: 44px; width: auto; }
 
-.hero__content { position: relative; z-index: 1; grid-column: 1 / 4; grid-row: 2; padding-top: 28px; }
+.hero__content { position: relative; z-index: 1; grid-column: 1 / 5; grid-row: 2; padding-top: 28px; }
 .hero__names { margin: 0; display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3vw, 22px); line-height: 1; }
 /* both names use the same scale, so the strokes have the same thickness */
 .hero__names { --u: clamp(.211px, .0612vw, .354px); }
