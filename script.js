@@ -114,7 +114,7 @@
       "gifts.cta": "Participer à la cagnotte",
       "gifts.cagnotteTitle": "Sur place",
       "gifts.cagnotteBody": "Une urne sera disponible au domaine le jour du mariage.",
-      "gifts.thanks": "Merci de tout cœur pour votre générosité, et surtout pour votre présence : c’est déjà le plus beau des cadeaux.",
+      "gifts.thanks": "Merci de tout cœur pour votre générosité, et surtout pour votre présence.",
 
       "faq.title": "Questions fréquentes",
       "faq.q2": "Les enfants sont-ils invités ?",
@@ -238,7 +238,7 @@
       "gifts.cta": "Contribute to the fund",
       "gifts.cagnotteTitle": "On site",
       "gifts.cagnotteBody": "A collection box will be available at the venue on the wedding day.",
-      "gifts.thanks": "Thank you from the bottom of our hearts for your generosity, and above all for being there: it is already the best gift of all.",
+      "gifts.thanks": "Thank you from the bottom of our hearts for your generosity, and above all for being there.",
 
       "faq.title": "Frequently asked questions",
       "faq.q2": "Are children invited?",
