@@ -165,10 +165,11 @@ em { font-style: italic; }
 .hero__art img { position: absolute; height: auto; pointer-events: none; user-select: none; }
 /* le dessin du couple sur les marches, en grand et très pâle derrière le texte */
 .hero__art .hero__bg { left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: 0; transition: opacity .7s ease; }
-.hero__art .hero__bg--stairs { width: min(520px, 92%); }
-.hero__art .hero__bg--boat { width: min(440px, 80%); }
-.hero[data-bg="stairs"] .hero__bg--stairs { opacity: .3; }
-.hero[data-bg="boat"] .hero__bg--boat { opacity: .3; }
+.hero__art .hero__bg--maison { width: min(560px, 94%); }
+.hero__art .hero__bg--porte { width: min(420px, 82%); }
+.hero__art .hero__bg--arbre { width: min(250px, 56%); }
+.hero__art .hero__bg--village { width: min(460px, 88%); }
+.hero__art .hero__bg.on { opacity: .35; }
 /* un clic sur la section change le dessin ; cursor: pointer fait aussi réagir Safari sur iPhone et iPad */
 .hero { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .hero a, .hero button { cursor: pointer; }

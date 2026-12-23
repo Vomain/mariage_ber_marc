@@ -536,10 +536,13 @@
   function initHeroBackground() {
     var hero = document.getElementById("top");
     if (!hero) return;
-    var views = ["stairs", "boat"], timer = null;
+    var views = hero.querySelectorAll(".hero__bg"), timer = null;
+    if (views.length < 2) return;
     function next() {
-      var i = views.indexOf(hero.getAttribute("data-bg"));
-      hero.setAttribute("data-bg", views[(i + 1) % views.length]);
+      var i = 0;
+      for (var k = 0; k < views.length; k++) if (views[k].classList.contains("on")) i = k;
+      views[i].classList.remove("on");
+      views[(i + 1) % views.length].classList.add("on");
     }
     function start() { clearInterval(timer); timer = setInterval(next, 4000); }
     start();
