@@ -10,7 +10,6 @@
       legend: "Votre réponse", yes: "Oui, avec joie", no: "Non, hélas",
       email: "Votre adresse e-mail", phone: "Votre numéro de téléphone (facultatif)",
       addAdult: "+ Ajouter un adulte", addChild: "+ Ajouter un enfant",
-      sitter: "Nous aurons besoin de la baby-sitter",
       lodging: "Hébergement", lodgingNone: "Je me loge ailleurs",
       lodges: "Les Lodges", farms: "Les Farm Houses", lofts: "Les Lofts", yurts: "Les Yourtes",
       lodgingMore: "Voir le détail des hébergements →",
@@ -33,7 +32,6 @@
       legend: "Your answer", yes: "Yes, with joy", no: "No, sadly",
       email: "Your email address", phone: "Your phone number (optional)",
       addAdult: "+ Add an adult", addChild: "+ Add a child",
-      sitter: "We will need the babysitter",
       lodging: "Accommodation", lodgingNone: "I'll stay elsewhere",
       lodges: "The Lodges", farms: "The Farm Houses", lofts: "The Lofts", yurts: "The Yurts",
       lodgingMore: "See accommodation details →",
@@ -86,7 +84,6 @@
       card.querySelector("h3").textContent =
         i === 0 ? t("you") : (type === "child" ? t("child") : t("companion")) + (++counts[type]);
     });
-    $("sitter").hidden = !yes || !people.querySelector("[data-type=child]");
   }
 
   function renderDone() {
