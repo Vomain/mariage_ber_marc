@@ -1,8 +1,12 @@
 // Formulaire RSVP intégré à la section « Serez-vous là ? ».
-// Version d'essai : rien n'est envoyé ni enregistré.
+// Les réponses sont envoyées à un Google Sheet via un script Google Apps Script (application web).
 // Textes FR/EN : les éléments portent data-t="clé" ; la langue suit celle du site (bouton drapeau).
 (function () {
   "use strict";
+
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycby9xivsbttlv4H3VDFi7wCo0awISCpRZBVcopCe8nybzG5pKNKm7LPBhvFdXfJbDzaT/exec";
+  var DIET_FR = ["Pas de régime particulier", "Végétarien", "Végan", "Sans porc", "Sans gluten", "Autre (précisez)"];
+  var LODGING_FR = ["Je ne me loge pas sur le domaine du Mezo", "Les Lodges", "Les Farm Houses", "Les Lofts", "Les Yourtes"];
 
   var T = {
     fr: {
@@ -25,6 +29,7 @@
       allergies: "Allergies ou précisions", remove: "Retirer",
       you: "Vous", companion: "Accompagnant ", child: "Enfant ",
       error: "Indiquez une adresse e-mail valide et le nom de chaque personne.",
+      sendError: "L'envoi a échoué. Vérifiez votre connexion et réessayez.",
       thanksYes: "Merci, à bientôt en Bretagne !", thanksNo: "Merci de nous avoir prévenus.",
       doneNote: "Essai terminé : rien n'a été envoyé.", again: "Modifier"
     },
@@ -48,6 +53,7 @@
       allergies: "Allergies or details", remove: "Remove",
       you: "You", companion: "Guest ", child: "Child ",
       error: "Please enter a valid email address and each person's name.",
+      sendError: "Sending failed. Please check your connection and try again.",
       thanksYes: "Thank you, see you soon in Brittany!", thanksNo: "Thank you for letting us know.",
       doneNote: "Trial finished: nothing was sent.", again: "Edit"
     }
@@ -125,12 +131,46 @@
       errorShown = true; renderError();
       return;
     }
-    doneState = coming() ? "yes" : "no";
-    renderDone();
-    $("doneNames").textContent = names.join(", ");
-    form.hidden = true;
-    $("done").hidden = false;
-    $("done").focus();
+    var yes = coming();
+    var cards = Array.prototype.filter.call(people.children, function (c) { return !c.hidden; });
+    var payload = {
+      venue: yes ? "oui" : "non",
+      email: email.value.trim(),
+      phone: $("phone").value.trim(),
+      lodging: yes ? LODGING_FR[$("lodging").selectedIndex] || "" : "",
+      messageB: $("messageB").value.trim(),
+      messageM: $("messageM").value.trim(),
+      lang: lang(),
+      website: $("website").value,
+      people: cards.map(function (c) {
+        var boxes = c.querySelectorAll(".moments input");
+        var age = c.querySelector("[data-child] input");
+        var txt = c.querySelector("[data-coming] > .field input[type=text]");
+        var diet = c.querySelector("select");
+        return {
+          type: c.dataset.type,
+          name: c.querySelector(".name").value.trim(),
+          age: age ? age.value : "",
+          events: yes ? { ceremony: boxes[0].checked, cocktail: boxes[1].checked, dinner: boxes[2].checked, brunch: boxes[3].checked } : {},
+          diet: yes ? DIET_FR[diet.selectedIndex] || "" : "",
+          allergies: yes && txt ? txt.value.trim() : ""
+        };
+      })
+    };
+    var btn = form.querySelector(".rsvpform__send");
+    btn.disabled = true;
+    errorShown = false; renderError();
+    fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+      .then(function () {
+        doneState = yes ? "yes" : "no";
+        renderDone();
+        $("doneNames").textContent = names.join(", ");
+        form.hidden = true;
+        $("done").hidden = false;
+        $("done").focus();
+      })
+      .catch(function () { $("error").textContent = t("sendError"); })
+      .then(function () { btn.disabled = false; });
   });
   $("again").addEventListener("click", function () {
     doneState = null;

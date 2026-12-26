@@ -333,7 +333,6 @@
       <p class="lead" data-i18n="form.deadline">Merci de répondre avant le <strong>14 février 2027</strong>.</p>
       <!-- Formulaire RSVP (version d'essai : rien n'est encore envoyé). Textes FR/EN : voir rsvp.js -->
       <form id="form" class="rsvpform" novalidate>
-        <p class="rsvpform__test" data-t="test">Version d'essai : aucune réponse n'est encore envoyée.</p>
 
         <fieldset class="rsvpform__card rsvpform__choice">
           <legend class="sr-only" data-t="legend">Votre réponse</legend>
@@ -374,6 +373,7 @@
           </div>
 
           <p class="rsvpform__error" id="error" role="alert"></p>
+          <input type="text" name="website" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit" class="btn rsvpform__send" data-t="send">Envoyer ma réponse</button>
         </div>
       </form>
