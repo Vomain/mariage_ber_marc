@@ -30,7 +30,7 @@
       you: "Vous", companion: "Accompagnant ", child: "Enfant ",
       error: "Indiquez une adresse e-mail valide et le nom de chaque personne.",
       limitNote: "Maximum atteint : pour plus de personnes, contactez-nous.",
-      sendError: "L'envoi a échoué. Vérifiez votre connexion et réessayez.",
+      sendError: "L'envoi a échoué. Vérifiez votre connexion et réessayez. Au pire, contactez-nous à contact@marcetberenice.fr.",
       thanksYes: "Merci, à bientôt en Bretagne !", thanksNo: "Merci de nous avoir prévenus.",
       doneNote: "Votre réponse a bien été envoyée.", again: "Modifier"
     },
@@ -55,7 +55,7 @@
       you: "You", companion: "Guest ", child: "Child ",
       error: "Please enter a valid email address and each person's name.",
       limitNote: "Maximum reached: for more guests, please contact us.",
-      sendError: "Sending failed. Please check your connection and try again.",
+      sendError: "Sending failed. Please check your connection and try again. If all else fails, contact us at contact@marcetberenice.fr.",
       thanksYes: "Thank you, see you soon in Brittany!", thanksNo: "Thank you for letting us know.",
       doneNote: "Your answer has been sent.", again: "Edit"
     }
