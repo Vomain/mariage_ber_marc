@@ -223,7 +223,9 @@
         $("doneNames").textContent = names.join(", ");
         form.hidden = true;
         $("done").hidden = false;
-        $("done").focus();
+        // Le formulaire disparaît : la page raccourcit, il faut revenir en haut de la section.
+        $("done").focus({ preventScroll: true });
+        $("formulaire").scrollIntoView({ block: "start" });
       })
       .catch(showSendError)
       .then(function () { clearTimeout(timer); btn.disabled = false; });
