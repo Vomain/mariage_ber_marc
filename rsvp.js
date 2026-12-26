@@ -29,6 +29,7 @@
       allergies: "Allergies ou précisions", remove: "Retirer",
       you: "Vous", companion: "Accompagnant ", child: "Enfant ",
       error: "Indiquez une adresse e-mail valide et le nom de chaque personne.",
+      limitNote: "Maximum atteint : pour plus de personnes, contactez-nous.",
       sendError: "L'envoi a échoué. Vérifiez votre connexion et réessayez.",
       thanksYes: "Merci, à bientôt en Bretagne !", thanksNo: "Merci de nous avoir prévenus.",
       doneNote: "Essai terminé : rien n'a été envoyé.", again: "Modifier"
@@ -53,6 +54,7 @@
       allergies: "Allergies or details", remove: "Remove",
       you: "You", companion: "Guest ", child: "Child ",
       error: "Please enter a valid email address and each person's name.",
+      limitNote: "Maximum reached: for more guests, please contact us.",
       sendError: "Sending failed. Please check your connection and try again.",
       thanksYes: "Thank you, see you soon in Brittany!", thanksNo: "Thank you for letting us know.",
       doneNote: "Trial finished: nothing was sent.", again: "Edit"
@@ -82,6 +84,8 @@
     return !r || r.value === "oui";
   }
 
+  var MAX = { adult: 4, child: 5 };
+
   function refresh() {
     var yes = coming();
     form.querySelectorAll("[data-coming]").forEach(function (el) { el.hidden = !yes; });
@@ -92,6 +96,14 @@
       card.querySelector("h3").textContent =
         i === 0 ? t("you") : (type === "child" ? t("child") : t("companion")) + (++counts[type]);
     });
+    var full = false;
+    form.querySelectorAll("[data-add]").forEach(function (b) {
+      var total = people.querySelectorAll('.person[data-type="' + b.dataset.add + '"]').length;
+      var atMax = total >= MAX[b.dataset.add];
+      b.disabled = atMax;
+      full = full || atMax;
+    });
+    $("limitNote").hidden = !full;
   }
 
   function renderDone() {
@@ -102,6 +114,7 @@
   function renderError() { $("error").textContent = errorShown ? t("error") : ""; }
 
   function add(type, first) {
+    if (people.querySelectorAll('.person[data-type="' + type + '"]').length >= MAX[type]) return;
     var card = $("person").content.firstElementChild.cloneNode(true);
     card.dataset.type = type;
     if (type !== "child") card.querySelector("[data-child]").remove();
