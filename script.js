@@ -563,6 +563,41 @@
     window.addEventListener("langchange", function () { setTimeout(build, 100); });
   }
 
+  /* ---------- liens d'ancre : arrivée toujours bien calée sous le menu (tous les liens, même sur le même ancre) ---------- */
+  function initAnchorScroll() {
+    function targetY(t) {
+      var nav = document.querySelector(".nav"), h = nav ? nav.getBoundingClientRect().height : 72;
+      return Math.max(0, t.getBoundingClientRect().top + (window.pageYOffset || 0) - h - 14);
+    }
+    function settle(t) {
+      var last = -1, still = 0, fixes = 0, started = Date.now();
+      var iv = setInterval(function () {
+        var y = window.pageYOffset || 0;
+        still = Math.abs(y - last) < 1 ? still + 1 : 0;
+        last = y;
+        if (still >= 2) {
+          if (Math.abs(y - targetY(t)) > 3 && fixes < 4) { fixes++; still = 0; window.scrollTo(0, targetY(t)); }
+          else { clearInterval(iv); }
+        }
+        if (Date.now() - started > 6000) clearInterval(iv);
+      }, 120);
+    }
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var id = a.getAttribute("href").slice(1), t = id && document.getElementById(id);
+      if (!t) return;
+      e.preventDefault();
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(function () {
+        try { window.scrollTo({ top: targetY(t), behavior: reduce ? "auto" : "smooth" }); } catch (err) { window.scrollTo(0, targetY(t)); }
+        settle(t);
+      }, 0);
+      try { history.replaceState(null, "", "#" + id); } catch (err) {}
+    });
+  }
+
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initLang();
@@ -572,6 +607,7 @@
     initFerns();
     initNavMenu();
     initNavHeight();
+    initAnchorScroll();
     initPageLaurels();
   });
 })();
