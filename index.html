@@ -345,8 +345,8 @@
 
         <div id="details" hidden>
           <div class="rsvpform__card">
-            <label class="field"><span data-t="email">Votre adresse e-mail</span><input type="email" id="email" autocomplete="email" maxlength="120" /></label>
-            <label class="field"><span data-t="phone">Votre numéro de téléphone (facultatif)</span><input type="tel" id="phone" autocomplete="tel" maxlength="30" /></label>
+            <label class="field"><span data-t="email">Votre adresse e-mail</span><input type="email" id="email" name="email" autocomplete="email" maxlength="120" /></label>
+            <label class="field"><span data-t="phone">Votre numéro de téléphone (facultatif)</span><input type="tel" id="phone" name="tel" autocomplete="tel" maxlength="30" /></label>
           </div>
 
           <div id="people"></div>
@@ -360,7 +360,7 @@
           <div class="rsvpform__card">
             <div data-coming>
               <label class="field"><span data-t="lodging">Hébergement</span>
-                <select id="lodging">
+                <select id="lodging" autocomplete="off">
                   <option data-t="lodgingNone">Je ne me loge pas sur le domaine du Mezo</option>
                   <option data-t="lodges">Les Lodges</option>
                   <option data-t="farms">Les Farm Houses</option>
@@ -371,13 +371,13 @@
               <p class="rsvpform__more"><a href="#dormir" data-t="lodgingMore">Voir le détail des hébergements →</a></p>
               <p class="rsvpform__notice" id="lodgingNote" data-t="lodgingNote" hidden>Nous vous recontacterons pour confirmer votre réservation et vous envoyer le lien de paiement.</p>
             </div>
-            <label class="field"><span data-t="messageB">Un petit mot pour Bérénice</span><textarea id="messageB" rows="3" maxlength="1000"></textarea></label>
-            <label class="field"><span data-t="messageM">Un petit mot pour Marc</span><textarea id="messageM" rows="3" maxlength="1000"></textarea></label>
+            <label class="field"><span data-t="messageB">Un petit mot pour Bérénice</span><textarea id="messageB" autocomplete="off" rows="3" maxlength="1000"></textarea></label>
+            <label class="field"><span data-t="messageM">Un petit mot pour Marc</span><textarea id="messageM" autocomplete="off" rows="3" maxlength="1000"></textarea></label>
             <p class="rsvpform__small" data-t="privacy">Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.</p>
           </div>
 
           <p class="rsvpform__error" id="error" role="alert"></p>
-          <input type="text" name="website" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="text" name="hpcheck" id="hpcheck" class="hp" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore aria-hidden="true" />
           <button type="submit" class="btn rsvpform__send" data-t="send">Envoyer ma réponse</button>
         </div>
       </form>
@@ -419,10 +419,10 @@
     <fieldset class="rsvpform__card person">
       <legend class="sr-only" data-t="guest">Invité</legend>
       <h3></h3>
-      <label class="field"><span data-t="name">Prénom et nom</span><input type="text" class="name" maxlength="80" /></label>
+      <label class="field"><span data-t="name">Prénom et nom</span><input type="text" class="name" maxlength="80" autocapitalize="words" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore /></label>
       <div data-child>
         <p class="rsvpform__small" data-coming data-t="sitterInfo">Nous prévoyons une baby-sitter sur place.</p>
-        <label class="field"><span data-t="age">Âge</span><input type="number" min="0" max="17" inputmode="numeric" /></label>
+        <label class="field"><span data-t="age">Âge</span><input type="number" min="0" max="17" inputmode="numeric" autocomplete="off" /></label>
       </div>
       <div data-coming>
         <p class="rsvpform__small" data-t="presentAt">Présent(e) à :</p>
@@ -442,7 +442,7 @@
             <option data-t="dietOther">Autre (précisez)</option>
           </select>
         </label>
-        <label class="field"><span data-t="allergies">Allergies ou précisions</span><input type="text" maxlength="200" /></label>
+        <label class="field"><span data-t="allergies">Allergies ou précisions</span><input type="text" maxlength="200" autocomplete="off" /></label>
       </div>
       <button type="button" class="person__remove" data-t="remove">Retirer</button>
     </fieldset>

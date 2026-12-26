@@ -122,12 +122,21 @@
 
   function renderError() { $("error").textContent = errorShown ? t("error") : ""; }
 
+  var seq = 0;
+
   function add(type, first) {
     if (people.querySelectorAll('.person[data-type="' + type + '"]').length >= MAX[type]) return;
     var card = $("person").content.firstElementChild.cloneNode(true);
     card.dataset.type = type;
     if (type !== "child") card.querySelector("[data-child]").remove();
     var remove = card.querySelector(".person__remove");
+    // Seul le champ « Vous » est prérempli : les autres ne doivent pas recevoir le nom de l'expéditeur.
+    var name = card.querySelector(".name");
+    name.name = first ? "name" : "guest-" + (++seq);
+    if (first) {
+      name.autocomplete = "name";
+      ["data-1p-ignore", "data-lpignore", "data-bwignore"].forEach(function (a) { name.removeAttribute(a); });
+    }
     if (first) remove.remove();
     else remove.addEventListener("click", function () { card.remove(); refresh(); });
     translate(card);
@@ -163,7 +172,7 @@
       messageB: $("messageB").value.trim(),
       messageM: $("messageM").value.trim(),
       lang: lang(),
-      website: $("website").value,
+      website: $("hpcheck").value,
       people: cards.map(function (c) {
         var boxes = c.querySelectorAll(".moments input");
         var age = c.querySelector("[data-child] input");
