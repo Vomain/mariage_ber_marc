@@ -153,8 +153,21 @@
     b.addEventListener("click", function () { add(b.dataset.add); });
   });
 
+  function showSendError(err) {
+    console.error(err);
+    $("error").textContent = t("sendError");
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    // Aucun échec ne doit rester muet, même une panne du script avant l'envoi.
+    try { send(); } catch (err) {
+      form.querySelector(".rsvpform__send").disabled = false;
+      showSendError(err);
+    }
+  });
+
+  function send() {
     var email = $("email");
     var names = Array.prototype.filter.call(people.children, function (c) { return !c.hidden; })
       .map(function (c) { return c.querySelector(".name").value.trim(); });
@@ -162,6 +175,10 @@
       errorShown = true; renderError();
       return;
     }
+    // Le script ignore les envois dont le champ piège est rempli tout en répondant « ok » :
+    // on prévient l'invité au lieu de le remercier.
+    var trap = ($("hpcheck") || $("website") || {}).value || "";
+    if (trap) return showSendError("champ piège rempli");
     var yes = coming();
     var cards = Array.prototype.filter.call(people.children, function (c) { return !c.hidden; });
     var payload = {
@@ -172,7 +189,7 @@
       messageB: $("messageB").value.trim(),
       messageM: $("messageM").value.trim(),
       lang: lang(),
-      website: ($("hpcheck") || $("website") || {}).value || "",
+      website: "",
       people: cards.map(function (c) {
         var boxes = c.querySelectorAll(".moments input");
         var age = c.querySelector("[data-child] input");
@@ -208,12 +225,9 @@
         $("done").hidden = false;
         $("done").focus();
       })
-      .catch(function (err) {
-        console.error(err);
-        $("error").textContent = t("sendError");
-      })
+      .catch(showSendError)
       .then(function () { clearTimeout(timer); btn.disabled = false; });
-  });
+  }
   $("again").addEventListener("click", function () {
     doneState = null;
     $("done").hidden = true;
