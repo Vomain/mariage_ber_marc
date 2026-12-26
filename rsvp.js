@@ -32,7 +32,7 @@
       limitNote: "Maximum atteint : pour plus de personnes, contactez-nous.",
       sendError: "L'envoi a échoué. Vérifiez votre connexion et réessayez.",
       thanksYes: "Merci, à bientôt en Bretagne !", thanksNo: "Merci de nous avoir prévenus.",
-      doneNote: "Essai terminé : rien n'a été envoyé.", again: "Modifier"
+      doneNote: "Votre réponse a bien été envoyée.", again: "Modifier"
     },
     en: {
       test: "Trial version: no answer is sent yet.",
@@ -57,7 +57,7 @@
       limitNote: "Maximum reached: for more guests, please contact us.",
       sendError: "Sending failed. Please check your connection and try again.",
       thanksYes: "Thank you, see you soon in Brittany!", thanksNo: "Thank you for letting us know.",
-      doneNote: "Trial finished: nothing was sent.", again: "Edit"
+      doneNote: "Your answer has been sent.", again: "Edit"
     }
   };
 
