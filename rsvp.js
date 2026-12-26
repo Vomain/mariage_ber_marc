@@ -111,6 +111,15 @@
     $("doneTitle").textContent = doneState === "yes" ? t("thanksYes") : t("thanksNo");
   }
 
+  // Échec annoncé par le script, ou page d'erreur Google (HTML) à la place d'une réponse.
+  function failed(body) {
+    if (body.trim().charAt(0) === "<") return true;
+    try {
+      var r = JSON.parse(body);
+      return !!r && (r.ok === false || r.success === false || r.result === "error" || r.status === "error");
+    } catch (e) { return false; }
+  }
+
   function renderError() { $("error").textContent = errorShown ? t("error") : ""; }
 
   function add(type, first) {
@@ -173,8 +182,16 @@
     var btn = form.querySelector(".rsvpform__send");
     btn.disabled = true;
     errorShown = false; renderError();
-    fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
-      .then(function () {
+    // La réponse du script est lue : « Merci » ne s'affiche que si l'envoi n'a pas échoué.
+    var abort = new AbortController();
+    var timer = setTimeout(function () { abort.abort(); }, 30000);
+    fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload), signal: abort.signal })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.text();
+      })
+      .then(function (body) {
+        if (failed(body)) throw new Error(body.slice(0, 200));
         doneState = yes ? "yes" : "no";
         renderDone();
         $("doneNames").textContent = names.join(", ");
@@ -182,8 +199,11 @@
         $("done").hidden = false;
         $("done").focus();
       })
-      .catch(function () { $("error").textContent = t("sendError"); })
-      .then(function () { btn.disabled = false; });
+      .catch(function (err) {
+        console.error(err);
+        $("error").textContent = t("sendError");
+      })
+      .then(function () { clearTimeout(timer); btn.disabled = false; });
   });
   $("again").addEventListener("click", function () {
     doneState = null;
