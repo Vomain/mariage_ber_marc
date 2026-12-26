@@ -515,11 +515,17 @@
     document.body.insertBefore(wrap, document.body.firstChild);
     var colors = ["#26385c", "#2f4a7a", "#35508a", "#4a6490", "#5f7fb0", "#7b9cc9", "#8aa9c8", "#d6ae3c", "#eed47d", "#c9a032", "#e8c45a", "#f3e3a0", "#b98f2a", "#a9bfe0"];
     var ratios = [287 / 224, 240 / 370, 182 / 326, 367 / 279];
+    var lastSize = "";
     function build() {
-      inner.innerHTML = "";
       var old = document.querySelector(".hero__laurels"); if (old) old.remove();
       var hero = document.querySelector(".hero");
       if (!hero) return;
+      // Sur mobile, « resize » se déclenche dès que la barre du navigateur se replie pendant le défilement.
+      // Reconstruire relancerait toutes les animations (clignotement) : seulement si la section titre a changé de taille.
+      var size = hero.offsetWidth + "x" + hero.offsetHeight;
+      if (size === lastSize) return;
+      lastSize = size;
+      inner.innerHTML = "";
       var sy = window.pageYOffset || 0, sx = window.pageXOffset || 0, ox = inner.getBoundingClientRect().left + sx;
       var hb = hero.getBoundingClientRect(), HL = hb.left + sx - ox, HT = hb.top + sy, HR = hb.right + sx - ox, HB = hb.bottom + sy;
       var L = 1e9, T = 1e9, R = -1e9, B = -1e9;
