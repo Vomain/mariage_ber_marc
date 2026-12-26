@@ -172,7 +172,7 @@
       messageB: $("messageB").value.trim(),
       messageM: $("messageM").value.trim(),
       lang: lang(),
-      website: $("hpcheck").value,
+      website: ($("hpcheck") || $("website") || {}).value || "",
       people: cards.map(function (c) {
         var boxes = c.querySelectorAll(".moments input");
         var age = c.querySelector("[data-child] input");
