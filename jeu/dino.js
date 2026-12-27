@@ -424,15 +424,17 @@
             clearInterval(this.resizeTimerId_);
             this.resizeTimerId_ = null;
 
+            var size = window.dinoWidth() + 'x' + window.dinoRatio();
+            if (this.canvas && size === this.lastSize) return;
+            this.lastSize = size;
+            var wasPlaying = this.playing;
+
             var boxStyles = window.getComputedStyle(this.outerContainerEl);
             var padding = Number(boxStyles.paddingLeft.substr(0,
                 boxStyles.paddingLeft.length - 2));
 
             this.dimensions.WIDTH = window.dinoWidth();
             this.dimensions.WIDTH = Math.min(DEFAULT_WIDTH, this.dimensions.WIDTH); //Arcade Mode
-            if (this.activated) {
-                this.setArcadeModeContainerScale();
-            }
             
             // Redraw the elements back onto the canvas.
             if (this.canvas) {
@@ -461,6 +463,8 @@
                     this.gameOverPanel.updateDimensions(this.dimensions.WIDTH);
                     this.gameOverPanel.draw();
                 }
+
+                if (wasPlaying) this.play();
             }
         },
 
@@ -940,7 +944,7 @@
         var context = canvas.getContext('2d');
 
         // Query the various pixel ratios
-        var devicePixelRatio = Math.floor(window.devicePixelRatio) || 1;
+        var devicePixelRatio = window.dinoRatio();
         var backingStoreRatio = Math.floor(context.webkitBackingStorePixelRatio) || 1;
         var ratio = devicePixelRatio / backingStoreRatio;
 

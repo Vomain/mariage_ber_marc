@@ -6,9 +6,19 @@
   var stage = box.querySelector(".game__stage"), hint = document.querySelector(".game__hint");
 
   /* Le jeu est dessiné petit puis agrandi, pour que les têtes se voient bien. */
+  /* Il remplit la largeur (tablette, ordinateur) sans dépasser la hauteur de l'écran. */
   var ZOOM = 1.3;
+  function zoom() {
+    var w = box.clientWidth;
+    if (w < 600) return 1.3;
+    var visible = window.innerWidth > window.innerHeight ? 500 : 400; // largeur de piste affichée
+    return Math.max(1.3, Math.min(w / visible, (window.innerHeight - 190) / 150));
+  }
   window.dinoWidth = function () { return Math.min(600, Math.floor(box.clientWidth / ZOOM)); };
+  window.dinoRatio = function () { return Math.min(4, (window.devicePixelRatio || 1) * ZOOM); }; // image nette une fois agrandie
   function place() {
+    ZOOM = zoom();
+    box.style.height = Math.ceil(150 * ZOOM) + "px";
     var w = window.dinoWidth();
     stage.style.width = w + "px";
     stage.style.transform = "scale(" + ZOOM + ")";
@@ -62,7 +72,7 @@
   Promise.all([
     loadImage("sprite-" + hd + ".png", "offline-resources-" + hd),
     loadScript("sons.js?v=1"),
-    loadScript("dino.js?v=4")
+    loadScript("dino.js?v=6")
   ].concat(["course1", "course2", "saut", "perdu", "m1", "m2", "m3", "m4", "m5"].map(loadHead))).then(start);
 
   function start() {

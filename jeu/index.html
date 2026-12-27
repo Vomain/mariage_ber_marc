@@ -11,12 +11,12 @@
 :root { --line: rgba(30,58,110,.14); --gold: #d6ae3c; --muted: #4a6490; }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #a8bfd9; color: #26385c; font: 19px/1.5 'Cormorant Garamond', Georgia, serif; }
-main { width: min(720px, calc(100% - 20px)); margin: 10px 0; padding: 40px 16px; background: #fff; border-radius: 22px; text-align: center; }
+main { width: calc(100% - 16px); margin: 8px 0; padding: 20px 8px; background: #fff; border-radius: 22px; text-align: center; }
 h1 { margin: 0; font-weight: 500; font-size: 2.2rem; letter-spacing: .04em; }
-h1::after { content: ""; display: block; width: 44px; height: 1px; margin: 16px auto 0; background: var(--gold); }
+h1::after { content: ""; display: block; width: 44px; height: 1px; margin: 10px auto 0; background: var(--gold); }
 p { color: var(--muted); }
 /* ---------- petit jeu (styles repris du jeu de Chrome) ---------- */
-.game { position: relative; height: 195px; overflow: hidden; }
+.game { position: relative; height: 195px; margin: 0 auto; overflow: hidden; }
 .game__stage { position: relative; height: 150px; transform-origin: 0 0; outline: none; background: #fff; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
 .game__stage:focus-visible { outline: 2px solid var(--gold); }
 .game .runner-container { position: absolute; top: 0; left: 0; width: 74px; height: 150px; max-width: 100%; overflow: hidden; cursor: pointer; }
@@ -39,6 +39,6 @@ p { color: var(--muted); }
   </div>
   <p class="game__hint">Touchez ou cliquez pour jouer</p>
 </main>
-<script src="jeu.js?v=4"></script>
+<script src="jeu.js?v=6"></script>
 </body>
 </html>
