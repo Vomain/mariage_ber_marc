@@ -1,7 +1,7 @@
 # Bérénice & Marc — site de mariage
 
 Site statique (HTML/CSS/JS, sans build) pour le mariage du 10 juillet 2027
-au Domaine Le Mezo, Golfe du Morbihan.
+au Château du Mezo, Golfe du Morbihan.
 
 Domaine : **marcetberenice.fr**
 
@@ -24,32 +24,7 @@ Domaine : **marcetberenice.fr**
 - **Palette** : variables CSS dans le bloc `:root` de `styles.css`.
 - **Formulaire RSVP** : dernière section de la page (`#formulaire` dans
   `index.html`). Le comportement et les textes FR/EN sont dans `rsvp.js`, le style
-  à la fin de `styles.css`. C'est une version d'essai : rien n'est encore envoyé.
+  à la fin de `styles.css`. Les réponses sont envoyées à un Google Sheet
+  par un script Google Apps Script (adresse : `ENDPOINT` dans `rsvp.js`).
   L'ancienne adresse `/form/` redirige vers `/#formulaire`.
-- **Cagnotte** : le lien OnParticipe est un lien provisoire (`https://www.onparticipe.fr`) dans `index.html`.
-
-## Points à compléter plus tard
-
-- [ ] Date limite RSVP
-- [ ] Liens Google Form (RSVP + hébergement)
-- [ ] Lien de la cagnotte OnParticipe
-- [ ] Horaires du programme
-- [ ] Photos réelles (actuellement des emplacements)
-- [ ] Adresse email de contact
-- [ ] Détails par hébergement (fenêtre ouverte au clic sur une carte) : à compléter dans `STAY` et `I18N`
-      (section « Comment venir ») semble inutile et ambiguë, le domaine pouvant accueillir tout le monde
-
-## Déploiement
-
-Hébergé via **GitHub Pages**. Le domaine `marcetberenice.fr` est déclaré
-dans `CNAME`. Les DNS sont gérés côté IONOS (voir les instructions fournies
-séparément).
-
-## Illustrations du faire-part
-
-`img/faire-part/` contient les dessins du faire-part, détourés (fond transparent, WebP).
-Utilisés : branches (RSVP), maison (Où dormir), porte (Contact), bateau (À visiter), icônes de voyage (Cadeaux), pousses (FAQ), lettrage des noms (pied de page).
-Disponibles mais pas encore placés : escalier, arbre, cocktails, brin.
-
-## Police Tall Films
-`fonts/TallFilmsExpanded.woff` : Tall Films Expanded (Graham Meade), licence « usage personnel » fournie par l'utilisateur. Utilisée pour les titres de section (h2). Pour un usage commercial, contacter l'auteur.
+- **Cagnotte** : lien OnParticipe dans `index.html`.

@@ -23,12 +23,11 @@
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="preload" href="fonts/TallFilmsExpanded.woff" as="font" type="font/woff" crossorigin />
   <link rel="preload" href="img/faire-part/berenice-bleu.webp" as="image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
 
@@ -51,6 +50,8 @@
       </div>
     </div>
   </header>
+
+  <main>
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="top">
@@ -99,8 +100,8 @@
       <div class="split split--programme">
         <div class="split__media">
           <figure class="duo">
-            <img src="img/faire-part/chateau-allee.webp" alt="Dessin au trait bleu du Château du Mezo, vu depuis l’allée d’arbres et la grille." width="833" height="617" />
-            <img src="img/faire-part/chateau-trois-quarts.webp" alt="Dessin au trait bleu du Château du Mezo vu de trois quarts, avec ses jardins." width="833" height="531" />
+            <img src="img/faire-part/chateau-allee.webp" alt="Dessin au trait bleu du Château du Mezo, vu depuis l’allée d’arbres et la grille." width="833" height="617" loading="lazy" decoding="async" />
+            <img src="img/faire-part/chateau-trois-quarts.webp" alt="Dessin au trait bleu du Château du Mezo vu de trois quarts, avec ses jardins." width="833" height="531" loading="lazy" decoding="async" />
           </figure>
         </div>
         <div class="split__text">
@@ -154,7 +155,7 @@
       <!-- Une carte par type d'hébergement : photo + texte, 4 en ligne (grand écran) ou 2 × 2 (petit écran). -->
       <div class="cards cards--stay">
         <article class="card card--photo">
-          <img src="img/stay/card-lodges.webp" alt="Un lodge en bois sombre sur sa butte, entouré de pins et de chênes." loading="lazy" width="1000" height="737" />
+          <img src="img/stay/card-lodges-s.webp" alt="Un lodge en bois sombre sur sa butte, entouré de pins et de chênes." loading="lazy" width="1000" height="737" />
           <div class="card__body">
             <h3><button type="button" class="card__open" data-stay="lodges" aria-haspopup="dialog" data-i18n="stay.lodges">Les Lodges</button></h3>
             <p data-i18n="stay.lodgesDesc">7 lodges - 1 à 7 chambres/lodge, environ 70 personnes.</p>
@@ -163,7 +164,7 @@
           </div>
         </article>
         <article class="card card--photo">
-          <img src="img/stay/card-farms.webp" alt="Les farm houses : façades en pierre et jardin fleuri." loading="lazy" width="1000" height="737" />
+          <img src="img/stay/card-farms-s.webp" alt="Les farm houses : façades en pierre et jardin fleuri." loading="lazy" width="1000" height="737" />
           <div class="card__body">
             <h3><button type="button" class="card__open" data-stay="farms" aria-haspopup="dialog" data-i18n="stay.farms">Les Farm Houses</button></h3>
             <p data-i18n="stay.farmsDesc">7 maisons - 2 à 6 chambres/maison, environ 84 personnes.</p>
@@ -181,7 +182,7 @@
           </div>
         </article>
         <article class="card card--photo">
-          <img src="img/stay/card-yurts.webp" alt="Une yourte du Château du Mezo vue de l’extérieur, sur son cercle de gravier." loading="lazy" width="1000" height="750" />
+          <img src="img/stay/card-yurts-s.webp" alt="Une yourte du Château du Mezo vue de l’extérieur, sur son cercle de gravier." loading="lazy" width="1000" height="750" />
           <div class="card__body">
             <h3><button type="button" class="card__open" data-stay="yurts" aria-haspopup="dialog" data-i18n="stay.yurts">Les Yourtes</button></h3>
             <p data-i18n="stay.yurtsDesc">10 yourtes - 2 chambres/yourte, 40 personnes.</p>
@@ -393,6 +394,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
