@@ -799,6 +799,7 @@
 
             this.tRex.update(100, Trex.status.CRASHED);
             window.dinoLost(this.tRex.xPos + 32, this.tRex.yPos);
+            if (window.dinoScore) window.dinoScore(this.distanceMeter.getActualDistance(Math.ceil(this.distanceRan)));
 
             // Game over panel.
             if (!this.gameOverPanel) {

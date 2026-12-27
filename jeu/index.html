@@ -29,6 +29,22 @@ p { color: var(--muted); }
 .game__loading { position: absolute; left: calc(50% - 16px); top: calc(50% - 16px); width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--gold); animation: game-spin .9s linear infinite; }
 .game.is-ready .game__loading { display: none; }
 .game__hint { margin: 8px 0 0; color: var(--muted); }
+.board { max-width: 640px; margin: 18px auto 0; }
+.board h2 { margin: 0 0 8px; font-weight: 500; font-size: 1.5rem; }
+.board form label { display: block; color: var(--muted); }
+.board form div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 4px; }
+.board input, .board form button { font: inherit; font-size: 18px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; }
+.board input { width: 15em; max-width: 100%; }
+.board form button { background: #26385c; color: #fff; cursor: pointer; }
+.board__who { margin: 0; }
+.board__who button { font: inherit; color: var(--muted); background: none; border: 0; padding: 4px; text-decoration: underline; cursor: pointer; }
+.board ol { list-style-position: inside; columns: 2 230px; column-gap: 32px; margin: 10px 0 0; padding: 0; text-align: left; }
+.board li { break-inside: avoid; display: list-item; border-bottom: 1px solid var(--line); padding: 2px 6px; overflow: hidden; white-space: nowrap; }
+.board li span { display: inline-block; max-width: 11em; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+.board li b { float: right; font-variant-numeric: tabular-nums; }
+.board li.is-me { background: rgba(214,174,60,.18); }
+.board__note { margin: 8px 0 0; }
+.board [hidden] { display: none; }
 @keyframes game-spin { to { transform: rotate(360deg); } }
 </style>
 </head>
@@ -41,7 +57,19 @@ p { color: var(--muted); }
     <div class="game__stage" tabindex="0" aria-label="Petit jeu : touchez l’écran ou appuyez sur la barre d’espace pour sauter"></div>
   </div>
   <p class="game__hint">Touchez ou cliquez pour jouer</p>
+  <section class="board" id="board" hidden>
+    <h2>Classement</h2>
+    <form>
+      <label for="pseudo">Votre pseudo (visible de tous)</label>
+      <div><input id="pseudo" type="text" maxlength="24" autocomplete="nickname" enterkeyhint="send" required /><button type="submit">Ajouter mon score</button></div>
+    </form>
+    <p class="board__who" hidden>Vous jouez sous le nom <b></b> · <button type="button">changer</button></p>
+    <ol></ol>
+    <p class="board__note" role="status"></p>
+  </section>
 </main>
-<script src="jeu.js?v=10"></script>
+<script>window.CLASSEMENT_URL = "";</script>
+<script src="classement.js?v=1"></script>
+<script src="jeu.js?v=11"></script>
 </body>
 </html>

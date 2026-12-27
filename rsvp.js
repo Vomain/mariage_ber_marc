@@ -175,6 +175,8 @@
       errorShown = true; renderError();
       return;
     }
+    // Gardé sur l'appareil pour préremplir d'autres champs du site.
+    try { localStorage.setItem("wedding-guest-name", names[0]); } catch (e) {}
     // Le script ignore les envois dont le champ piège est rempli tout en répondant « ok » :
     // on prévient l'invité au lieu de le remercier.
     var trap = ($("hpcheck") || $("website") || {}).value || "";

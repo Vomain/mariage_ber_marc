@@ -15,7 +15,7 @@
     return Math.max(1.3, Math.min(w / visible, (window.innerHeight - 190) / 150));
   }
   window.dinoWidth = function () { return Math.min(600, Math.floor(box.clientWidth / ZOOM)); };
-  window.dinoRatio = function () { return Math.min(4, (window.devicePixelRatio || 1) * ZOOM); }; // image nette une fois agrandie
+  window.dinoRatio = function () { return Math.min(4, Math.ceil((window.devicePixelRatio || 1) * ZOOM)); }; // entier : net, sans bavures
   function place() {
     ZOOM = zoom();
     box.style.height = Math.ceil(150 * ZOOM) + "px";
@@ -120,7 +120,7 @@
   Promise.all([
     loadImage("sprite-" + hd + ".png", "offline-resources-" + hd),
     loadScript("sons.js?v=1"),
-    loadScript("dino.js?v=8")
+    loadScript("dino.js?v=9")
   ].concat(["course1", "course2", "saut", "perdu", "m1", "m2", "m3", "m4", "m5"].map(loadHead))).then(start);
 
   function start() {
