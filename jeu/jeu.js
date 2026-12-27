@@ -70,11 +70,14 @@
         var t = f / 16;
         frames.push({
           offset: t, easing: "steps(1, end)",
-          opacity: f === 0 || f === 16 ? 0 : t < .5 ? 1 : t < .7 ? .75 : t < .85 ? .5 : .25,
+          opacity: f === 0 || f >= 15 ? 0 : t < .5 ? 1 : t < .7 ? .75 : t < .85 ? .5 : .25,
           transform: "translate(" + grid(dx * t + Math.sin(t * 3 * Math.PI) * sway) + "px," + grid(-rise * t) + "px)"
         });
       }
-      h.animate(frames, { duration: 1300 + Math.random() * 700, delay: i * 90, fill: "both" });
+      var time = { duration: 1300 + Math.random() * 700, delay: i * 90, fill: "both" };
+      h.animate(frames, time);
+      // Retiré pour de bon à la fin : Safari peut rester figé sur l'avant-dernière image.
+      setTimeout(h.remove.bind(h), time.delay + time.duration);
     }
     stage.appendChild(hearts);
   };
