@@ -1701,16 +1701,18 @@
             var c = this.canvasCtx, X = this.xPos, Y = this.yPos, D = window.decor;
 
             // Les jambes suivent le rythme du jeu ; le voile et la tête bougent plus lentement.
-            var bob = Math.floor(performance.now() / 300) % 2, step = this.currentFrame % 2;
+            var bob = Math.floor(performance.now() / 300) % 2, step = this.currentFrame % 2,
+                wave = Math.floor(performance.now() / 110) % 4;
             if (duck) {
-                D.draw(c, 'voile_duck' + bob, X, Y);
+                D.draw(c, 'voile_duck' + wave, X, Y);
                 D.draw(c, 'corps_duck' + step, X, Y);
                 window.dinoHead(c, 'saut', X + 47, Y + 8, 0, 35, true);
                 D.draw(c, 'couronne', X + 47, Y + 8);
                 return;
             }
             var wait = this.status == Trex.status.WAITING, air = this.jumping && !crashed;
-            D.draw(c, 'voile_' + (crashed || wait ? 'perdu' : air ? 'saut' : bob ? 'b' : 'a'), X, Y);
+            // Le voile traîne à la montée et se soulève à la descente.
+            D.draw(c, 'voile' + (crashed || wait ? '_perdu' : !air ? wave : this.jumpVelocity > 1 ? '_chute' : '_saut'), X, Y);
             D.draw(c, 'corps_' + (crashed || wait ? 'perdu' : air ? 'saut' : step ? 'b' : 'a'), X, Y);
             // Course : deux sourires en alternance. Saut et accroupi : de profil. Perdu : la langue.
             var face = crashed ? 'perdu' : air ? 'saut' : bob && !wait ? 'course2' : 'course1';
