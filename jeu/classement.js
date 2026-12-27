@@ -81,6 +81,9 @@
     send();
   };
 
+  // Le classement ne s'affiche qu'à l'écran « game over ».
+  window.dinoPlaying = function () { board.hidden = true; };
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var name = input.value.trim();

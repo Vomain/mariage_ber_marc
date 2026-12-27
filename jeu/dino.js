@@ -840,6 +840,7 @@
 
         restart: function () {
             window.dinoRestart();
+            if (window.dinoPlaying) window.dinoPlaying();
             if (!this.raqId) {
                 this.playCount++;
                 this.runningTime = 0;
