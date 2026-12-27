@@ -1401,12 +1401,12 @@
                 if (this.marc === undefined) this.marc = Math.floor(Math.random() * 5);
                 var W = this.typeConfig.width;
                 if (this.typeConfig.type == 'PTERODACTYL') {
-                    window.dinoHead(this.canvasCtx, 'm' + (this.marc + 1), this.xPos - 4, this.yPos + 2, 0, 27);
+                    window.dinoHead(this.canvasCtx, 'm' + (this.marc + 1), this.xPos - 10, this.yPos - 6, 0, 42);
                 } else {
-                    var head = W > 20 ? 30 : 24;
+                    var head = W > 20 ? 46 : 38;
                     for (var n = 0; n < this.size; n++) {
                         var key = 'm' + ((this.marc + n) % 5 + 1);
-                        window.dinoHead(this.canvasCtx, key, this.xPos + W * n + W / 2, this.yPos - 5, 0, head, true);
+                        window.dinoHead(this.canvasCtx, key, this.xPos + W * n + W / 2, this.yPos - (W > 20 ? 17 : 15), 0, head, true);
                     }
                 }
             },
