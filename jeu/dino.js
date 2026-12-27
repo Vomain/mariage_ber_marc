@@ -1773,11 +1773,13 @@
             c.restore();
 
             // La tête de Bérénice : levée ou baissée, en alternance quand elle court
-            var down = duck || (this.status == Trex.status.RUNNING && !this.jumping &&
-                Math.floor(performance.now() / 300) % 2 == 1);
-            if (duck) window.dinoHead(c, 'b2', X + 30, Y + 7, 34);
-            else if (down) window.dinoHead(c, 'b2', X + 14, Math.max(0, Y - 6), 38);
-            else window.dinoHead(c, 'b1', X + 11, Math.max(0, Y - 12), 38);
+            // Course : deux sourires en alternance. Saut et accroupi : de profil. Perdu : la langue.
+            var bob = Math.floor(performance.now() / 300) % 2;
+            var face = this.status == Trex.status.CRASHED ? 'perdu' :
+                duck || this.jumping ? 'saut' : bob ? 'course2' : 'course1';
+            var dip = this.status == Trex.status.RUNNING && !this.jumping && bob ? 1 : 0;
+            if (duck) window.dinoHead(c, face, X + 47, Y + 5, 0, 36, true);
+            else window.dinoHead(c, face, X + 30 + dip * 2, Math.max(0, Y - 14 + dip * 3), 0, 41, true);
         },
 
         /**
