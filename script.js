@@ -687,12 +687,18 @@
     });
   }
 
-  /* ---------- agenda sur Android ----------
-     Android ne fait que télécharger le fichier .ics : on ouvre plutôt Google Agenda,
-     pré-rempli. Les autres appareils gardent le fichier. Garder en phase avec media/*.ics. */
-  function initAndroidAgenda() {
+  /* ---------- agenda, sur téléphone et tablette seulement ----------
+     Sur ordinateur, le fichier .ics déroute : le bouton est masqué. Android ne fait que
+     télécharger ce fichier : on y ouvre plutôt Google Agenda, pré-rempli. iPhone et iPad
+     gardent le fichier. Garder en phase avec media/*.ics. */
+  function initAgenda() {
     var link = document.querySelector(".hero__cal");
-    if (!link || !/Android/i.test(navigator.userAgent)) return;
+    if (!link) return;
+    var ua = navigator.userAgent, android = /Android/i.test(ua);
+    // Un iPad récent se présente comme un Mac : on le reconnaît à son écran tactile.
+    var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (!android && !apple) { link.parentNode.hidden = true; return; }
+    if (!android) return;
     link.href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
       "&text=" + encodeURIComponent("Mariage de Bérénice & Marc") +
       "&dates=20270710T143000Z/20270711T120000Z" +
@@ -707,7 +713,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     initLang();
     initCountdown();
-    initAndroidAgenda();
+    initAgenda();
     initStayModal();
     initVisitCarousel();
     initFerns();
