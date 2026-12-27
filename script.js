@@ -16,12 +16,12 @@
     fr: {
       "nav.place": "Lieu &amp; date",
       "nav.programme": "Programme",
-      "nav.stay": "Où dormir",
+      "nav.stay": "Dormir",
       "nav.venue": "Venir",
       "nav.contact": "Contact",
-      "nav.visit": "À visiter",
+      "nav.visit": "Visiter",
       "nav.gifts": "Cadeaux",
-      "nav.faq": "FAQ",
+      "nav.faq": "Contact",
       "nav.rsvp": "RSVP",
 
       "hero.date": "10 juillet 2027",
@@ -37,7 +37,7 @@
       "rsvp.lead": "Merci de nous confirmer votre présence avant le <strong>14 février 2027</strong>.",
       "rsvp.stay": "Vous pourrez également y choisir votre hébergement (plus d’informations dans la section <a href=\"#dormir\">découvrir les hébergements</a>).",
       "rsvp.cta": "Remplir le formulaire",
-      "form.title": "Votre réponse",
+      "form.title": "Serez-vous présents ?",
       "form.deadline": "Merci de répondre avant le <strong>14 février 2027</strong>.",
 
       "place.title": "Lieu &amp; date",
@@ -47,39 +47,40 @@
       "place.venueLabel": "Lieu",
       "place.venue": "Château du Mezo, Golfe du Morbihan, Bretagne",
       "place.timeLabel": "Check-in",
-      "place.time": "À partir de 16h. Pour toute arrivée plus tôt, vous pouvez nous contacter.",
-      "place.agenda": "Ajouter à l'agenda",
+      "place.time": "À partir de 15h. Pour toute arrivée plus tôt, vous pouvez nous contacter.",
+      "place.agenda": "Ajouter à l’agenda",
       "place.departLabel": "Retour",
-      "place.depart": "Départ le lendemain avant 12h00",
+      "place.depart": "Départ le lendemain avant 11h",
       "place.hint": "Les horaires définitifs vous seront confirmés plus tard.",
       "place.caption": "Le Château du Mezo.",
       "visit.caption": "Le Golfe du Morbihan vu du ciel.",
 
-      "programme.title": "Le programme",
+      "programme.title": "Quel est le programme ?",
       "programme.s1": "Cérémonie",
       "programme.s2": "Cocktail",
       "programme.s3": "Dîner &amp; soirée",
       "programme.s4": "Brunch",
       "programme.d1": "Samedi 10 juillet",
       "programme.d2": "Dimanche 11 juillet",
-      "dress.tenues": "<h2>Tenues</h2><ul><li>Pour la cérémonie le samedi : <strong>tenue élégante</strong></li><li>Pour le brunch du dimanche : <strong>tenue blanche</strong></li></ul>",
-      "dress.activites": "<h2>Activités</h2><p>Si vous voulez profiter des activités sportives du château (tennis, volley, piscine), n’oubliez pas d’apporter votre maillot et une paire de baskets.</p>",
+      "dress.tenues": "<h2>Comment s’habiller ?</h2><div class='outfits'><div class='outfit'><span class='timeline__icon'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M10.4 10.6 4 7.2v9.6l6.4-3.4M13.6 10.6 20 7.2v9.6l-6.4-3.4'/><rect x='10.4' y='9.8' width='3.2' height='4.4' rx='.8'/></svg></span><div><strong>Tenue élégante</strong><em>Samedi, cérémonie et soirée</em></div></div><div class='outfit'><span class='timeline__icon'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M9 3v3.2L7.8 10h8.4L15 6.2V3M9 6.2c1.8 1.6 4.2 1.6 6 0M7.8 10 4.8 20.5h14.4L16.2 10'/></svg></span><div><strong>Tenue blanche</strong><em>Dimanche, brunch</em></div></div></div>",
+      "dress.activites": "<h2>Que faire sur place ?</h2><p>Si vous voulez profiter des activités sportives du Château du Mezo (tennis, volley, piscine), n’oubliez pas d’apporter votre maillot et une paire de baskets.</p>",
 
-      "stay.title": "Où dormir",
+      "stay.title": "Où dormir ?",
       "stay.intro": "Des hébergements se trouvent sur place, au Château du Mezo.",
+      "stay.checkin": "<strong>Check-in à partir de 15h, check-out avant 11h.</strong> Pour toute arrivée plus tôt, vous pouvez nous contacter.",
       "stay.lodges": "Les Lodges",
       "stay.lodgesDesc": "7 lodges - 1 à 7 chambres/lodge, environ 70 personnes.",
-      "stay.lodgesPrice": "<strong>220 €</strong> par chambre<small>2 personnes par chambre</small>",
+      "stay.lodgesPrice": "<strong>220 €</strong> par chambre et par nuit<small>2 personnes par chambre</small>",
       "stay.farms": "Les Farm Houses",
       "stay.farmsDesc": "7 maisons - 2 à 6 chambres/maison, environ 84 personnes.",
-      "stay.farmsPrice": "<strong>180 €</strong> par chambre<small>2 personnes par chambre</small>",
+      "stay.farmsPrice": "<strong>180 €</strong> par chambre et par nuit<small>2 personnes par chambre</small>",
       "stay.lofts": "Les Lofts",
       "stay.loftsDesc": "3 lofts, environ 38 personnes.",
-      "stay.loftsPrice": "<strong>75 €</strong> par lit",
+      "stay.loftsPrice": "<strong>75 €</strong> par lit et par nuit",
       "stay.yurts": "Les Yourtes",
       "stay.yurtsDesc": "10 yourtes - 2 chambres/yourte, 40 personnes.",
-      "stay.yurtsPrice": "<strong>320 €</strong> par yourte<small>jusqu’à 4 personnes</small>",
-      "stay.note": "<strong>Important :</strong> merci de ne pas contacter directement le château pour la réservation. Toutes les demandes passent par le formulaire ci-dessous, et nous nous chargeons nous-mêmes de la répartition des hébergements.",
+      "stay.yurtsPrice": "<strong>320 €</strong> par yourte et par nuit<small>jusqu’à 4 personnes</small>",
+      "stay.note": "<strong>Important :</strong> merci de ne pas contacter directement le Château du Mezo pour la réservation. Toutes les demandes passent par le formulaire ci-dessous, et nous nous chargeons nous-mêmes de la répartition des hébergements.",
       "stay.cta": "Choisir mon hébergement dans le formulaire",
       "stay.other": "Vous préférez ne pas dormir sur place ? Vous pouvez réserver un hôtel ou un Airbnb à proximité : Vannes et Auray sont les villes les plus proches.",
       "stay.more": "Voir le détail →",
@@ -88,9 +89,9 @@
       "stay.next": "Photo suivante",
       "stay.noPhoto": "Les photos arrivent bientôt.",
 
-      "venue.title": "Comment venir",
+      "venue.title": "Comment venir ?",
       "venue.train": "En train",
-      "venue.trainBody": "Depuis Paris, TGV jusqu'à la gare de Vannes (environ 2h45). Comptez ensuite 15 minutes de route jusqu'au château.",
+      "venue.trainBody": "Depuis Paris, TGV jusqu'à la gare de Vannes (environ 2h45). Comptez ensuite 15 minutes de route jusqu'au Château du Mezo.",
       "venue.car": "En voiture",
       "venue.carBody": "De Paris, comptez environ 4h30 à 5h par l'autoroute. Un parking est disponible sur place.",
       "venue.air": "En avion",
@@ -98,12 +99,12 @@
       "venue.mapLink": "Ouvrir dans Google Maps →",
       "venue.mapSub": "À 10 minutes de Vannes",
 
-      "visit.title": "À visiter dans les environs",
+      "visit.title": "Que faire dans les environs ?",
       "visit.intro": "Vous venez de loin ? Voici quelques idées pour profiter du Morbihan autour du mariage. Et si vraiment vous le voulez, vous pouvez même aller dans le Finistère !",
       "visit.noPhoto": "[Photo à ajouter]",
-      "visit.vannes": "Cité médiévale pleine de charme : remparts, port, ruelles pavées et marché. À 10 minutes du château.",
-      "visit.golfe": "Iles et îlots par dizaines, balades en bateau au départ de Vannes. Un paysage unique.",
-      "visit.sene": "Marais et réserve naturelle à Séné, petit port et vues sur le Golfe à Arradon. À quelques minutes du château.",
+      "visit.vannes": "Cité médiévale pleine de charme : remparts, port, ruelles pavées et marché. À 10 minutes du Château du Mezo.",
+      "visit.golfe": "Îles et îlots par dizaines, balades en bateau au départ de Vannes. Un paysage unique.",
+      "visit.sene": "Marais et réserve naturelle à Séné, petit port et vues sur le Golfe à Arradon. À quelques minutes du Château du Mezo.",
       "visit.trinite": "Grand port de plaisance, à proximité des alignements de menhirs de Carnac.",
       "visit.quiberon": "Côte sauvage et plages, à environ 45 minutes. Idéal pour une journée.",
       "visit.rochefort": "Classé « Plus Beau Village de France », à 40 minutes. Ruelles fleuries et ateliers d'artisans.",
@@ -113,38 +114,39 @@
       "gifts.intro": "On a hâte de fêter ce moment avec vous ! Si vous souhaitez participer à notre cagnotte pour nos projets futurs, vous pouvez cliquer sur le lien ci-dessous.",
       "gifts.cagnotteOnline": "Cagnotte en ligne",
       "gifts.cta": "Participer à la cagnotte",
+      "gifts.fees": "<strong>À ne pas oublier :</strong> au moment du paiement, cliquez sur « Moduler le montant » pour ne pas payer de frais de commission.",
       "gifts.cagnotteTitle": "Sur place",
-      "gifts.cagnotteBody": "Une urne sera disponible au château le jour du mariage.",
+      "gifts.cagnotteBody": "Une urne sera disponible au Château du Mezo le jour du mariage.",
       "gifts.thanks": "Merci de tout cœur pour votre générosité, et surtout pour votre présence !",
 
-      "faq.title": "Questions fréquentes",
+      "faq.title": "Une question ?",
       "faq.q2": "Les enfants sont-ils invités ?",
       "faq.a2": "Oui, les enfants sont les bienvenus. Une baby-sitter sera présente sur place. Merci de nous le préciser dans votre réponse pour que nous puissions tout prévoir.",
       "faq.q3": "Allergies et régimes alimentaires ?",
-      "faq.a3": "Indiquez-les dans le formulaire de réponse, le château s'adapte.",
+      "faq.a3": "Indiquez-les dans le formulaire de réponse, le Château du Mezo s'adapte.",
       "faq.q4": "Y a-t-il une navette ?",
       "faq.a4": "Non, il n'y a pas de navettes prévues.",
       "faq.q9": "Y a-t-il un parking disponible sur place ?",
-      "faq.a9": "Oui, le château dispose d'un parking spacieux pouvant accueillir jusqu'à 450 véhicules. Des places pour personnes à mobilité réduite sont également disponibles, ainsi que 6 bornes de recharge pour véhicules électriques.",
+      "faq.a9": "Oui, le Château du Mezo dispose d'un parking spacieux pouvant accueillir jusqu'à 450 véhicules. Des places pour personnes à mobilité réduite sont également disponibles, ainsi que 6 bornes de recharge pour véhicules électriques.",
 
       "common.photo": "[Photo du château]",
       "footer.date": "10 juillet 2027 · Château du Mezo",
       "footer.tagline": "Au plaisir de vous retrouver en Bretagne",
       "footer.note": "Une question ? Écrivez-nous à <a href=\"mailto:contact@marcetberenice.fr\">contact@marcetberenice.fr</a>",
       "contact.title": "Une question ?",
-      "contact.body": "Écrivez-nous, nous vous répondrons avec plaisir.",
+      "contact.body": "Vous ne trouvez pas la réponse ? Écrivez-nous, nous vous répondrons avec plaisir.",
       "lang.next": "EN"
     },
 
     en: {
       "nav.place": "Place &amp; date",
       "nav.programme": "Schedule",
-      "nav.stay": "Where to stay",
-      "nav.venue": "Getting there",
+      "nav.stay": "Stay",
+      "nav.venue": "Travel",
       "nav.contact": "Contact",
-      "nav.visit": "Things to do",
+      "nav.visit": "Explore",
       "nav.gifts": "Gifts",
-      "nav.faq": "FAQ",
+      "nav.faq": "Contact",
       "nav.rsvp": "RSVP",
 
       "hero.date": "10 July 2027",
@@ -160,7 +162,7 @@
       "rsvp.lead": "Please let us know before <strong>14 February 2027</strong>.",
       "rsvp.stay": "You can also choose your accommodation there (more information in the <a href=\"#dormir\">accommodation</a> section).",
       "rsvp.cta": "Fill in the form",
-      "form.title": "Your reply",
+      "form.title": "Will you be joining us?",
       "form.deadline": "Please reply before <strong>14 February 2027</strong>.",
 
       "place.title": "Place &amp; date",
@@ -170,38 +172,39 @@
       "place.venueLabel": "Venue",
       "place.venue": "Château du Mezo, Gulf of Morbihan, Brittany",
       "place.timeLabel": "Check-in",
-      "place.time": "From 4:00 pm. If you would like to arrive earlier, feel free to contact us.",
+      "place.time": "From 3:00 pm. If you would like to arrive earlier, feel free to contact us.",
       "place.agenda": "Add to calendar",
       "place.departLabel": "Departure",
-      "place.depart": "Departure the next day before 12:00 pm",
+      "place.depart": "Departure the next day before 11:00 am",
       "place.hint": "Final times will be confirmed later.",
       "place.caption": "The Château du Mezo.",
       "visit.caption": "The Gulf of Morbihan from the air.",
 
-      "programme.title": "The schedule",
+      "programme.title": "What's the schedule?",
       "programme.s1": "Ceremony",
       "programme.s2": "Cocktail",
       "programme.s3": "Dinner &amp; party",
       "programme.s4": "Brunch",
       "programme.d1": "Saturday 10 July",
       "programme.d2": "Sunday 11 July",
-      "dress.tenues": "<h2>Outfits</h2><ul><li>For the ceremony on Saturday: <strong>elegant attire</strong></li><li>For the Sunday brunch: <strong>all white</strong></li></ul>",
-      "dress.activites": "<h2>Activities</h2><p>If you want to enjoy the sports activities at the château (tennis, volleyball, swimming pool), remember to bring your swimsuit and a pair of sneakers.</p>",
+      "dress.tenues": "<h2>What to wear?</h2><div class='outfits'><div class='outfit'><span class='timeline__icon'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M10.4 10.6 4 7.2v9.6l6.4-3.4M13.6 10.6 20 7.2v9.6l-6.4-3.4'/><rect x='10.4' y='9.8' width='3.2' height='4.4' rx='.8'/></svg></span><div><strong>Elegant attire</strong><em>Saturday, ceremony and party</em></div></div><div class='outfit'><span class='timeline__icon'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M9 3v3.2L7.8 10h8.4L15 6.2V3M9 6.2c1.8 1.6 4.2 1.6 6 0M7.8 10 4.8 20.5h14.4L16.2 10'/></svg></span><div><strong>All white</strong><em>Sunday, brunch</em></div></div></div>",
+      "dress.activites": "<h2>What to do on site?</h2><p>If you want to enjoy the sports activities at the Château du Mezo (tennis, volleyball, swimming pool), remember to bring your swimsuit and a pair of sneakers.</p>",
 
-      "stay.title": "Where to stay",
-      "stay.intro": "Accommodation is available on site, at Château du Mezo.",
+      "stay.title": "Where to stay?",
+      "stay.intro": "Accommodation is available on site, at the Château du Mezo.",
+      "stay.checkin": "<strong>Check-in from 3:00 pm, check-out before 11:00 am.</strong> If you would like to arrive earlier, feel free to contact us.",
       "stay.lodges": "The Lodges",
       "stay.lodgesDesc": "7 lodges - 1 to 7 rooms/lodge, about 70 people.",
-      "stay.lodgesPrice": "<strong>€220</strong> per room<small>2 people per room</small>",
+      "stay.lodgesPrice": "<strong>€220</strong> per room, per night<small>2 people per room</small>",
       "stay.farms": "The Farm Houses",
       "stay.farmsDesc": "7 houses - 2 to 6 rooms/house, about 84 people.",
-      "stay.farmsPrice": "<strong>€180</strong> per room<small>2 people per room</small>",
+      "stay.farmsPrice": "<strong>€180</strong> per room, per night<small>2 people per room</small>",
       "stay.lofts": "The Lofts",
       "stay.loftsDesc": "3 lofts, about 38 people.",
-      "stay.loftsPrice": "<strong>€75</strong> per bed",
+      "stay.loftsPrice": "<strong>€75</strong> per bed, per night",
       "stay.yurts": "The Yurts",
       "stay.yurtsDesc": "10 yurts - 2 rooms/yurt, 40 people.",
-      "stay.yurtsPrice": "<strong>€320</strong> per yurt<small>up to 4 people</small>",
+      "stay.yurtsPrice": "<strong>€320</strong> per yurt, per night<small>up to 4 people</small>",
       "stay.note": "<strong>Important:</strong> please do not contact the venue directly for bookings. All requests go through the form below, and we handle the room assignments ourselves.",
       "stay.cta": "Choose my accommodation in the form",
       "stay.other": "Prefer not to stay on site? You can book a hotel or an Airbnb nearby: Vannes and Auray are the closest towns.",
@@ -211,7 +214,7 @@
       "stay.next": "Next photo",
       "stay.noPhoto": "Photos coming soon.",
 
-      "venue.title": "Getting there",
+      "venue.title": "How to get there?",
       "venue.train": "By train",
       "venue.trainBody": "From Paris, take the TGV to Vannes station (about 2h45). Then a 15-minute drive to the venue.",
       "venue.car": "By car",
@@ -221,7 +224,7 @@
       "venue.mapLink": "Open in Google Maps →",
       "venue.mapSub": "10 minutes from Vannes",
 
-      "visit.title": "Things to do nearby",
+      "visit.title": "What to do nearby?",
       "visit.intro": "Coming from far away? Here are a few ideas to enjoy Morbihan around the wedding. And if you really want to, you can even go to Finistère!",
       "visit.noPhoto": "[Photo to add]",
       "visit.vannes": "A charming medieval town: ramparts, harbour, cobbled lanes and a market. 10 minutes from the venue.",
@@ -236,11 +239,12 @@
       "gifts.intro": "We can't wait to celebrate this moment with you! If you would like to contribute to our fund for our future projects, please use the link below.",
       "gifts.cagnotteOnline": "Online fund",
       "gifts.cta": "Contribute to the fund",
+      "gifts.fees": "<strong>Please remember:</strong> at checkout, click on “Moduler le montant” (adjust the amount) so you don't pay any commission fee.",
       "gifts.cagnotteTitle": "On site",
       "gifts.cagnotteBody": "A collection box will be available at the venue on the wedding day.",
       "gifts.thanks": "Thank you from the bottom of our hearts for your generosity, and above all for being there!",
 
-      "faq.title": "Frequently asked questions",
+      "faq.title": "Any questions?",
       "faq.q2": "Are children invited?",
       "faq.a2": "Yes, children are welcome. A babysitter will be on site. Please let us know in your reply so we can plan accordingly.",
       "faq.q3": "Allergies and dietary requirements?",
@@ -255,7 +259,7 @@
       "footer.tagline": "Looking forward to seeing you in Brittany",
       "footer.note": "Any questions? Write to us at <a href=\"mailto:contact@marcetberenice.fr\">contact@marcetberenice.fr</a>",
       "contact.title": "Any questions?",
-      "contact.body": "Write to us, we will be happy to answer.",
+      "contact.body": "Can't find the answer? Write to us, we will be happy to help.",
       "lang.next": "FR"
     }
   };
@@ -359,12 +363,12 @@
         { src: "img/stay/farms-salle-de-bain.webp", alt: "La salle de bain d'une farm house : double vasque et carrelage en zellige." }
       ] },
     lofts:  { title: "stay.lofts", price: "stay.loftsPrice", photos: [
-        { src: "img/lofts.webp", alt: "Un des lofts du château." },
+        { src: "img/lofts.webp", alt: "Un des lofts du Château du Mezo." },
         { src: "img/stay/lofts-lits.webp", alt: "Le grand espace d'un loft : lits sous rideaux, table et suspensions en rotin." },
         { src: "img/stay/lofts-cuisine.webp", alt: "La cuisine d'un loft, en bois clair." }
       ] },
     yurts:  { title: "stay.yurts", price: "stay.yurtsPrice", photos: [
-        { src: "img/stay/yourtes-1-exterieur.webp", alt: "Une yourte du château vue de l’extérieur, sur son cercle de gravier." },
+        { src: "img/stay/yourtes-1-exterieur.webp", alt: "Une yourte du Château du Mezo vue de l’extérieur, sur son cercle de gravier." },
         { src: "img/stay/yourtes-2-chambre.webp", alt: "La chambre d'une yourte, avec deux lits." },
         { src: "img/stay/yourtes-3-salon.webp", alt: "L'intérieur d'une yourte, en bois et toile." },
         { src: "img/stay/yourtes-4-salle-d-eau.webp", alt: "Le coin salle d'eau d'une yourte." }
@@ -459,37 +463,116 @@
   }
 
   /* ---------- laurel sprigs: a different arrangement in the corners of each section card ---------- */
-  /* Seeded by the section id, so every card differs from the others but the page always looks the same. */
+  /* Les branches de « Serez-vous là ? », avec une composition propre à chaque section. */
   function initFerns() {
-    var imgs = { g: "img/faire-part/branches-g.webp", d: "img/faire-part/branches-d.webp", b: "img/faire-part/branches-bas-d.webp" };
-    var dims = { g: [547, 714], d: [307, 445], b: [527, 290] };
-    var sections = document.querySelectorAll(".section:not(#rsvp)");
-    Array.prototype.forEach.call(sections, function (sec) {
-      var h = 2166136261, id = sec.id || "section";
-      for (var i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); }
-      var a = h >>> 0;
-      function rnd() { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
-      function between(lo, hi) { return lo + (hi - lo) * rnd(); }
-      var corners = ["tl", "tr", "bl", "br"];
-      corners.forEach(function (c) {
-        var top = c.charAt(0) === "t", left = c.charAt(1) === "l";
-        var kind = top ? (rnd() < 0.5 ? "g" : "d") : "b";
-        var img = document.createElement("img");
-        img.className = "fern fern--" + (top ? "top" : "bottom") + " fern--" + kind;
-        img.src = imgs[kind]; img.width = dims[kind][0]; img.height = dims[kind][1];
-        img.alt = ""; img.setAttribute("aria-hidden", "true"); img.decoding = "async";
-        // g and d are drawn for the left and right top corners; bottom sprigs for the left. Mirror when on the other side.
-        var natural = kind === "g" || kind === "b";
-        var flip = (natural === left) ? 1 : -1;
-        var along = top ? between(-10, 14) + "px" : between(1, 12) + "%";
-        var across = top ? between(-14, 16) + "px" : between(-8, -2) + "px";
-        img.style.setProperty("--k", between(0.75, 1.2).toFixed(2));
-        img.style.setProperty("--fx", flip);
-        img.style[left ? "left" : "right"] = along;
-        img.style[top ? "top" : "bottom"] = across;
-        sec.insertBefore(img, sec.firstChild);
+    // quatre couleurs, mélangées entre les coins de chaque section
+    function mixTints() {
+      var t = ["#26385c", "#4a6490", "#8aa9c8", "#d6ae3c"];
+      for (var i = t.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = t[i]; t[i] = t[j]; t[j] = x; }
+      return t;
+    }
+    function tinted(src, dim, tint) {
+      var box = document.createElement("span"), pic = document.createElement("img");
+      pic.src = src; pic.alt = ""; pic.decoding = "async";
+      box.setAttribute("aria-hidden", "true");
+      box.style.aspectRatio = dim[0] + " / " + dim[1];
+      box.style.setProperty("--tint", tint);
+      box.appendChild(pic);
+      return box;
+    }
+    // g : grande branche (dessinée pour le coin haut gauche), d : petite (haut droit), b : brins du bas (bas gauche)
+    var ART = {
+      g: { src: "img/faire-part/branches-g.webp", dim: [547, 714], left: true, top: true },
+      d: { src: "img/faire-part/branches-d.webp", dim: [307, 445], left: false, top: true },
+      b: { src: "img/faire-part/branches-bas-d.webp", dim: [527, 290], left: true, top: false }
+    };
+    // une composition différente par section : [branche, coin] ; t/b = haut/bas, l/r = gauche/droite
+    var PATTERNS = {
+      venir: [["d", "tl"], ["g", "tr"], ["b", "br"]],
+      cadeaux: [["d", "tl"], ["d", "tr"], ["g", "bl"], ["g", "br"]],
+      faq: [["g", "tl"], ["d", "bl"], ["g", "br"]],
+      formulaire: [["b", "tl"], ["g", "tr"], ["d", "bl"], ["b", "br"]]
+    };
+    Object.keys(PATTERNS).forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (!sec) return;
+      var tints = mixTints();
+      PATTERNS[id].forEach(function (p, i) {
+        var art = ART[p[0]], top = p[1].charAt(0) === "t", left = p[1].charAt(1) === "l";
+        var box = tinted(art.src, art.dim, tints[i % 4]);
+        box.className = "tinted deco deco--" + p[0];
+        // retournée si elle n'est pas dans le coin pour lequel elle a été dessinée
+        box.style.transform = "scale(" + (art.left === left ? 1 : -1) + ", " + (art.top === top ? 1 : -1) + ")";
+        box.style[left ? "left" : "right"] = p[0] === "b" ? "4%" : "-5px";
+        box.style[top ? "top" : "bottom"] = p[0] === "d" ? "10px" : "-7px";
+        sec.insertBefore(box, sec.firstChild);
       });
     });
+    var rsvpTints = mixTints();
+    Array.prototype.forEach.call(document.querySelectorAll("#rsvp img.deco"), function (d, i) {
+      var box = tinted(d.getAttribute("src"), [d.getAttribute("width"), d.getAttribute("height")], rsvpTints[i % 4]);
+      box.className = "tinted " + d.className;
+      d.parentNode.replaceChild(box, d);
+    });
+  }
+
+  /* ---------- lauriers tirés au hasard à chaque visite, en bouquets dans les quatre coins (variante non utilisée) ---------- */
+  function initLaurels() {
+    var DIR = "img/faire-part/";
+    // branches : images entières ; brins : silhouettes colorées. r = largeur / hauteur
+    var KINDS = [
+      { src: "branches-g.webp", r: 547 / 714 }, { src: "branches-d.webp", r: 307 / 445 }, { src: "branches-bas-d.webp", r: 527 / 290 },
+      { src: "sprig-1.webp", r: 287 / 224, tint: true }, { src: "sprig-2.webp", r: 240 / 370, tint: true },
+      { src: "sprig-3.webp", r: 182 / 326, tint: true }, { src: "sprig-4.webp", r: 367 / 279, tint: true }
+    ];
+    var TINTS = ["#26385c", "#4a6490", "#8aa9c8", "#d6ae3c"];
+    var sections = document.querySelectorAll("#rsvp, #venir, #cadeaux, #faq, #formulaire");
+    var bag = [], mode = "";
+    function rnd(lo, hi) { return lo + (hi - lo) * Math.random(); }
+    function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function nextKind() { if (!bag.length) bag = shuffle(KINDS.slice()); return bag.pop(); }
+    function draw(sec, diag, place) {
+      var k = nextKind(), h = diag / Math.sqrt(1 + k.r * k.r), w = h * k.r, el;
+      if (k.tint) {
+        el = document.createElement("span");
+        var url = "url(" + DIR + k.src + ") center / contain no-repeat";
+        el.style.background = TINTS[Math.floor(Math.random() * TINTS.length)];
+        el.style.webkitMask = url; el.style.mask = url;
+      } else {
+        el = document.createElement("img");
+        el.src = DIR + k.src; el.alt = ""; el.decoding = "async";
+      }
+      el.className = "fern"; el.setAttribute("aria-hidden", "true");
+      el.style.width = w + "px"; el.style.height = h + "px";
+      el.style.transform = "rotate(" + Math.round(rnd(-40, 40)) + "deg) scaleX(" + (Math.random() < 0.5 ? -1 : 1) + ")";
+      // place : bord horizontal, distance au bord, position verticale (centre du dessin)
+      el.style[place.side] = place.x + (diag - w) / 2 + "px";
+      el.style.top = "calc(" + place.y + " - " + h / 2 + "px)";
+      sec.insertBefore(el, sec.firstChild);
+    }
+    function build() {
+      var wide = (sections.length ? sections[0].clientWidth : 0) >= 1020;
+      if (mode === String(wide)) return;
+      mode = String(wide); bag = [];
+      Array.prototype.forEach.call(sections, function (sec) {
+        Array.prototype.forEach.call(sec.querySelectorAll(".fern, .deco"), function (n) { n.remove(); });
+        // un petit bouquet dans chacun des quatre coins, composé au hasard
+        [["left", 0], ["right", 0], ["left", 1], ["right", 1]].forEach(function (c) {
+          function put(diag, x, y) { draw(sec, diag, { side: c[0], x: x, y: c[1] ? "calc(100% - " + y.toFixed(0) + "px)" : y.toFixed(0) + "px" }); }
+          if (wide) {
+            put(rnd(100, 132), rnd(-12, 8), rnd(48, 62));                          // le grand, dans l'angle
+            put(rnd(58, 80), rnd(100, 128), rnd(26, 38));                          // un petit le long du bord haut ou bas
+            if (Math.random() < 0.75) put(rnd(54, 78), rnd(-8, 16), rnd(128, 150)); // parfois un autre sur le côté
+          } else {
+            put(rnd(44, 52), rnd(-8, 0), rnd(24, 28));
+            if (Math.random() < 0.8) put(rnd(32, 42), rnd(42, 60), rnd(18, 26));
+          }
+        });
+      });
+    }
+    build();
+    var t;
+    window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(build, 250); });
   }
 
   /* ---------- hauteur de la barre du haut, pour que les liens d'ancre s'arrêtent juste dessous ---------- */
@@ -614,6 +697,6 @@
     initNavMenu();
     initNavHeight();
     initAnchorScroll();
-    initPageLaurels();
+    // Lauriers animés de l'accueil désactivés (accueil épuré). Pour les remettre : initPageLaurels();
   });
 })();

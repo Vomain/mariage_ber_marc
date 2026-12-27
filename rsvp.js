@@ -39,7 +39,7 @@
       legend: "Your answer", yes: "Yes, with joy", no: "No, sadly",
       email: "Your email address", phone: "Your phone number (optional)",
       addAdult: "+ Add an adult", addChild: "+ Add a child",
-      lodging: "Accommodation", lodgingNone: "I won't be staying at Château du Mezo",
+      lodging: "Accommodation", lodgingNone: "I won't be staying at the Château du Mezo",
       lodges: "The Lodges", farms: "The Farm Houses", lofts: "The Lofts", yurts: "The Yurts",
       lodgingMore: "See accommodation details →",
       lodgingNote: "We will get back to you to confirm your booking and send you the payment link.",

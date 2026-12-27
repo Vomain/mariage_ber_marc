@@ -28,21 +28,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a href="#top" class="nav__brand" aria-label="Bérénice &amp; Marc"><img class="nav__b" src="img/faire-part/brand-b.webp" alt="" aria-hidden="true"><span class="nav__amp" aria-hidden="true">&amp;</span><img class="nav__m" src="img/faire-part/brand-m.webp" alt="" aria-hidden="true"></a>
+      <a href="#top" class="nav__brand" aria-label="Bérénice &amp; Marc"><img class="nav__b" src="img/faire-part/logo-b.webp" width="284" height="363" alt="" aria-hidden="true"><img class="nav__amp" src="img/faire-part/esperluette.webp" width="236" height="232" alt="" aria-hidden="true"><img class="nav__m" src="img/faire-part/brand-m.webp" alt="" aria-hidden="true"></a>
       <nav class="nav__links" id="navLinks">
         <a href="#programme" data-i18n="nav.programme">Programme</a>
-        <a href="#dormir" data-i18n="nav.stay">Où dormir</a>
+        <a href="#dormir" data-i18n="nav.stay">Dormir</a>
         <a href="#venir" data-i18n="nav.venue">Venir</a>
-        <a href="#visiter" data-i18n="nav.visit">À visiter</a>
+        <a href="#visiter" data-i18n="nav.visit">Visiter</a>
         <a href="#cadeaux" data-i18n="nav.gifts">Cadeaux</a>
-        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#faq" data-i18n="nav.faq">Contact</a>
       </nav>
       <div class="nav__right">
         <button class="lang" id="langToggle" type="button" aria-label="Switch language"></button>
@@ -56,22 +56,23 @@
   <section class="hero" id="top">
     <div class="hero__frame">
       <div class="hero__content">
-        <h1 class="hero__names"><span class="sr-only">Bérénice &amp; Marc</span><img class="n-ber" src="img/faire-part/berenice-bleu.webp" alt="" aria-hidden="true" decoding="async"><span class="amp" aria-hidden="true">&amp;</span><img class="n-marc" src="img/faire-part/marc-bleu.webp" alt="" aria-hidden="true" decoding="async"></h1>
+        <h1 class="hero__names"><span class="sr-only">Bérénice &amp; Marc</span><img class="n-ber" src="img/faire-part/berenice-bleu.webp" alt="" aria-hidden="true" decoding="async"><img class="amp" src="img/faire-part/esperluette.webp" width="236" height="232" alt="" aria-hidden="true"><img class="n-marc" src="img/faire-part/marc-bleu.webp" alt="" aria-hidden="true" decoding="async"></h1>
         <img class="hero__date-art" src="img/faire-part/date-bleu.webp" width="364" height="211" alt="" aria-hidden="true" decoding="async">
         <p class="hero__when sr-only" data-i18n="hero.date">10 juillet 2027</p>
+        <span class="hero__rule" aria-hidden="true"></span>
         <p class="hero__where">
-          <span class="hero__venue"><span class="sr-only" data-i18n="hero.venue">Château du Mezo</span><img class="hero__venue-art" src="img/faire-part/chateau-mezo-jaune.webp" width="431" height="154" alt="" aria-hidden="true"></span>
+          <span class="hero__venue" data-i18n="hero.venue">Château du Mezo</span>
           <span class="hero__region" data-i18n="hero.region">Golfe du Morbihan</span>
         </p>
 
-        <span class="hero__rule" aria-hidden="true"></span>
+        <img class="hero__castle" src="img/faire-part/chateau-bleu.webp" width="922" height="705" alt="Dessin au trait bleu du château du Mezo, entouré d’arbres, avec sa cour d’honneur." decoding="async">
         <div class="countdown" id="countdown" aria-live="polite">
         <div class="countdown__unit"><span class="countdown__num" id="cd-days">—</span><span class="countdown__label" data-i18n="countdown.days">jours</span></div>
         <div class="countdown__unit"><span class="countdown__num" id="cd-hours">—</span><span class="countdown__label" data-i18n="countdown.hours">heures</span></div>
         <div class="countdown__unit"><span class="countdown__num" id="cd-mins">—</span><span class="countdown__label" data-i18n="countdown.mins">minutes</span></div>
         <div class="countdown__unit"><span class="countdown__num" id="cd-secs">—</span><span class="countdown__label" data-i18n="countdown.secs">secondes</span></div>
       </div>
-      <p class="hero__agenda"><a class="btn btn--ghost btn--small" href="media/mariage-berenice-et-marc.ics" download data-i18n="place.agenda">Ajouter à l'agenda</a></p>
+      <p class="hero__agenda"><a class="hero__cal" href="media/mariage-berenice-et-marc.ics" download data-i18n="place.agenda">Ajouter à l’agenda</a></p>
       </div>
     </div>
   </section>
@@ -94,13 +95,12 @@
   <section class="section section--blue" id="programme">
     <div class="wrap">
       <!-- Même mise en page que « Lieu & date », mais image à gauche et texte à droite, pour alterner. -->
-      <h2 class="center" data-i18n="programme.title">Le programme</h2>
-      <div class="split split--reverse">
+      <h2 class="center" data-i18n="programme.title">Quel est le programme ?</h2>
+      <div class="split split--programme">
         <div class="split__media">
-          <figure class="figure figure--watercolor">
-            <img src="img/aquarelle-programme.webp"
-                 alt="Dessin aquarellé du château, avec une longue table dressée dans le jardin."
-                 loading="lazy" width="787" height="914" />
+          <figure class="duo">
+            <img src="img/faire-part/chateau-allee.webp" alt="Dessin au trait bleu du Château du Mezo, vu depuis l’allée d’arbres et la grille." width="833" height="617" />
+            <img src="img/faire-part/chateau-trois-quarts.webp" alt="Dessin au trait bleu du Château du Mezo vu de trois quarts, avec ses jardins." width="833" height="531" />
           </figure>
         </div>
         <div class="split__text">
@@ -144,8 +144,9 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2 data-i18n="stay.title">Où dormir</h2>
+          <h2 data-i18n="stay.title">Où dormir ?</h2>
           <p class="lead" data-i18n="stay.intro">Des hébergements se trouvent sur place, au Château du Mezo.</p>
+          <p class="lead" data-i18n="stay.checkin"><strong>Check-in à partir de 15h, check-out avant 11h.</strong> Pour toute arrivée plus tôt, vous pouvez nous contacter.</p>
         </div>
         <img class="section-head__art section-head__art--house" src="img/faire-part/maison.webp" width="650" height="237" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
@@ -157,7 +158,7 @@
           <div class="card__body">
             <h3><button type="button" class="card__open" data-stay="lodges" aria-haspopup="dialog" data-i18n="stay.lodges">Les Lodges</button></h3>
             <p data-i18n="stay.lodgesDesc">7 lodges - 1 à 7 chambres/lodge, environ 70 personnes.</p>
-            <p class="card__price" data-i18n="stay.lodgesPrice"><strong>220 €</strong> par chambre<small>2 personnes par chambre</small></p>
+            <p class="card__price" data-i18n="stay.lodgesPrice"><strong>220 €</strong> par chambre et par nuit<small>2 personnes par chambre</small></p>
             <span class="card__more" aria-hidden="true" data-i18n="stay.more">Voir le détail →</span>
           </div>
         </article>
@@ -166,31 +167,31 @@
           <div class="card__body">
             <h3><button type="button" class="card__open" data-stay="farms" aria-haspopup="dialog" data-i18n="stay.farms">Les Farm Houses</button></h3>
             <p data-i18n="stay.farmsDesc">7 maisons - 2 à 6 chambres/maison, environ 84 personnes.</p>
-            <p class="card__price" data-i18n="stay.farmsPrice"><strong>180 €</strong> par chambre<small>2 personnes par chambre</small></p>
+            <p class="card__price" data-i18n="stay.farmsPrice"><strong>180 €</strong> par chambre et par nuit<small>2 personnes par chambre</small></p>
             <span class="card__more" aria-hidden="true" data-i18n="stay.more">Voir le détail →</span>
           </div>
         </article>
         <article class="card card--photo">
-          <img src="img/stay/card-lofts.webp" alt="Un des lofts du château." loading="lazy" width="711" height="533" />
+          <img src="img/stay/card-lofts.webp" alt="Un des lofts du Château du Mezo." loading="lazy" width="711" height="533" />
           <div class="card__body">
             <h3><button type="button" class="card__open" data-stay="lofts" aria-haspopup="dialog" data-i18n="stay.lofts">Les Lofts</button></h3>
             <p data-i18n="stay.loftsDesc">3 lofts, environ 38 personnes.</p>
-            <p class="card__price" data-i18n="stay.loftsPrice"><strong>75 €</strong> par lit</p>
+            <p class="card__price" data-i18n="stay.loftsPrice"><strong>75 €</strong> par lit et par nuit</p>
             <span class="card__more" aria-hidden="true" data-i18n="stay.more">Voir le détail →</span>
           </div>
         </article>
         <article class="card card--photo">
-          <img src="img/stay/card-yurts.webp" alt="Une yourte du château vue de l’extérieur, sur son cercle de gravier." loading="lazy" width="1000" height="750" />
+          <img src="img/stay/card-yurts.webp" alt="Une yourte du Château du Mezo vue de l’extérieur, sur son cercle de gravier." loading="lazy" width="1000" height="750" />
           <div class="card__body">
             <h3><button type="button" class="card__open" data-stay="yurts" aria-haspopup="dialog" data-i18n="stay.yurts">Les Yourtes</button></h3>
             <p data-i18n="stay.yurtsDesc">10 yourtes - 2 chambres/yourte, 40 personnes.</p>
-            <p class="card__price" data-i18n="stay.yurtsPrice"><strong>320 €</strong> par yourte<small>jusqu’à 4 personnes</small></p>
+            <p class="card__price" data-i18n="stay.yurtsPrice"><strong>320 €</strong> par yourte et par nuit<small>jusqu’à 4 personnes</small></p>
             <span class="card__more" aria-hidden="true" data-i18n="stay.more">Voir le détail →</span>
           </div>
         </article>
       </div>
 
-      <p class="note" data-i18n="stay.note"><strong>Important :</strong> merci de ne pas contacter directement le château pour la réservation. Toutes les demandes passent par le formulaire ci-dessous, et nous nous chargeons nous-mêmes de la répartition des hébergements.</p>
+      <p class="note" data-i18n="stay.note"><strong>Important :</strong> merci de ne pas contacter directement le Château du Mezo pour la réservation. Toutes les demandes passent par le formulaire ci-dessous, et nous nous chargeons nous-mêmes de la répartition des hébergements.</p>
       <div class="center">
         <a class="btn" href="#formulaire" data-i18n="stay.cta">Choisir mon hébergement dans le formulaire</a>
       </div>
@@ -201,10 +202,10 @@
   <!-- ============ VENIR ============ -->
   <section class="section section--blue" id="venir">
     <div class="wrap">
-      <h2 data-i18n="venue.title">Comment venir</h2>
+      <h2 data-i18n="venue.title">Comment venir ?</h2>
 
       <a class="mapcard" href="https://www.google.com/maps/search/?api=1&amp;query=Ch%C3%A2teau+du+Mezo%2C+Route+d%27Arradon%2C+56880+Ploeren" target="_blank" rel="noopener">
-        <img class="mapcard__map" src="img/carte-bretagne.jpg" alt="Carte de la Bretagne : le château est près de Vannes, entre Lorient et Saint-Nazaire." loading="lazy" width="640" height="640" />
+        <img class="mapcard__map" src="img/carte-bretagne.jpg" alt="Carte de la Bretagne : le Château du Mezo est près de Vannes, entre Lorient et Saint-Nazaire." loading="lazy" width="640" height="640" />
         <span class="mapcard__text">
           <strong class="mapcard__name">Château du Mezo</strong>
           <span class="mapcard__addr mapcard__address">Route d’Arradon<br>56880 PLOEREN</span>
@@ -215,7 +216,7 @@
       <div class="access">
         <div class="access__row">
           <h3 data-i18n="venue.train">En train</h3>
-          <p data-i18n="venue.trainBody">Depuis Paris, TGV jusqu'à la gare de Vannes (environ 2h45). Comptez ensuite 15 minutes de route jusqu'au château.</p>
+          <p data-i18n="venue.trainBody">Depuis Paris, TGV jusqu'à la gare de Vannes (environ 2h45). Comptez ensuite 15 minutes de route jusqu'au Château du Mezo.</p>
         </div>
         <div class="access__row">
           <h3 data-i18n="venue.car">En voiture</h3>
@@ -234,7 +235,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2 data-i18n="visit.title">À visiter dans les environs</h2>
+          <h2 data-i18n="visit.title">Que faire dans les environs ?</h2>
           <p class="lead" data-i18n="visit.intro">Vous venez de loin ? Voici quelques idées pour profiter du Morbihan autour du mariage.</p>
         </div>
         <img class="section-head__art section-head__art--boat" src="img/faire-part/bateau.webp" width="494" height="579" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -246,17 +247,17 @@
           <article class="slide">
             <img class="slide__img" src="img/morbihan.webp" alt="Vue aérienne du Golfe du Morbihan, mouillages et îles boisées." loading="lazy" width="1000" height="1129" />
             <div class="slide__body"><h3>Golfe du Morbihan</h3>
-            <p data-i18n="visit.golfe">Iles et îlots par dizaines, balades en bateau au départ de Vannes. Un paysage unique.</p></div>
+            <p data-i18n="visit.golfe">Îles et îlots par dizaines, balades en bateau au départ de Vannes. Un paysage unique.</p></div>
           </article>
           <article class="slide">
             <img class="slide__img" src="img/visit/vannes.webp" alt="Les remparts et les jardins de Vannes au crépuscule." loading="lazy" width="1200" height="800" />
             <div class="slide__body"><h3>Vannes</h3>
-            <p data-i18n="visit.vannes">Cité médiévale pleine de charme : remparts, port, ruelles pavées et marché. À 10 minutes du château.</p></div>
+            <p data-i18n="visit.vannes">Cité médiévale pleine de charme : remparts, port, ruelles pavées et marché. À 10 minutes du Château du Mezo.</p></div>
           </article>
           <article class="slide">
             <img class="slide__img" src="img/visit/arradon.webp" alt="Bord de mer à Arradon à marée basse, barques et maison à tourelle blanche." loading="lazy" width="1200" height="800" />
             <div class="slide__body"><h3>Séné et Arradon</h3>
-            <p data-i18n="visit.sene">Marais et réserve naturelle à Séné, petit port et vues sur le Golfe à Arradon. À quelques minutes du château.</p></div>
+            <p data-i18n="visit.sene">Marais et réserve naturelle à Séné, petit port et vues sur le Golfe à Arradon. À quelques minutes du Château du Mezo.</p></div>
           </article>
           <article class="slide">
             <img class="slide__img" src="img/visit/trinite.webp" alt="Le port de La Trinité-sur-Mer au coucher du soleil, barques et façades colorées." loading="lazy" width="584" height="413" />
@@ -289,11 +290,12 @@
       <div class="gift center">
         <h2 data-i18n="gifts.cagnotteOnline">Cagnotte en ligne</h2>
         <a class="btn" href="https://www.onparticipe.fr/c/M8vWMbOD" target="_blank" rel="noopener" data-i18n="gifts.cta">Participer à la cagnotte</a>
+        <p class="gift__note" data-i18n="gifts.fees"><strong>À ne pas oublier :</strong> au moment du paiement, cliquez sur « Moduler le montant » pour ne pas payer de frais de commission.</p>
       </div>
 
       <div class="gift">
         <h2 data-i18n="gifts.cagnotteTitle">Sur place</h2>
-        <p data-i18n="gifts.cagnotteBody">Une urne sera disponible au château le jour du mariage.</p>
+        <p data-i18n="gifts.cagnotteBody">Une urne sera disponible au Château du Mezo le jour du mariage.</p>
       </div>
 
       <p class="lead center" data-i18n="gifts.thanks">Merci de tout cœur pour votre générosité, et surtout pour votre présence !</p>
@@ -303,7 +305,7 @@
   <!-- ============ FAQ ============ -->
   <section class="section section--yellow" id="faq">
     <div class="wrap wrap--narrow">
-      <h2 class="center" data-i18n="faq.title">Questions fréquentes</h2>
+      <h2 class="center" data-i18n="faq.title">Une question ?</h2>
 
       <div class="faq">
         <details>
@@ -312,7 +314,7 @@
         </details>
         <details>
           <summary data-i18n="faq.q3">Allergies et régimes alimentaires ?</summary>
-          <p data-i18n="faq.a3">Indiquez-les dans le formulaire de réponse, le château s'adapte.</p>
+          <p data-i18n="faq.a3">Indiquez-les dans le formulaire de réponse, le Château du Mezo s'adapte.</p>
         </details>
         <details>
           <summary data-i18n="faq.q4">Y a-t-il une navette ?</summary>
@@ -320,15 +322,13 @@
         </details>
         <details>
           <summary data-i18n="faq.q9">Y a-t-il un parking disponible sur place ?</summary>
-          <p data-i18n="faq.a9">Oui, le château dispose d'un parking spacieux pouvant accueillir jusqu'à 450 véhicules. Des places pour personnes à mobilité réduite sont également disponibles, ainsi que 6 bornes de recharge pour véhicules électriques.</p>
+          <p data-i18n="faq.a9">Oui, le Château du Mezo dispose d'un parking spacieux pouvant accueillir jusqu'à 450 véhicules. Des places pour personnes à mobilité réduite sont également disponibles, ainsi que 6 bornes de recharge pour véhicules électriques.</p>
         </details>
       </div>
 
       <div class="faq__contact center" id="contact">
-        <h3 data-i18n="contact.title">Une question ?</h3>
-        <p data-i18n="contact.body">Écrivez-nous, nous vous répondrons avec plaisir.</p>
+        <p class="lead" data-i18n="contact.body">Vous ne trouvez pas la réponse ? Écrivez-nous, nous vous répondrons avec plaisir.</p>
         <p><a class="contact__mail" href="mailto:contact@marcetberenice.fr">contact@marcetberenice.fr</a></p>
-        <img class="section-head__art section-head__art--door" src="img/faire-part/porte.webp" width="527" height="481" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -336,7 +336,7 @@
   <!-- ============ FORMULAIRE ============ -->
   <section class="section section--blue" id="formulaire">
     <div class="wrap wrap--narrow center">
-      <h2 data-i18n="form.title">Votre réponse</h2>
+      <h2 data-i18n="form.title">Serez-vous présents ?</h2>
       <p class="lead" data-i18n="form.deadline">Merci de répondre avant le <strong>14 février 2027</strong>.</p>
       <!-- Formulaire RSVP. Textes FR/EN : voir rsvp.js -->
       <form id="form" class="rsvpform" novalidate>
@@ -451,7 +451,7 @@
     </fieldset>
   </template>
 
-  <script src="script.js?v=3" charset="utf-8"></script>
-  <script src="rsvp.js?v=5" charset="utf-8"></script>
+  <script src="script.js?v=4" charset="utf-8"></script>
+  <script src="rsvp.js?v=6" charset="utf-8"></script>
 </body>
 </html>
