@@ -798,6 +798,7 @@
             this.distanceMeter.acheivement = false;
 
             this.tRex.update(100, Trex.status.CRASHED);
+            window.dinoLost(this.tRex.xPos + 32, this.tRex.yPos);
 
             // Game over panel.
             if (!this.gameOverPanel) {
@@ -837,6 +838,7 @@
         },
 
         restart: function () {
+            window.dinoRestart();
             if (!this.raqId) {
                 this.playCount++;
                 this.runningTime = 0;

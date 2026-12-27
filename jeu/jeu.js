@@ -37,6 +37,33 @@
     var ht = height || w * h.img.height / h.img.width;
     ctx.drawImage(img, centred ? x - w / 2 : x, y, w, ht);
   };
+  /* Petits cœurs qui s'envolent de Bérénice quand elle perd. */
+  var hearts = null;
+  window.dinoLost = function (x, y) {
+    window.dinoRestart();
+    hearts = document.createElement("div");
+    hearts.className = "game__hearts";
+    var pinks = ["#ff5c93", "#ff85ad", "#f43f7f", "#ffa6c4"];
+    for (var i = 0; i < 16 && Element.prototype.animate; i++) {
+      var h = document.createElement("span"), size = 9 + Math.random() * 9;
+      var dx = (Math.random() - .5) * 36, sway = (Math.random() - .5) * 18, rise = 55 + Math.random() * 45;
+      h.innerHTML = '<svg viewBox="0 0 24 22" width="100%" height="100%"><path fill="' + pinks[i % pinks.length] +
+        '" d="M12 21.5C5 16 .5 11.8.5 6.8.5 3.3 3.2.8 6.4.8c2.300 0 4.400 1.300 5.600 3.400C13.2 2.1 15.3.8 17.6.8c3.200 0 5.900 2.500 5.900 6 0 5-4.500 9.200-11.500 14.700z"/></svg>';
+      h.style.cssText = "left:" + (x - size / 2 + (Math.random() - .5) * 30) + "px;top:" + (y - size / 2) + "px;width:" + size + "px;height:" + size + "px";
+      hearts.appendChild(h);
+      h.animate([
+        { opacity: 0, transform: "translate(0,0) scale(.3)" },
+        { opacity: 1, transform: "translate(" + (dx * .3 + sway) + "px," + (-rise * .3) + "px) scale(1.1)", offset: .25 },
+        { opacity: .8, transform: "translate(" + (dx * .65 - sway) + "px," + (-rise * .65) + "px) scale(1)", offset: .6 },
+        { opacity: 0, transform: "translate(" + dx + "px," + (-rise) + "px) scale(1.25)" }
+      ], { duration: 1300 + Math.random() * 700, delay: i * 90, easing: "ease-out", fill: "both" });
+    }
+    stage.appendChild(hearts);
+  };
+  window.dinoRestart = function () {
+    if (hearts) hearts.remove();
+    hearts = null;
+  };
   function loadHead(key) {
     return loadImage(key + ".webp").then(function (img) {
       var neg = document.createElement("canvas"), c;
@@ -72,7 +99,7 @@
   Promise.all([
     loadImage("sprite-" + hd + ".png", "offline-resources-" + hd),
     loadScript("sons.js?v=1"),
-    loadScript("dino.js?v=7")
+    loadScript("dino.js?v=8")
   ].concat(["course1", "course2", "saut", "perdu", "m1", "m2", "m3", "m4", "m5"].map(loadHead))).then(start);
 
   function start() {

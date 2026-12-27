@@ -23,6 +23,9 @@ p { color: var(--muted); }
 .game .runner-canvas { position: absolute; top: 0; left: 0; z-index: 2; overflow: hidden; }
 .game .controller { position: absolute; inset: 0; z-index: 1; }
 .game__stage.inverted { filter: invert(1); }
+.game__hearts { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.game__hearts span { position: absolute; opacity: 0; }
+.game__stage.inverted .game__hearts { filter: invert(1); }
 .game__loading { position: absolute; left: calc(50% - 16px); top: calc(50% - 16px); width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--gold); animation: game-spin .9s linear infinite; }
 .game.is-ready .game__loading { display: none; }
 .game__hint { margin: 8px 0 0; color: var(--muted); }
@@ -39,6 +42,6 @@ p { color: var(--muted); }
   </div>
   <p class="game__hint">Touchez ou cliquez pour jouer</p>
 </main>
-<script src="jeu.js?v=7"></script>
+<script src="jeu.js?v=8"></script>
 </body>
 </html>
