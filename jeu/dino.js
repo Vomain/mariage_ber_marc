@@ -1346,22 +1346,29 @@
              * Draw and crop based on size.
              */
             draw: function () {
-                // Marc sur des hortensias, ou en goéland. Les zones de collision ne changent pas.
-                if (this.marc === undefined) this.marc = Math.floor(Math.random() * 5);
-                var c = this.canvasCtx, W = this.typeConfig.width, n;
+                // Marc en crêpier, pêcheur d'écrevisses, sonneur ou goéland.
+                // Purement visuel : les zones de collision ne changent pas.
+                if (this.marc === undefined) {
+                    this.marc = Math.floor(Math.random() * 5);
+                    this.act = Math.floor(Math.random() * 3);
+                }
+                var c = this.canvasCtx, W = this.typeConfig.width, D = window.decor, n;
                 if (this.typeConfig.type == 'PTERODACTYL') {
-                    window.decor.draw(c, 'goeland' + this.currentFrame, this.xPos, this.yPos);
+                    D.draw(c, 'goeland' + this.currentFrame, this.xPos, this.yPos);
                     window.dinoHead(c, 'm' + (this.marc + 1), this.xPos + 5, this.yPos - 6, 0, 37, true);
                     return;
                 }
-                var big = W > 20, bottom = this.yPos + this.typeConfig.height - 1;
+                var big = W > 20, size = big ? '_g' : '_p', bottom = this.yPos + this.typeConfig.height - 1;
+                var acts = ['crepes', 'peche', 'sonneur'], tick = Math.floor(performance.now() / 100);
                 for (n = 0; n < this.size; n++) {
-                    window.decor.draw(c, (big ? 'grand' : 'petit') + (this.marc + n) % 3,
-                        this.xPos + W * n + W / 2, bottom);
+                    D.draw(c, acts[(this.act + n) % 3] + size + (tick + n * 3) % 8, this.xPos + W * n + W / 2, bottom);
                 }
                 for (n = 0; n < this.size; n++) {
-                    window.dinoHead(c, 'm' + ((this.marc + n) % 5 + 1), this.xPos + W * n + W / 2,
-                        this.yPos - (big ? 20 : 16), 0, big ? 45 : 37, true);
+                    var who = (this.marc + n) % 5 + 1, x = Math.round(this.xPos + W * n + W / 2);
+                    // Il se balance d'un pixel, en rythme avec son corps.
+                    var top = bottom - (big ? 68 : 51) + ((tick + n * 3) % 8 > 3 ? 1 : 0);
+                    window.dinoHead(c, 'm' + who, x, top, 0, big ? 41 : 32, true);
+                    if (who != 2) D.draw(c, 'chapeau_' + acts[(this.act + n) % 3] + size, x, top); // m2 a déjà son bob
                 }
             },
 
