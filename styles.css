@@ -705,3 +705,7 @@ body { position: relative; }
 
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .btn:disabled { opacity: .4; cursor: not-allowed; pointer-events: none; }
+
+/* « Une question ? » sous la FAQ */
+.faq__contact h3 { font-family: var(--display); font-weight: 400; font-size: 1.9rem; margin: 0 0 .4rem; }
+.faq__contact .section-head__art { margin: 8px auto 0; }

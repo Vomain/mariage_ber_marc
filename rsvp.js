@@ -6,7 +6,7 @@
 
   var ENDPOINT = "https://script.google.com/macros/s/AKfycby9xivsbttlv4H3VDFi7wCo0awISCpRZBVcopCe8nybzG5pKNKm7LPBhvFdXfJbDzaT/exec";
   var DIET_FR = ["Pas de régime particulier", "Végétarien", "Végan", "Sans porc", "Sans gluten", "Autre (précisez)"];
-  var LODGING_FR = ["Je ne me loge pas sur le domaine du Mezo", "Les Lodges", "Les Farm Houses", "Les Lofts", "Les Yourtes"];
+  var LODGING_FR = ["Je ne me loge pas au Château du Mezo", "Les Lodges", "Les Farm Houses", "Les Lofts", "Les Yourtes"];
 
   var T = {
     fr: {
@@ -14,11 +14,11 @@
       legend: "Votre réponse", yes: "Oui, avec joie", no: "Non, hélas",
       email: "Votre adresse e-mail", phone: "Votre numéro de téléphone (facultatif)",
       addAdult: "+ Ajouter un adulte", addChild: "+ Ajouter un enfant",
-      lodging: "Hébergement", lodgingNone: "Je ne me loge pas sur le domaine du Mezo",
+      lodging: "Hébergement", lodgingNone: "Je ne me loge pas au Château du Mezo",
       lodges: "Les Lodges", farms: "Les Farm Houses", lofts: "Les Lofts", yurts: "Les Yourtes",
       lodgingMore: "Voir le détail des hébergements →",
       lodgingNote: "Nous vous recontacterons pour confirmer votre réservation et vous envoyer le lien de paiement.",
-      messageB: "Un petit mot pour Bérénice", messageM: "Un petit mot pour Marc",
+      message: "Un petit mot pour les mariés",
       privacy: "Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.",
       send: "Envoyer ma réponse",
       guest: "Invité", name: "Prénom et nom",
@@ -39,11 +39,11 @@
       legend: "Your answer", yes: "Yes, with joy", no: "No, sadly",
       email: "Your email address", phone: "Your phone number (optional)",
       addAdult: "+ Add an adult", addChild: "+ Add a child",
-      lodging: "Accommodation", lodgingNone: "I won't be staying at Domaine Le Mezo",
+      lodging: "Accommodation", lodgingNone: "I won't be staying at Château du Mezo",
       lodges: "The Lodges", farms: "The Farm Houses", lofts: "The Lofts", yurts: "The Yurts",
       lodgingMore: "See accommodation details →",
       lodgingNote: "We will get back to you to confirm your booking and send you the payment link.",
-      messageB: "A little note for Bérénice", messageM: "A little note for Marc",
+      message: "A little note for the couple",
       privacy: "Your answers, allergies included, will only be used to organise the wedding.",
       send: "Send my answer",
       guest: "Guest", name: "First and last name",
@@ -186,8 +186,9 @@
       email: email.value.trim(),
       phone: $("phone").value.trim(),
       lodging: yes ? LODGING_FR[$("lodging").selectedIndex] || "" : "",
-      messageB: $("messageB").value.trim(),
-      messageM: $("messageM").value.trim(),
+      // Un seul mot : il part dans la colonne « messageB » attendue par le script.
+      messageB: $("message").value.trim(),
+      messageM: "",
       lang: lang(),
       website: "",
       people: cards.map(function (c) {
