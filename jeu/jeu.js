@@ -1,0 +1,102 @@
+/* Prépare la boîte du jeu puis lance jeu/dino.js. Page /jeu, indépendante du reste du site. */
+(function () {
+  "use strict";
+  var box = document.getElementById("game");
+  if (!box) return;
+  var stage = box.querySelector(".game__stage"), hint = document.querySelector(".game__hint");
+
+  /* Le jeu est dessiné petit puis agrandi, pour que les têtes se voient bien. */
+  var ZOOM = 1.3;
+  window.dinoWidth = function () { return Math.min(600, Math.floor(box.clientWidth / ZOOM)); };
+  function place() {
+    var w = window.dinoWidth();
+    stage.style.width = w + "px";
+    stage.style.transform = "scale(" + ZOOM + ")";
+    stage.style.marginLeft = Math.max(0, (box.clientWidth - w * ZOOM) / 2) + "px";
+  }
+  place();
+  window.addEventListener("resize", place);
+
+  /* Têtes : une version en négatif sert pendant le "mode nuit", qui inverse les couleurs. */
+  var heads = {};
+  window.dinoHead = function (ctx, key, x, y, width, height, centred) {
+    var h = heads[key];
+    if (!h) return;
+    var img = window.Runner.instance_ && window.Runner.instance_.inverted ? h.neg : h.img;
+    var w = width || height * h.img.width / h.img.height;
+    var ht = height || w * h.img.height / h.img.width;
+    ctx.drawImage(img, centred ? x - w / 2 : x, y, w, ht);
+  };
+  function loadHead(key) {
+    return loadImage(key + ".webp").then(function (img) {
+      var neg = document.createElement("canvas"), c;
+      neg.width = img.width; neg.height = img.height;
+      c = neg.getContext("2d");
+      c.drawImage(img, 0, 0);
+      var d;
+      try { d = c.getImageData(0, 0, neg.width, neg.height); } catch (e) { heads[key] = { img: img, neg: img }; return; }
+      var p = d.data;
+      for (var i = 0; i < p.length; i += 4) { p[i] = 255 - p[i]; p[i + 1] = 255 - p[i + 1]; p[i + 2] = 255 - p[i + 2]; }
+      c.putImageData(d, 0, 0);
+      heads[key] = { img: img, neg: neg };
+    });
+  }
+  function loadImage(src, id) {
+    return new Promise(function (ok, ko) {
+      var i = new Image();
+      if (id) { i.id = id; i.hidden = true; document.body.appendChild(i); }
+      i.onload = function () { ok(i); };
+      i.onerror = ko;
+      i.src = src;
+    });
+  }
+  function loadScript(src) {
+    return new Promise(function (ok, ko) {
+      var s = document.createElement("script");
+      s.src = src; s.onload = ok; s.onerror = ko;
+      document.body.appendChild(s);
+    });
+  }
+
+  var hd = window.devicePixelRatio > 1 ? "2x" : "1x";
+  Promise.all([
+    loadImage("sprite-" + hd + ".png", "offline-resources-" + hd),
+    loadScript("sons.js?v=1"),
+    loadScript("dino.js?v=1")
+  ].concat(["b1", "b2", "m1", "m2"].map(loadHead))).then(start);
+
+  function start() {
+    var t = document.createElement("template");
+    t.id = "audio-resources";
+    Object.keys(window.dinoSounds).forEach(function (id) {
+      var a = document.createElement("audio");
+      a.id = id; a.src = window.dinoSounds[id];
+      t.content.appendChild(a);
+    });
+    document.body.appendChild(t);
+
+    var runner = new window.Runner("#game .game__stage");
+    box.classList.add("is-ready");
+
+    /* Premier lancement sur écran tactile : un vrai appui, pas un doigt qui fait défiler. */
+    stage.addEventListener("click", function () {
+      stage.focus({ preventScroll: true });
+      if (!runner.activated && !runner.playing && "ontouchstart" in window) {
+        var e = { type: "touchstart", synthetic: true, target: stage, preventDefault: function () {} };
+        runner.onKeyDown(e);
+        runner.tRex.endJump();
+      }
+    });
+    stage.addEventListener("mousedown", function () { stage.focus({ preventScroll: true }); hint.style.visibility = "hidden"; }, true);
+    stage.addEventListener("keydown", function (e) { if (e.keyCode === 32 || e.keyCode === 38) hint.style.visibility = "hidden"; });
+    stage.addEventListener("click", function () { hint.style.visibility = "hidden"; });
+
+    /* Pause quand le jeu sort de l'écran. */
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        if (!es[es.length - 1].isIntersecting) { if (runner.playing) runner.stop(); }
+        else if (runner.paused && runner.activated && !runner.crashed) { runner.tRex.reset(); runner.play(); }
+      }).observe(box);
+    }
+  }
+})();

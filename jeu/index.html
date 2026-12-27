@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Le petit jeu</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root { --line: rgba(30,58,110,.14); --gold: #d6ae3c; --muted: #4a6490; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #a8bfd9; color: #26385c; font: 19px/1.5 'Cormorant Garamond', Georgia, serif; }
+main { width: min(720px, calc(100% - 20px)); margin: 10px 0; padding: 40px 16px; background: #fff; border-radius: 22px; text-align: center; }
+h1 { margin: 0; font-weight: 500; font-size: 2.2rem; letter-spacing: .04em; }
+h1::after { content: ""; display: block; width: 44px; height: 1px; margin: 16px auto 0; background: var(--gold); }
+p { color: var(--muted); }
+/* ---------- petit jeu (styles repris du jeu de Chrome) ---------- */
+.game { position: relative; height: 195px; overflow: hidden; }
+.game__stage { position: relative; height: 150px; transform-origin: 0 0; outline: none; background: #fff; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.game__stage:focus-visible { outline: 2px solid var(--gold); }
+.game .runner-container { position: absolute; top: 0; left: 0; width: 74px; height: 150px; max-width: 100%; overflow: hidden; cursor: pointer; }
+.game .runner-canvas { position: absolute; top: 0; left: 0; z-index: 2; overflow: hidden; }
+.game .controller { position: absolute; inset: 0; z-index: 1; }
+.game__stage.inverted { filter: invert(1); }
+.game__loading { position: absolute; left: calc(50% - 16px); top: calc(50% - 16px); width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--gold); animation: game-spin .9s linear infinite; }
+.game.is-ready .game__loading { display: none; }
+.game__hint { margin: 8px 0 0; color: var(--muted); }
+@keyframes game-spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Le petit jeu</h1>
+  <p>Aidez Bérénice à sauter par-dessus les Marc&nbsp;!</p>
+  <div class="game" id="game">
+    <span class="game__loading" role="status" aria-label="Chargement du jeu"></span>
+    <div class="game__stage" tabindex="0" aria-label="Petit jeu : touchez l’écran ou appuyez sur la barre d’espace pour sauter"></div>
+  </div>
+  <p class="game__hint">Touchez ou cliquez pour jouer</p>
+</main>
+<script src="jeu.js?v=1"></script>
+</body>
+</html>
