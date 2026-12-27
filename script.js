@@ -687,10 +687,27 @@
     });
   }
 
+  /* ---------- agenda sur Android ----------
+     Android ne fait que télécharger le fichier .ics : on ouvre plutôt Google Agenda,
+     pré-rempli. Les autres appareils gardent le fichier. Garder en phase avec media/*.ics. */
+  function initAndroidAgenda() {
+    var link = document.querySelector(".hero__cal");
+    if (!link || !/Android/i.test(navigator.userAgent)) return;
+    link.href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent("Mariage de Bérénice & Marc") +
+      "&dates=20270710T143000Z/20270711T120000Z" +
+      "&location=" + encodeURIComponent("Château du Mezo, Route d'Arradon, 56880 Ploeren") +
+      "&details=" + encodeURIComponent("Cérémonie à 16h30, cocktail à 18h, dîner et soirée à 20h, brunch le lendemain de 10h30 à 14h. Plus d'infos : https://marcetberenice.fr");
+    link.removeAttribute("download");
+    link.target = "_blank";
+    link.rel = "noopener";
+  }
+
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initLang();
     initCountdown();
+    initAndroidAgenda();
     initStayModal();
     initVisitCarousel();
     initFerns();
