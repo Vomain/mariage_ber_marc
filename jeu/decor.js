@@ -8,8 +8,8 @@
     night: 0, // 0 = jour, 1 = nuit
     load: function (loadImage) {
       return Promise.all([
-        loadImage("decor.png?v=1").then(function (i) { day = i; }),
-        loadImage("decor-nuit.png?v=1").then(function (i) { night = i; })
+        loadImage("decor.png?v=2").then(function (i) { day = i; }),
+        loadImage("decor-nuit.png?v=2").then(function (i) { night = i; })
       ]);
     },
     /* (x, y) = origine du dessin ; sx, sw = découpe horizontale facultative */

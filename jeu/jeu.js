@@ -108,7 +108,7 @@
 
   Promise.all([
     window.decor.load(loadImage),
-    loadImage("decor.png?v=1", "decor"),
+    loadImage("decor.png?v=2", "decor"),
     loadScript("sons.js?v=1"),
     loadScript("dino.js?v=11")
   ].concat(["course1", "course2", "saut", "perdu", "m1", "m2", "m3", "m4", "m5"].map(loadHead))).then(start);
