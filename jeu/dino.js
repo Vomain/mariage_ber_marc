@@ -622,6 +622,10 @@
          * Event handler.
          */
         handleEvent: function (e) {
+            // Les navigateurs tactiles imitent la souris après un toucher : on ignore cet écho.
+            if (e.type.indexOf('touch') === 0) this.lastTouch = Date.now();
+            else if (e.type.indexOf('mouse') === 0 && Date.now() - this.lastTouch < 800) return;
+
             return (function (evtType, events) {
                 switch (evtType) {
                     case events.KEYDOWN:
@@ -651,11 +655,10 @@
                 this.touchController.addEventListener(Runner.events.TOUCHSTART, this);
                 this.touchController.addEventListener(Runner.events.TOUCHEND, this);
                 this.containerEl.addEventListener(Runner.events.TOUCHSTART, this);
-            } else {
-                // Mouse.
-                this.outerContainerEl.addEventListener(Runner.events.MOUSEDOWN, this);
-                this.outerContainerEl.addEventListener(Runner.events.MOUSEUP, this);
             }
+            // Souris et trackpad, y compris sur une tablette (iPad avec clavier).
+            this.outerContainerEl.addEventListener(Runner.events.MOUSEDOWN, this);
+            this.outerContainerEl.addEventListener(Runner.events.MOUSEUP, this);
         },
 
         /**
@@ -669,10 +672,9 @@
                 this.touchController.removeEventListener(Runner.events.TOUCHSTART, this);
                 this.touchController.removeEventListener(Runner.events.TOUCHEND, this);
                 this.containerEl.removeEventListener(Runner.events.TOUCHSTART, this);
-            } else {
-                this.outerContainerEl.removeEventListener(Runner.events.MOUSEDOWN, this);
-                this.outerContainerEl.removeEventListener(Runner.events.MOUSEUP, this);
             }
+            this.outerContainerEl.removeEventListener(Runner.events.MOUSEDOWN, this);
+            this.outerContainerEl.removeEventListener(Runner.events.MOUSEUP, this);
         },
 
         /**
