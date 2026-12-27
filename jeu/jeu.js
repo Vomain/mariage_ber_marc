@@ -37,26 +37,44 @@
     var ht = height || w * h.img.height / h.img.width;
     ctx.drawImage(img, centred ? x - w / 2 : x, y, w, ht);
   };
-  /* Petits cœurs qui s'envolent de Bérénice quand elle perd. */
+  /* Petits cœurs qui s'envolent de Bérénice quand elle perd, en pixel art comme le reste du jeu :
+     un « pixel » vaut 2 unités, et les cœurs avancent par à-coups sur cette grille. */
   var hearts = null;
+  var SHAPES = [
+    [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."],
+    [".XX...XX.", "XXXX.XXXX", "XXXXXXXXX", "XXXXXXXXX", ".XXXXXXX.", "..XXXXX..", "...XXX...", "....X...."]
+  ];
+  function pixelHeart(shape, color) {
+    var rects = "";
+    shape.forEach(function (row, y) {
+      for (var x = 0; x < row.length; x++) if (row[x] === "X") rects += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+    });
+    return '<svg viewBox="0 0 ' + shape[0].length + ' ' + shape.length + '" width="100%" height="100%" fill="' + color +
+      '" shape-rendering="crispEdges">' + rects + '</svg>';
+  }
+  function grid(v) { return Math.round(v / 2) * 2; }
   window.dinoLost = function (x, y) {
     window.dinoRestart();
     hearts = document.createElement("div");
     hearts.className = "game__hearts";
     var pinks = ["#ff5c93", "#ff85ad", "#f43f7f", "#ffa6c4"];
     for (var i = 0; i < 16 && Element.prototype.animate; i++) {
-      var h = document.createElement("span"), size = 9 + Math.random() * 9;
-      var dx = (Math.random() - .5) * 36, sway = (Math.random() - .5) * 18, rise = 55 + Math.random() * 45;
-      h.innerHTML = '<svg viewBox="0 0 24 22" width="100%" height="100%"><path fill="' + pinks[i % pinks.length] +
-        '" d="M12 21.5C5 16 .5 11.8.5 6.8.5 3.3 3.2.8 6.4.8c2.300 0 4.400 1.300 5.600 3.400C13.2 2.1 15.3.8 17.6.8c3.200 0 5.900 2.500 5.900 6 0 5-4.500 9.200-11.500 14.700z"/></svg>';
-      h.style.cssText = "left:" + (x - size / 2 + (Math.random() - .5) * 30) + "px;top:" + (y - size / 2) + "px;width:" + size + "px;height:" + size + "px";
+      var h = document.createElement("span"), shape = SHAPES[Math.random() < .4 ? 1 : 0];
+      var w = shape[0].length * 2, ht = shape.length * 2;
+      var dx = (Math.random() - .5) * 36, sway = 4 + Math.random() * 6, rise = 55 + Math.random() * 45;
+      h.innerHTML = pixelHeart(shape, pinks[i % pinks.length]);
+      h.style.cssText = "left:" + grid(x - w / 2 + (Math.random() - .5) * 30) + "px;top:" + grid(y - ht / 2) + "px;width:" + w + "px;height:" + ht + "px";
       hearts.appendChild(h);
-      h.animate([
-        { opacity: 0, transform: "translate(0,0) scale(.3)" },
-        { opacity: 1, transform: "translate(" + (dx * .3 + sway) + "px," + (-rise * .3) + "px) scale(1.1)", offset: .25 },
-        { opacity: .8, transform: "translate(" + (dx * .65 - sway) + "px," + (-rise * .65) + "px) scale(1)", offset: .6 },
-        { opacity: 0, transform: "translate(" + dx + "px," + (-rise) + "px) scale(1.25)" }
-      ], { duration: 1300 + Math.random() * 700, delay: i * 90, easing: "ease-out", fill: "both" });
+      var frames = [];
+      for (var f = 0; f <= 16; f++) {
+        var t = f / 16;
+        frames.push({
+          offset: t, easing: "steps(1, end)",
+          opacity: f === 0 || f === 16 ? 0 : t < .5 ? 1 : t < .7 ? .75 : t < .85 ? .5 : .25,
+          transform: "translate(" + grid(dx * t + Math.sin(t * 3 * Math.PI) * sway) + "px," + grid(-rise * t) + "px)"
+        });
+      }
+      h.animate(frames, { duration: 1300 + Math.random() * 700, delay: i * 90, fill: "both" });
     }
     stage.appendChild(hearts);
   };
