@@ -62,8 +62,8 @@
   Promise.all([
     loadImage("sprite-" + hd + ".png", "offline-resources-" + hd),
     loadScript("sons.js?v=1"),
-    loadScript("dino.js?v=2")
-  ].concat(["course1", "course2", "saut", "perdu", "m1", "m2"].map(loadHead))).then(start);
+    loadScript("dino.js?v=3")
+  ].concat(["course1", "course2", "saut", "perdu", "m1", "m2", "m3", "m4", "m5"].map(loadHead))).then(start);
 
   function start() {
     var t = document.createElement("template");

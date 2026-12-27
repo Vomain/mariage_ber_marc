@@ -1398,14 +1398,14 @@
                     this.typeConfig.width * this.size, this.typeConfig.height);
 
                 // Marc sur les obstacles
-                if (!this.marc) this.marc = Math.random() < 0.5 ? 0 : 1;
+                if (this.marc === undefined) this.marc = Math.floor(Math.random() * 5);
                 var W = this.typeConfig.width;
                 if (this.typeConfig.type == 'PTERODACTYL') {
-                    window.dinoHead(this.canvasCtx, this.marc ? 'm1' : 'm2', this.xPos - 4, this.yPos + 2, 0, 27);
+                    window.dinoHead(this.canvasCtx, 'm' + (this.marc + 1), this.xPos - 4, this.yPos + 2, 0, 27);
                 } else {
                     var head = W > 20 ? 30 : 24;
                     for (var n = 0; n < this.size; n++) {
-                        var key = (this.marc + n) % 2 ? 'm1' : 'm2';
+                        var key = 'm' + ((this.marc + n) % 5 + 1);
                         window.dinoHead(this.canvasCtx, key, this.xPos + W * n + W / 2, this.yPos - 5, 0, head, true);
                     }
                 }
