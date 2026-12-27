@@ -27,15 +27,14 @@
   place();
   window.addEventListener("resize", place);
 
-  /* Têtes : une version en négatif sert pendant le "mode nuit", qui inverse les couleurs. */
+  /* Têtes, posées sur les dessins de decor.js. */
   var heads = {};
   window.dinoHead = function (ctx, key, x, y, width, height, centred) {
     var h = heads[key];
     if (!h) return;
-    var img = window.Runner.instance_ && window.Runner.instance_.inverted ? h.neg : h.img;
-    var w = width || height * h.img.width / h.img.height;
-    var ht = height || w * h.img.height / h.img.width;
-    ctx.drawImage(img, centred ? x - w / 2 : x, y, w, ht);
+    var w = width || height * h.width / h.height;
+    var ht = height || w * h.height / h.width;
+    ctx.drawImage(h, centred ? x - w / 2 : x, y, w, ht);
   };
   /* Petits cœurs qui s'envolent de Bérénice quand elle perd, en pixel art comme le reste du jeu :
      un « pixel » vaut 2 unités, et les cœurs avancent par à-coups sur cette grille. */
@@ -87,16 +86,7 @@
   };
   function loadHead(key) {
     return loadImage(key + ".webp").then(function (img) {
-      var neg = document.createElement("canvas"), c;
-      neg.width = img.width; neg.height = img.height;
-      c = neg.getContext("2d");
-      c.drawImage(img, 0, 0);
-      var d;
-      try { d = c.getImageData(0, 0, neg.width, neg.height); } catch (e) { heads[key] = { img: img, neg: img }; return; }
-      var p = d.data;
-      for (var i = 0; i < p.length; i += 4) { p[i] = 255 - p[i]; p[i + 1] = 255 - p[i + 1]; p[i + 2] = 255 - p[i + 2]; }
-      c.putImageData(d, 0, 0);
-      heads[key] = { img: img, neg: neg };
+      heads[key] = img;
     });
   }
   function loadImage(src, id) {
@@ -116,11 +106,11 @@
     });
   }
 
-  var hd = window.devicePixelRatio > 1 ? "2x" : "1x";
   Promise.all([
-    loadImage("sprite-" + hd + ".png", "offline-resources-" + hd),
+    window.decor.load(loadImage),
+    loadImage("decor.png?v=1", "decor"),
     loadScript("sons.js?v=1"),
-    loadScript("dino.js?v=10")
+    loadScript("dino.js?v=11")
   ].concat(["course1", "course2", "saut", "perdu", "m1", "m2", "m3", "m4", "m5"].map(loadHead))).then(start);
 
   function start() {

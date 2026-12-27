@@ -292,10 +292,10 @@
          */
         loadImages: function () {
             if (IS_HIDPI) {
-                Runner.imageSprite = document.getElementById('offline-resources-2x');
+                Runner.imageSprite = document.getElementById('decor');
                 this.spriteDef = Runner.spriteDefinition.HDPI;
             } else {
-                Runner.imageSprite = document.getElementById('offline-resources-1x');
+                Runner.imageSprite = document.getElementById('decor');
                 this.spriteDef = Runner.spriteDefinition.LDPI;
             }
 
@@ -479,7 +479,7 @@
 
                 // CSS animation definition.
                 var keyframes = '@-webkit-keyframes intro { ' +
-                    'from { width:74px }' +
+                    'from { width:' + this.dimensions.WIDTH + 'px }' +
                     'to { width: ' + this.dimensions.WIDTH + 'px }' +
                     '}';
                 
@@ -797,6 +797,8 @@
             this.crashed = true;
             this.distanceMeter.acheivement = false;
 
+            this.clearCanvas();
+            this.horizon.update(0, this.currentSpeed, true, this.inverted);
             this.tRex.update(100, Trex.status.CRASHED);
             window.dinoLost(this.tRex.xPos + 32, this.tRex.yPos);
             if (window.dinoScore) window.dinoScore(this.distanceMeter.getActualDistance(Math.ceil(this.distanceRan)));
@@ -1099,49 +1101,9 @@
          * Draw the panel.
          */
         draw: function () {
-            var dimensions = GameOverPanel.dimensions;
-
-            var centerX = this.canvasDimensions.WIDTH / 2;
-
-            // Game over text.
-            var textSourceX = dimensions.TEXT_X;
-            var textSourceY = dimensions.TEXT_Y;
-            var textSourceWidth = dimensions.TEXT_WIDTH;
-            var textSourceHeight = dimensions.TEXT_HEIGHT;
-
-            var textTargetX = Math.round(centerX - (dimensions.TEXT_WIDTH / 2));
-            var textTargetY = Math.round((this.canvasDimensions.HEIGHT - 25) / 3);
-            var textTargetWidth = dimensions.TEXT_WIDTH;
-            var textTargetHeight = dimensions.TEXT_HEIGHT;
-
-            var restartSourceWidth = dimensions.RESTART_WIDTH;
-            var restartSourceHeight = dimensions.RESTART_HEIGHT;
-            var restartTargetX = centerX - (dimensions.RESTART_WIDTH / 2);
-            var restartTargetY = this.canvasDimensions.HEIGHT / 2;
-
-            if (IS_HIDPI) {
-                textSourceY *= 2;
-                textSourceX *= 2;
-                textSourceWidth *= 2;
-                textSourceHeight *= 2;
-                restartSourceWidth *= 2;
-                restartSourceHeight *= 2;
-            }
-
-            textSourceX += this.textImgPos.x;
-            textSourceY += this.textImgPos.y;
-
-            // Game over text from sprite.
-            this.canvasCtx.drawImage(Runner.imageSprite,
-                textSourceX, textSourceY, textSourceWidth, textSourceHeight,
-                textTargetX, textTargetY, textTargetWidth, textTargetHeight);
-
-            // Restart button.
-            this.canvasCtx.drawImage(Runner.imageSprite,
-                this.restartImgPos.x, this.restartImgPos.y,
-                restartSourceWidth, restartSourceHeight,
-                restartTargetX, restartTargetY, dimensions.RESTART_WIDTH,
-                dimensions.RESTART_HEIGHT);
+            var c = this.canvasCtx, mid = Math.round(this.canvasDimensions.WIDTH / 2);
+            window.decor.draw(c, 'gameover', mid - 95, Math.round((this.canvasDimensions.HEIGHT - 25) / 3));
+            window.decor.draw(c, 'rejouer', mid - 18, this.canvasDimensions.HEIGHT / 2);
         }
     };
 
@@ -1384,40 +1346,22 @@
              * Draw and crop based on size.
              */
             draw: function () {
-                var sourceWidth = this.typeConfig.width;
-                var sourceHeight = this.typeConfig.height;
-
-                if (IS_HIDPI) {
-                    sourceWidth = sourceWidth * 2;
-                    sourceHeight = sourceHeight * 2;
-                }
-
-                // X position in sprite.
-                var sourceX = (sourceWidth * this.size) * (0.5 * (this.size - 1)) +
-                    this.spritePos.x;
-
-                // Animation frames.
-                if (this.currentFrame > 0) {
-                    sourceX += sourceWidth * this.currentFrame;
-                }
-
-                this.canvasCtx.drawImage(Runner.imageSprite,
-                    sourceX, this.spritePos.y,
-                    sourceWidth * this.size, sourceHeight,
-                    this.xPos, this.yPos,
-                    this.typeConfig.width * this.size, this.typeConfig.height);
-
-                // Marc sur les obstacles
+                // Marc sur des hortensias, ou en goéland. Les zones de collision ne changent pas.
                 if (this.marc === undefined) this.marc = Math.floor(Math.random() * 5);
-                var W = this.typeConfig.width;
+                var c = this.canvasCtx, W = this.typeConfig.width, n;
                 if (this.typeConfig.type == 'PTERODACTYL') {
-                    window.dinoHead(this.canvasCtx, 'm' + (this.marc + 1), this.xPos - 10, this.yPos - 6, 0, 42);
-                } else {
-                    var head = W > 20 ? 46 : 38;
-                    for (var n = 0; n < this.size; n++) {
-                        var key = 'm' + ((this.marc + n) % 5 + 1);
-                        window.dinoHead(this.canvasCtx, key, this.xPos + W * n + W / 2, this.yPos - (W > 20 ? 17 : 15), 0, head, true);
-                    }
+                    window.decor.draw(c, 'goeland' + this.currentFrame, this.xPos, this.yPos);
+                    window.dinoHead(c, 'm' + (this.marc + 1), this.xPos + 5, this.yPos - 6, 0, 37, true);
+                    return;
+                }
+                var big = W > 20, bottom = this.yPos + this.typeConfig.height - 1;
+                for (n = 0; n < this.size; n++) {
+                    window.decor.draw(c, (big ? 'grand' : 'petit') + (this.marc + n) % 3,
+                        this.xPos + W * n + W / 2, bottom);
+                }
+                for (n = 0; n < this.size; n++) {
+                    window.dinoHead(c, 'm' + ((this.marc + n) % 5 + 1), this.xPos + W * n + W / 2,
+                        this.yPos - (big ? 20 : 16), 0, big ? 45 : 37, true);
                 }
             },
 
@@ -1750,46 +1694,29 @@
          * @param {number} y
          */
         draw: function (x, y) {
-            var sourceX = x;
-            var sourceY = y;
-            var sourceWidth = this.ducking && this.status != Trex.status.CRASHED ?
-                this.config.WIDTH_DUCK : this.config.WIDTH;
-            var sourceHeight = this.config.HEIGHT;
-
-            if (IS_HIDPI) {
-                sourceX *= 2;
-                sourceY *= 2;
-                sourceWidth *= 2;
-                sourceHeight *= 2;
-            }
-
-            // Adjustments for sprite sheet position.
-            sourceX += this.spritePos.x;
-            sourceY += this.spritePos.y;
-
-            var duck = this.ducking && this.status != Trex.status.CRASHED;
+            var crashed = this.status == Trex.status.CRASHED;
+            var duck = this.ducking && !crashed;
             // Crashed whilst ducking. Trex is standing up so needs adjustment.
-            if (this.ducking && this.status == Trex.status.CRASHED) this.xPos++;
-            var w = duck ? this.config.WIDTH_DUCK : this.config.WIDTH, h = this.config.HEIGHT;
-            var c = this.canvasCtx, X = this.xPos, Y = this.yPos;
+            if (this.ducking && crashed) this.xPos++;
+            var c = this.canvasCtx, X = this.xPos, Y = this.yPos, D = window.decor;
 
-            // Le corps du T-rex, sans sa tête
-            c.save();
-            c.beginPath();
-            c.rect(X - 2, Y - 2, w + 4, h + 4);
-            if (duck) c.rect(X + 37, Y + 14, 24, 23); else c.rect(X + 20, Y - 2, 26, 20);
-            c.clip('evenodd');
-            c.drawImage(Runner.imageSprite, sourceX, sourceY, sourceWidth, sourceHeight, X, Y, w, h);
-            c.restore();
-
-            // La tête de Bérénice : levée ou baissée, en alternance quand elle court
+            // Les jambes suivent le rythme du jeu ; le voile et la tête bougent plus lentement.
+            var bob = Math.floor(performance.now() / 300) % 2, step = this.currentFrame % 2;
+            if (duck) {
+                D.draw(c, 'voile_duck' + bob, X, Y);
+                D.draw(c, 'corps_duck' + step, X, Y);
+                window.dinoHead(c, 'saut', X + 47, Y + 8, 0, 35, true);
+                D.draw(c, 'couronne', X + 47, Y + 8);
+                return;
+            }
+            var wait = this.status == Trex.status.WAITING, air = this.jumping && !crashed;
+            D.draw(c, 'voile_' + (crashed || wait ? 'perdu' : air ? 'saut' : bob ? 'b' : 'a'), X, Y);
+            D.draw(c, 'corps_' + (crashed || wait ? 'perdu' : air ? 'saut' : step ? 'b' : 'a'), X, Y);
             // Course : deux sourires en alternance. Saut et accroupi : de profil. Perdu : la langue.
-            var bob = Math.floor(performance.now() / 300) % 2;
-            var face = this.status == Trex.status.CRASHED ? 'perdu' :
-                duck || this.jumping ? 'saut' : bob ? 'course2' : 'course1';
-            var dip = this.status == Trex.status.RUNNING && !this.jumping && bob ? 1 : 0;
-            if (duck) window.dinoHead(c, face, X + 47, Y + 5, 0, 36, true);
-            else window.dinoHead(c, face, X + 30 + dip * 2, Math.max(0, Y - 14 + dip * 3), 0, 41, true);
+            var face = crashed ? 'perdu' : air ? 'saut' : bob && !wait ? 'course2' : 'course1';
+            var hx = X + (face == 'course2' ? 32 : 30), hy = Math.max(0, Y + (face == 'course2' ? -12 : -15));
+            window.dinoHead(c, face, hx, hy, 0, 40, true);
+            D.draw(c, 'couronne', hx, hy);
         },
 
         /**
@@ -2028,44 +1955,10 @@
          * @param {boolean} opt_highScore Whether drawing the high score.
          */
         draw: function (digitPos, value, opt_highScore) {
-            var sourceWidth = DistanceMeter.dimensions.WIDTH;
-            var sourceHeight = DistanceMeter.dimensions.HEIGHT;
-            var sourceX = DistanceMeter.dimensions.WIDTH * value;
-            var sourceY = 0;
-
-            var targetX = digitPos * DistanceMeter.dimensions.DEST_WIDTH;
-            var targetY = this.y;
-            var targetWidth = DistanceMeter.dimensions.WIDTH;
-            var targetHeight = DistanceMeter.dimensions.HEIGHT;
-
-            // For high DPI we 2x source values.
-            if (IS_HIDPI) {
-                sourceWidth *= 2;
-                sourceHeight *= 2;
-                sourceX *= 2;
-            }
-
-            sourceX += this.spritePos.x;
-            sourceY += this.spritePos.y;
-
-            this.canvasCtx.save();
-
-            if (opt_highScore) {
-                // Left of the current score.
-                var highScoreX = this.x - (this.maxScoreUnits * 2) *
-                    DistanceMeter.dimensions.WIDTH;
-                this.canvasCtx.translate(highScoreX, this.y);
-            } else {
-                this.canvasCtx.translate(this.x, this.y);
-            }
-
-            this.canvasCtx.drawImage(this.image, sourceX, sourceY,
-                sourceWidth, sourceHeight,
-                targetX, targetY,
-                targetWidth, targetHeight
-            );
-
-            this.canvasCtx.restore();
+            if (isNaN(value)) return;
+            var x = this.x - (opt_highScore ? this.maxScoreUnits * 2 * DistanceMeter.dimensions.WIDTH : 0);
+            window.decor.draw(this.canvasCtx, 'chiffres', x + digitPos * DistanceMeter.dimensions.DEST_WIDTH, this.y + 11,
+                value * DistanceMeter.dimensions.WIDTH, DistanceMeter.dimensions.WIDTH);
         },
 
         /**
@@ -2231,22 +2124,7 @@
          * Draw the cloud.
          */
         draw: function () {
-            this.canvasCtx.save();
-            var sourceWidth = Cloud.config.WIDTH;
-            var sourceHeight = Cloud.config.HEIGHT;
-
-            if (IS_HIDPI) {
-                sourceWidth = sourceWidth * 2;
-                sourceHeight = sourceHeight * 2;
-            }
-
-            this.canvasCtx.drawImage(Runner.imageSprite, this.spritePos.x,
-                this.spritePos.y,
-                sourceWidth, sourceHeight,
-                this.xPos, this.yPos,
-                Cloud.config.WIDTH, Cloud.config.HEIGHT);
-
-            this.canvasCtx.restore();
+            window.decor.draw(this.canvasCtx, 'nuage', this.xPos + 6, this.yPos + 12);
         },
 
         /**
@@ -2301,7 +2179,7 @@
         FADE_SPEED: 0.035,
         HEIGHT: 40,
         MOON_SPEED: 0.25,
-        NUM_STARS: 2,
+        NUM_STARS: 14,
         STAR_SIZE: 9,
         STAR_SPEED: 0.3,
         STAR_MAX_Y: 70,
@@ -2362,44 +2240,25 @@
         },
 
         draw: function () {
-            var moonSourceWidth = this.currentPhase == 3 ? NightMode.config.WIDTH * 2 :
-                NightMode.config.WIDTH;
-            var moonSourceHeight = NightMode.config.HEIGHT;
-            var moonSourceX = this.spritePos.x + NightMode.phases[this.currentPhase];
-            var moonOutputWidth = moonSourceWidth;
-            var starSize = NightMode.config.STAR_SIZE;
-            var starSourceX = Runner.spriteDefinition.LDPI.STAR.x;
-
-            if (IS_HIDPI) {
-                moonSourceWidth *= 2;
-                moonSourceHeight *= 2;
-                moonSourceX = this.spritePos.x +
-                    (NightMode.phases[this.currentPhase] * 2);
-                starSize *= 2;
-                starSourceX = Runner.spriteDefinition.HDPI.STAR.x;
+            var c = this.canvasCtx;
+            c.save();
+            c.globalAlpha = Math.min(1, this.opacity);
+            c.fillStyle = '#cdd8f2';
+            for (var i = 0; i < this.stars.length; i++) {
+                c.fillRect(Math.round(this.stars[i].x), this.stars[i].y, 1 + i % 2, 1 + i % 2);
             }
+            window.decor.draw(c, 'lune', this.xPos, this.yPos + 14);
+            c.restore();
+        },
 
-            this.canvasCtx.save();
-            this.canvasCtx.globalAlpha = this.opacity;
-
-            // Stars.
-            if (this.drawStars) {
-                for (var i = 0; i < NightMode.config.NUM_STARS; i++) {
-                    this.canvasCtx.drawImage(Runner.imageSprite,
-                        starSourceX, this.stars[i].sourceY, starSize, starSize,
-                        Math.round(this.stars[i].x), this.stars[i].y,
-                        NightMode.config.STAR_SIZE, NightMode.config.STAR_SIZE);
-                }
-            }
-
-            // Moon.
-            this.canvasCtx.drawImage(Runner.imageSprite, moonSourceX,
-                this.spritePos.y, moonSourceWidth, moonSourceHeight,
-                Math.round(this.xPos), this.yPos,
-                moonOutputWidth, NightMode.config.HEIGHT);
-
-            this.canvasCtx.globalAlpha = 1;
-            this.canvasCtx.restore();
+        /** Guirlande de lampions, devant les nuages. */
+        drawLights: function () {
+            if (!this.opacity) return;
+            var c = this.canvasCtx;
+            c.save();
+            c.globalAlpha = Math.min(1, this.opacity);
+            window.decor.strip(c, 'lampions', this.lights = (this.lights || 0) + .4, 0, this.containerWidth);
+            c.restore();
         },
 
         // Do star placement.
@@ -2410,15 +2269,7 @@
             for (var i = 0; i < NightMode.config.NUM_STARS; i++) {
                 this.stars[i] = {};
                 this.stars[i].x = getRandomNum(segmentSize * i, segmentSize * (i + 1));
-                this.stars[i].y = getRandomNum(0, NightMode.config.STAR_MAX_Y);
-
-                if (IS_HIDPI) {
-                    this.stars[i].sourceY = Runner.spriteDefinition.HDPI.STAR.y +
-                        NightMode.config.STAR_SIZE * 2 * i;
-                } else {
-                    this.stars[i].sourceY = Runner.spriteDefinition.LDPI.STAR.y +
-                        NightMode.config.STAR_SIZE * i;
-                }
+                this.stars[i].y = getRandomNum(24, 24 + NightMode.config.STAR_MAX_Y);
             }
         },
 
@@ -2502,17 +2353,10 @@
          * Draw the horizon line.
          */
         draw: function () {
-            this.canvasCtx.drawImage(Runner.imageSprite, this.sourceXPos[0],
-                this.spritePos.y,
-                this.sourceDimensions.WIDTH, this.sourceDimensions.HEIGHT,
-                this.xPos[0], this.yPos,
-                this.dimensions.WIDTH, this.dimensions.HEIGHT);
-
-            this.canvasCtx.drawImage(Runner.imageSprite, this.sourceXPos[1],
-                this.spritePos.y,
-                this.sourceDimensions.WIDTH, this.sourceDimensions.HEIGHT,
-                this.xPos[1], this.yPos,
-                this.dimensions.WIDTH, this.dimensions.HEIGHT);
+            // Le golfe défile six fois moins vite que le sol.
+            var c = this.canvasCtx, w = window.dinoWidth();
+            window.decor.strip(c, 'fond', (this.travel || 0) / 6, 139 - 66, w);
+            window.decor.strip(c, 'sol', this.travel || 0, 139, w);
         },
 
         /**
@@ -2541,6 +2385,7 @@
          */
         update: function (deltaTime, speed) {
             var increment = Math.floor(speed * (FPS / 1000) * deltaTime);
+            this.travel = (this.travel || 0) + increment;
 
             if (this.xPos[0] <= 0) {
                 this.updateXPos(0, increment);
@@ -2630,6 +2475,8 @@
             this.horizonLine.update(deltaTime, currentSpeed);
             this.nightMode.update(showNightMode);
             this.updateClouds(deltaTime, currentSpeed);
+            this.nightMode.drawLights();
+            window.decor.night = this.nightMode.opacity;
 
             if (updateObstacles) {
                 this.updateObstacles(deltaTime, currentSpeed);
