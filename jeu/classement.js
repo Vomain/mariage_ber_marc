@@ -34,11 +34,18 @@
     rows.sort(function (a, b) { return b.score - a.score; });
 
     list.textContent = "";
-    rows.slice(0, 10).forEach(function (r) {
-      var li = document.createElement("li"), n = document.createElement("span"), s = document.createElement("b");
-      n.textContent = r.name; s.textContent = r.score;
-      if (r.me) li.className = "is-me";
-      li.appendChild(n); li.appendChild(s);
+    var shown = rows.slice(0, 10);
+    // Les trois marches du podium restent visibles, même vides.
+    while (shown.length < 3) shown.push({ name: "À prendre", score: "–", empty: true });
+    shown.forEach(function (r, i) {
+      var li = document.createElement("li");
+      li.className = (r.me ? "is-me " : "") + (r.empty ? "is-empty" : "");
+      [["rank", i + 1], ["name", r.name], ["score", r.score]].forEach(function (p) {
+        var el = document.createElement("span");
+        el.className = "board__" + p[0];
+        el.textContent = p[1];
+        li.appendChild(el);
+      });
       list.appendChild(li);
     });
     note.textContent = failed ? "Classement en ligne indisponible pour le moment." :
