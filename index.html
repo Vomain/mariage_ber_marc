@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
 
@@ -66,7 +66,7 @@
           <span class="hero__region" data-i18n="hero.region">Golfe du Morbihan</span>
         </p>
 
-        <img class="hero__castle" fetchpriority="high" src="img/faire-part/chateau-bleu-l.webp" width="922" height="705" alt="Dessin au trait bleu du château du Mezo, entouré d’arbres, avec sa cour d’honneur." decoding="async">
+        <img class="hero__castle" fetchpriority="high" src="img/faire-part/chateau-bleu-l.webp" width="922" height="705" alt="Dessin au trait bleu du Château du Mezo, entouré d’arbres, avec sa cour d’honneur." decoding="async">
         <div class="countdown" id="countdown" aria-live="polite">
         <div class="countdown__unit"><span class="countdown__num" id="cd-days">—</span><span class="countdown__label" data-i18n="countdown.days">jours</span></div>
         <div class="countdown__unit"><span class="countdown__num" id="cd-hours">—</span><span class="countdown__label" data-i18n="countdown.hours">heures</span></div>
@@ -85,7 +85,7 @@
     <img class="deco deco--branch-bl" src="img/faire-part/branches-bas-d.webp" width="527" height="290" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <div class="wrap wrap--narrow center">
       <h2 data-i18n="rsvp.title">Serez-vous là ?</h2>
-      <p class="lead" data-i18n="rsvp.lead">Merci de nous confirmer votre présence avant le <strong>14 février 2027</strong>.</p>
+      <p class="lead" data-i18n="rsvp.lead">Merci de nous confirmer votre présence en remplissant le formulaire ci-dessous avant le <strong>14 février 2027</strong>.</p>
       <p class="lead" data-i18n="rsvp.stay">Vous pourrez également y choisir votre hébergement (plus d’informations dans la section <a href="#dormir">découvrir les hébergements</a>).</p>
 
       <a class="btn" href="#formulaire" data-i18n="rsvp.cta">Remplir le formulaire</a>
@@ -147,7 +147,7 @@
         <div>
           <h2 data-i18n="stay.title">Où dormir ?</h2>
           <p class="lead" data-i18n="stay.intro">Des hébergements se trouvent sur place, au Château du Mezo.</p>
-          <p class="lead" data-i18n="stay.checkin"><strong>Check-in à partir de 15h, check-out avant 11h.</strong> Pour toute arrivée plus tôt, vous pouvez nous contacter.</p>
+          <p class="lead" data-i18n="stay.checkin"><strong>Check-in à partir de 15h, check-out avant 12h.</strong> Pour toute arrivée plus tôt ou tout départ plus tard, merci de nous contacter.</p>
         </div>
         <img class="section-head__art section-head__art--house" src="img/faire-part/maison.webp" width="650" height="237" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
@@ -196,7 +196,7 @@
       <div class="center">
         <a class="btn" href="#formulaire" data-i18n="stay.cta">Choisir mon hébergement dans le formulaire</a>
       </div>
-      <p class="stay-other" data-i18n="stay.other">Vous préférez ne pas dormir sur place ? Vous pouvez réserver un hôtel ou un Airbnb à proximité : Vannes et Auray sont les villes les plus proches.</p>
+      <p class="note" style="margin: 1.8rem 0 0" data-i18n="stay.other"><strong>Vous préférez ne pas dormir sur place ?</strong> Vous pouvez réserver un hôtel ou un Airbnb à proximité : Vannes et Auray sont les villes les plus proches.</p>
     </div>
   </section>
 
@@ -217,7 +217,7 @@
       <div class="access">
         <div class="access__row">
           <h3 data-i18n="venue.train">En train</h3>
-          <p data-i18n="venue.trainBody">Depuis Paris, TGV jusqu'à la gare de Vannes (environ 2h45). Comptez ensuite 15 minutes de route jusqu'au Château du Mezo.</p>
+          <p data-i18n="venue.trainBody">Depuis Paris, environ 2h45 en TGV jusqu’à la gare de Vannes puis 15 minutes de voiture jusqu’au château.</p>
         </div>
         <div class="access__row">
           <h3 data-i18n="venue.car">En voiture</h3>
@@ -225,7 +225,7 @@
         </div>
         <div class="access__row">
           <h3 data-i18n="venue.air">En avion</h3>
-          <p data-i18n="venue.airBody">Aéroport de Nantes-Atlantique, puis 1h15 de route. Aéroport de Rennes, puis 1h30 de route.</p>
+          <p data-i18n="venue.airBody">2 options :<br>- Aéroport de Nantes-Atlantique, puis 1h15 de voiture.<br>- Aéroport de Rennes, puis 1h30 de voiture.</p>
         </div>
       </div>
     </div>
@@ -285,7 +285,7 @@
   <!-- ============ CADEAUX ============ -->
   <section class="section section--blue" id="cadeaux">
     <div class="wrap wrap--narrow">
-      <h2 class="center" data-i18n="gifts.title">Liste de cadeaux</h2>
+      <h2 class="center" data-i18n="gifts.title">Liste de mariage</h2>
       <p class="lead center" data-i18n="gifts.intro">On a hâte de fêter ce moment avec vous ! Si vous souhaitez participer à notre cagnotte pour nos projets futurs, vous pouvez cliquer sur le lien ci-dessous.</p>
 
       <div class="gift center">
@@ -296,7 +296,7 @@
 
       <div class="gift">
         <h2 data-i18n="gifts.cagnotteTitle">Sur place</h2>
-        <p data-i18n="gifts.cagnotteBody">Une urne sera disponible au Château du Mezo le jour du mariage.</p>
+        <p data-i18n="gifts.cagnotteBody">Une corbeille sera à votre disposition au Château du Mezo le jour du mariage.</p>
       </div>
 
       <p class="lead center" data-i18n="gifts.thanks">Merci de tout cœur pour votre générosité, et surtout pour votre présence !</p>
@@ -454,7 +454,7 @@
     </fieldset>
   </template>
 
-  <script src="script.js?v=6" charset="utf-8"></script>
+  <script src="script.js?v=16" charset="utf-8"></script>
   <script src="rsvp.js?v=7" charset="utf-8"></script>
 </body>
 </html>
