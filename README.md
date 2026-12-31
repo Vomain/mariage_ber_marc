@@ -12,6 +12,7 @@ Domaine : **marcetberenice.fr**
 | `index.html` | Structure de la page (FR par défaut) |
 | `styles.css` | Thème visuel (palette issue de la charte) |
 | `script.js` | Traductions FR/EN, compte à rebours |
+| `apps-script/sync_form.gs` | Copie du script Google Apps Script qui reçoit les réponses |
 | `CNAME` | Domaine personnalisé pour GitHub Pages |
 | `.nojekyll` | Empêche Jekyll de traiter le site |
 
@@ -26,5 +27,7 @@ Domaine : **marcetberenice.fr**
   `index.html`). Le comportement et les textes FR/EN sont dans `rsvp.js`, le style
   à la fin de `styles.css`. Les réponses sont envoyées à un Google Sheet
   par un script Google Apps Script (adresse : `ENDPOINT` dans `rsvp.js`).
+  `apps-script/sync_form.gs` en est une copie : la modifier ici ne change rien en
+  ligne, il faut coller le code dans Apps Script puis déployer une nouvelle version.
   L'ancienne adresse `/form/` redirige vers `/#formulaire`.
 - **Cagnotte** : lien OnParticipe dans `index.html`.
