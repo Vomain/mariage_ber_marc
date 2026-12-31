@@ -32,7 +32,7 @@
       sitterInfo: "Nous prévoyons une baby-sitter sur place.", age: "Âge",
       presentAt: ["Présent(e) à :", "Présents à :"],
       eachOpen: "Quelqu’un ne vient pas à tout ?", eachClose: "Même présence pour tout le monde", ceremony: "Cérémonie", cocktail: "Cocktail", dinner: "Dîner & soirée", brunch: "Brunch",
-      dietAsk: "Régime particulier ou allergie", addMessage: "+ Ajouter un petit mot pour les mariés",
+      dietAsk: "Régime particulier ou allergie",
       diet: "Régime alimentaire", dietNone: "Pas de régime particulier", vegetarian: "Végétarien", vegan: "Végan",
       noPork: "Sans porc", glutenFree: "Sans gluten", dietOther: "Autre (précisez)",
       allergies: "Allergies ou précisions", remove: "Retirer",
@@ -66,7 +66,7 @@
       sitterInfo: "We plan a babysitter on site.", age: "Age",
       presentAt: ["Attending:", "Attending:"],
       eachOpen: "Is someone not coming to everything?", eachClose: "Same for everyone", ceremony: "Ceremony", cocktail: "Cocktail", dinner: "Dinner & party", brunch: "Brunch",
-      dietAsk: "Special diet or allergy", addMessage: "+ Add a little note for the couple",
+      dietAsk: "Special diet or allergy",
       diet: "Diet", dietNone: "No particular diet", vegetarian: "Vegetarian", vegan: "Vegan",
       noPork: "No pork", glutenFree: "Gluten-free", dietOther: "Other (please specify)",
       allergies: "Allergies or details", remove: "Remove",
@@ -244,11 +244,6 @@
     if (e.target.classList.contains("name")) refreshMoments();
   });
   $("eachToggle").addEventListener("click", function () { setEach(!each); });
-  $("noteOpen").addEventListener("click", function () {
-    $("noteOpen").hidden = true;
-    $("noteField").hidden = false;
-    $("message").focus();
-  });
   form.addEventListener("input", function () { errorShown = ""; renderError(); });
   form.querySelectorAll("[data-add]").forEach(function (b) {
     b.addEventListener("click", function () { add(b.dataset.add); });

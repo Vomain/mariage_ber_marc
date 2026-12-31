@@ -668,7 +668,10 @@ body.modal-open { overflow: hidden; }
 .rsvpform .each:first-child { padding-top: 2px; border-top: 0; }
 .rsvpform .each__name { margin: 0 0 6px; font-weight: 700; color: var(--navy); overflow-wrap: anywhere; }
 .rsvpform__link { font: inherit; font-size: .95rem; color: var(--slate); background: none; border: 0; padding: 6px 0; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.rsvpform__link--note { display: block; margin: 0 0 10px; }
+.rsvpform .rsvpform__note label.field { margin-bottom: 0; }
+#lodgingNote { margin-bottom: 0; }
+.rsvpform .rsvpform__note label > span { font-size: 1.3rem; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+.rsvpform__privacy { margin: 0 0 14px; text-align: center; text-wrap: balance; }
 .rsvpform__add { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
 .rsvpform__add .btn { flex: 1 1 130px; padding-left: 8px; padding-right: 8px; white-space: nowrap; }
 .rsvpform .btn--ghost, .section--accent .rsvpform .btn--ghost { background: #fff; border-color: var(--navy); color: var(--navy); }

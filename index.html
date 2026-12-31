@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
 
@@ -376,32 +376,33 @@
             <button type="button" class="rsvpform__link" id="eachToggle" aria-controls="eachMoments" hidden></button>
           </fieldset>
 
-          <div class="rsvpform__card">
-            <div data-coming>
-              <label class="field"><span data-t="lodging">Hébergement</span>
-                <select id="lodging" autocomplete="off">
-                  <option data-t="lodgingNone">Je ne me loge pas au Château du Mezo</option>
-                  <option data-t="lodges">Les Lodges</option>
-                  <option data-t="farms">Les Farm Houses</option>
-                  <option data-t="lofts">Les Lofts</option>
-                  <option data-t="yurts">Les Yourtes</option>
-                </select>
-              </label>
-              <div class="rsvpform__beds" id="beds" hidden>
-                <label class="field" id="roomsField"><span id="roomsLabel">Chambres (2 personnes par chambre)</span><select id="rooms" autocomplete="off"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
-                <label class="field" id="extraField" hidden><span data-t="extraBeds">Lits supplémentaires (50 €, draps fournis)</span><select id="extraBeds" autocomplete="off"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-                <label class="field" id="babyField" hidden><span data-t="babyBeds">Lits bébé (15 €, sans draps)</span><select id="babyBeds" autocomplete="off"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-                <label class="field" id="bedTypeField"><span data-t="bedType">Type de lit</span><select id="bedType" autocomplete="off"><option data-t="bedDouble">Lit double</option><option data-t="bedTwin">Deux lits séparés</option><option data-t="bedBoth">Les deux, selon les chambres</option></select></label>
-                <p class="rsvpform__small rsvpform__nights" id="loftNote" hidden></p>
-                <p class="rsvpform__small rsvpform__nights" data-t="night">Pour la nuit du samedi 10 au dimanche 11 juillet.</p>
-              </div>
-              <p class="rsvpform__more"><a href="#dormir" data-t="lodgingMore">Voir le détail des hébergements →</a></p>
-              <p class="rsvpform__notice" id="lodgingNote" data-t="lodgingNote" hidden>Nous vous recontacterons pour confirmer votre réservation et vous envoyer le lien de paiement.</p>
+          <div class="rsvpform__card" data-coming>
+            <label class="field"><span data-t="lodging">Hébergement</span>
+              <select id="lodging" autocomplete="off">
+                <option data-t="lodgingNone">Je ne me loge pas au Château du Mezo</option>
+                <option data-t="lodges">Les Lodges</option>
+                <option data-t="farms">Les Farm Houses</option>
+                <option data-t="lofts">Les Lofts</option>
+                <option data-t="yurts">Les Yourtes</option>
+              </select>
+            </label>
+            <div class="rsvpform__beds" id="beds" hidden>
+              <label class="field" id="roomsField"><span id="roomsLabel">Chambres (2 personnes par chambre)</span><select id="rooms" autocomplete="off"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+              <label class="field" id="extraField" hidden><span data-t="extraBeds">Lits supplémentaires (50 €, draps fournis)</span><select id="extraBeds" autocomplete="off"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+              <label class="field" id="babyField" hidden><span data-t="babyBeds">Lits bébé (15 €, sans draps)</span><select id="babyBeds" autocomplete="off"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+              <label class="field" id="bedTypeField"><span data-t="bedType">Type de lit</span><select id="bedType" autocomplete="off"><option data-t="bedDouble">Lit double</option><option data-t="bedTwin">Deux lits séparés</option><option data-t="bedBoth">Les deux, selon les chambres</option></select></label>
+              <p class="rsvpform__small rsvpform__nights" id="loftNote" hidden></p>
+              <p class="rsvpform__small rsvpform__nights" data-t="night">Pour la nuit du samedi 10 au dimanche 11 juillet.</p>
             </div>
-            <button type="button" class="rsvpform__link rsvpform__link--note" id="noteOpen" data-t="addMessage">+ Ajouter un petit mot pour les mariés</button>
-            <label class="field" id="noteField" hidden><span data-t="message">Un petit mot pour les mariés</span><textarea id="message" autocomplete="off" rows="3" maxlength="1000"></textarea></label>
-            <p class="rsvpform__small" data-t="privacy">Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.</p>
+            <p class="rsvpform__more"><a href="#dormir" data-t="lodgingMore">Voir le détail des hébergements →</a></p>
+            <p class="rsvpform__notice" id="lodgingNote" data-t="lodgingNote" hidden>Nous vous recontacterons pour confirmer votre réservation et vous envoyer le lien de paiement.</p>
           </div>
+
+          <div class="rsvpform__card rsvpform__note">
+            <label class="field"><span data-t="message">Un petit mot pour les mariés</span><textarea id="message" autocomplete="off" rows="3" maxlength="1000"></textarea></label>
+          </div>
+
+          <p class="rsvpform__small rsvpform__privacy" data-t="privacy">Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.</p>
 
           <p class="rsvpform__error" id="error" role="alert"></p>
           <input type="text" name="hpcheck" id="hpcheck" class="hp" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore aria-hidden="true" />
@@ -481,6 +482,6 @@
   </template>
 
   <script src="script.js?v=22" charset="utf-8"></script>
-  <script src="rsvp.js?v=15" charset="utf-8"></script>
+  <script src="rsvp.js?v=16" charset="utf-8"></script>
 </body>
 </html>
