@@ -18,7 +18,8 @@
       lodges: "Les Lodges", farms: "Les Farm Houses", lofts: "Les Lofts", yurts: "Les Yourtes",
       lodgingMore: "Voir le détail des hébergements →",
       lodgingNote: "Nous vous recontacterons pour confirmer votre réservation et vous envoyer le lien de paiement.",
-      rooms: ["", "Chambres (2 personnes par chambre)", "Chambres (2 personnes par chambre)", "Lits", "Yourtes (jusqu’à 4 personnes)"],
+      rooms: ["", "Chambres (2 personnes par chambre)", "Chambres (2 personnes par chambre)", "", "Yourtes (jusqu’à 4 personnes)"],
+      loftBeds: ["Un lit simple par personne.", "Un lit simple par personne, soit {n} lits.", " (hors lit bébé)"],
       extraBeds: "Lits supplémentaires (50 €, draps fournis)",
       babyBeds: "Lits bébé (15 €, sans draps)",
       bedType: "Type de lit", bedDouble: "Lit double", bedTwin: "Deux lits séparés", bedBoth: "Les deux, selon les chambres",
@@ -49,7 +50,8 @@
       lodges: "The Lodges", farms: "The Farm Houses", lofts: "The Lofts", yurts: "The Yurts",
       lodgingMore: "See accommodation details →",
       lodgingNote: "We will get back to you to confirm your booking and send you the payment link.",
-      rooms: ["", "Rooms (2 people per room)", "Rooms (2 people per room)", "Beds", "Yurts (up to 4 people)"],
+      rooms: ["", "Rooms (2 people per room)", "Rooms (2 people per room)", "", "Yurts (up to 4 people)"],
+      loftBeds: ["One single bed per person.", "One single bed per person: {n} beds.", " (not counting cots)"],
       extraBeds: "Extra beds (€50, sheets included)",
       babyBeds: "Baby cots (€15, no sheets)",
       bedType: "Bed type", bedDouble: "Double bed", bedTwin: "Two single beds", bedBoth: "Both, depending on the room",
@@ -125,7 +127,13 @@
   // Le Mezo ne propose le lit supplémentaire que dans les chambres des Farm Houses (2e choix) : un par chambre au plus.
   // Type de lit : sans objet dans les lofts (réservés au lit) ; « les deux » seulement à partir de deux chambres (une yourte en a deux).
   var BEDS_FR = ["Double", "Twin", "Double et twin"];
-  function hasBedType() { return $("lodging").selectedIndex !== 3; }
+  function isLoft() { return $("lodging").selectedIndex === 3; }
+  function hasBedType() { return !isLoft(); }
+  // Lofts : un lit simple par personne, donc rien à demander ; un enfant en lit bébé n'en prend pas.
+  function loftBeds() {
+    var kids = people.querySelectorAll('.person[data-type="child"]').length;
+    return Math.max(1, people.children.length - Math.min(kids, Number($("babyBeds").value)));
+  }
   function takesExtraBed() { return $("lodging").selectedIndex === 2; }
   function refreshBeds() {
     var i = $("lodging").selectedIndex;
@@ -142,7 +150,12 @@
     form.querySelector('[data-t="phone"]').textContent = t(coming() && i > 0 ? "phoneStay" : "phone");
     $("lodgingNote").hidden = i <= 0;
     $("roomsLabel").textContent = t("rooms")[i] || t("rooms")[1];
+    $("roomsField").hidden = isLoft();
     $("babyField").hidden = !hasChild();
+    var n = loftBeds();
+    $("loftNote").hidden = !isLoft();
+    $("loftNote").textContent = t("loftBeds")[n > 1 ? 1 : 0].replace("{n}", n)
+      .replace(/\.$/, (n < people.children.length ? t("loftBeds")[2] : "") + ".");
   }
 
   function renderDone() {
@@ -185,7 +198,7 @@
 
   form.addEventListener("change", function (e) {
     if (e.target.name === "venue") { $("details").hidden = false; refresh(); }
-    if (e.target.id === "lodging" || e.target.id === "rooms") refreshBeds();
+    if (["lodging", "rooms", "babyBeds"].indexOf(e.target.id) !== -1) refreshBeds();
   });
   form.addEventListener("input", function () { errorShown = ""; renderError(); });
   form.querySelectorAll("[data-add]").forEach(function (b) {
@@ -232,7 +245,7 @@
       email: email.value.trim(),
       phone: $("phone").value.trim(),
       lodging: yes ? LODGING_FR[$("lodging").selectedIndex] || "" : "",
-      rooms: stays ? Number($("rooms").value) : "",
+      rooms: stays ? (isLoft() ? loftBeds() : Number($("rooms").value)) : "",
       extraBeds: stays && takesExtraBed() ? Number($("extraBeds").value) : "",
       babyBeds: stays && hasChild() ? Number($("babyBeds").value) : "",
       bedType: stays && hasBedType() ? BEDS_FR[$("bedType").selectedIndex] : "",
