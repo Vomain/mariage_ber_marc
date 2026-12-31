@@ -652,7 +652,7 @@ body.modal-open { overflow: hidden; }
 .rsvpform__add .btn { flex: 1 1 220px; }
 .rsvpform .btn--ghost, .section--accent .rsvpform .btn--ghost { background: #fff; border-color: var(--navy); color: var(--navy); }
 .rsvpform .btn--ghost:hover, .section--accent .rsvpform .btn--ghost:hover { background: var(--navy); color: #fffaf0; }
-.rsvpform__beds { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; align-items: end; }
+.rsvpform__beds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 0 16px; align-items: end; }
 .rsvpform__nights { grid-column: 1 / -1; order: -1; margin: 0 0 12px; }
 .rsvpform__send { display: block; width: 100%; }
 .rsvpform__small { font-size: .9rem; color: var(--muted); margin: 0 0 8px; }
