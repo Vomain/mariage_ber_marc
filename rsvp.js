@@ -236,8 +236,6 @@
       extraBeds: stays && takesExtraBed() ? Number($("extraBeds").value) : "",
       babyBeds: stays && hasChild() ? Number($("babyBeds").value) : "",
       bedType: stays && hasBedType() ? BEDS_FR[$("bedType").selectedIndex] : "",
-      // Une seule nuit possible, celle du mariage.
-      nights: stays ? { before: false, day: true, after: false } : {},
       // Un seul mot : il part dans la colonne « messageB » attendue par le script.
       messageB: $("message").value.trim(),
       messageM: "",
