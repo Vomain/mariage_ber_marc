@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
 
@@ -379,12 +379,7 @@
                 <label class="field" id="extraField" hidden><span data-t="extraBeds">Lits supplémentaires (draps fournis, 50 € par nuit)</span><select id="extraBeds" autocomplete="off"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
                 <label class="field" id="babyField" hidden><span data-t="babyBeds">Lits bébé (sans draps, 15 € par nuit)</span><select id="babyBeds" autocomplete="off"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
                 <label class="field" id="bedTypeField"><span data-t="bedType">Type de lit</span><select id="bedType" autocomplete="off"><option data-t="bedDouble">Lit double</option><option data-t="bedTwin">Deux lits séparés</option><option data-t="bedBoth">Les deux, selon les chambres</option></select></label>
-                <div class="rsvpform__nights" role="group" aria-labelledby="nightsLabel">
-                  <p class="rsvpform__small" id="nightsLabel" data-t="nights">Nuits souhaitées :</p>
-                  <label class="check"><input type="checkbox" id="nightBefore" /> <span data-t="nightBefore">Vendredi 9 juillet (si disponible)</span></label>
-                  <label class="check"><input type="checkbox" id="nightDay" checked /> <span data-t="nightDay">Samedi 10 juillet</span></label>
-                  <label class="check"><input type="checkbox" id="nightAfter" /> <span data-t="nightAfter">Dimanche 11 juillet</span></label>
-                </div>
+                <p class="rsvpform__small rsvpform__nights" data-t="night">Pour la nuit du samedi 10 au dimanche 11 juillet.</p>
               </div>
               <p class="rsvpform__more"><a href="#dormir" data-t="lodgingMore">Voir le détail des hébergements →</a></p>
               <p class="rsvpform__notice" id="lodgingNote" data-t="lodgingNote" hidden>Nous vous recontacterons pour confirmer votre réservation et vous envoyer le lien de paiement.</p>
@@ -468,6 +463,6 @@
   </template>
 
   <script src="script.js?v=22" charset="utf-8"></script>
-  <script src="rsvp.js?v=9" charset="utf-8"></script>
+  <script src="rsvp.js?v=10" charset="utf-8"></script>
 </body>
 </html>

@@ -22,9 +22,8 @@
       extraBeds: "Lits supplémentaires (draps fournis, 50 € par nuit)",
       babyBeds: "Lits bébé (sans draps, 15 € par nuit)",
       bedType: "Type de lit", bedDouble: "Lit double", bedTwin: "Deux lits séparés", bedBoth: "Les deux, selon les chambres",
-      nights: "Nuits souhaitées :", nightBefore: "Vendredi 9 juillet (si disponible)", nightDay: "Samedi 10 juillet", nightAfter: "Dimanche 11 juillet",
+      night: "Pour la nuit du samedi 10 au dimanche 11 juillet.",
       errorPhone: "Indiquez un numéro de téléphone : il nous sert à organiser votre hébergement.",
-      errorNights: "Choisissez au moins une nuit pour votre hébergement.",
       message: "Un petit mot pour les mariés",
       privacy: "Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.",
       send: "Envoyer ma réponse",
@@ -54,9 +53,8 @@
       extraBeds: "Extra beds (sheets included, €50 per night)",
       babyBeds: "Baby cots (without sheets, €15 per night)",
       bedType: "Bed type", bedDouble: "Double bed", bedTwin: "Two single beds", bedBoth: "Both, depending on the room",
-      nights: "Nights:", nightBefore: "Friday 9 July (subject to availability)", nightDay: "Saturday 10 July", nightAfter: "Sunday 11 July",
+      night: "For the night of Saturday 10 to Sunday 11 July.",
       errorPhone: "Please enter a phone number: we need it to arrange your accommodation.",
-      errorNights: "Please choose at least one night for your stay.",
       message: "A little note for the couple",
       privacy: "Your answers, allergies included, will only be used to organise the wedding.",
       send: "Send my answer",
@@ -222,10 +220,6 @@
       $("phone").focus();
       return;
     }
-    if (stays && !$("nightBefore").checked && !$("nightDay").checked && !$("nightAfter").checked) {
-      errorShown = "errorNights"; renderError();
-      return;
-    }
     // Gardé sur l'appareil pour préremplir d'autres champs du site.
     try { localStorage.setItem("wedding-guest-name", names[0]); } catch (e) {}
     // Le script ignore les envois dont le champ piège est rempli tout en répondant « ok » :
@@ -242,7 +236,8 @@
       extraBeds: stays && takesExtraBed() ? Number($("extraBeds").value) : "",
       babyBeds: stays && hasChild() ? Number($("babyBeds").value) : "",
       bedType: stays && hasBedType() ? BEDS_FR[$("bedType").selectedIndex] : "",
-      nights: stays ? { before: $("nightBefore").checked, day: $("nightDay").checked, after: $("nightAfter").checked } : {},
+      // Une seule nuit possible, celle du mariage.
+      nights: stays ? { before: false, day: true, after: false } : {},
       // Un seul mot : il part dans la colonne « messageB » attendue par le script.
       messageB: $("message").value.trim(),
       messageM: "",
