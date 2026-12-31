@@ -861,3 +861,13 @@ body { font-variant-numeric: lining-nums; }
 /* questions : fond uni */
 #faq::before { content: none; }
 .faq summary { font-size: var(--t-item); font-weight: 600; }
+
+/* aperçu du logement choisi, dans le formulaire */
+.staypeek { display: flex; align-items: stretch; width: 100%; margin: 0 0 18px; padding: 0; overflow: hidden; border: 1px solid var(--hair); border-radius: 4px; background: #fff; color: var(--navy); font: inherit; text-align: left; cursor: pointer; }
+.staypeek[hidden] { display: none; }
+.staypeek img { flex: none; width: 38%; max-width: 180px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.staypeek__text { display: flex; flex: 1; min-width: 0; flex-direction: column; justify-content: center; gap: 6px; padding: 10px 16px; font-size: var(--t-small); line-height: 1.35; }
+.staypeek__price strong { display: block; font-size: var(--t-item); font-weight: 600; }
+.staypeek__price small { display: block; font-size: var(--t-small); color: var(--muted); }
+.staypeek__more { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 480px) { .staypeek img { width: 34%; } .staypeek__text { padding: 10px 6px 10px 12px; } }

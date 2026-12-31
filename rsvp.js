@@ -18,7 +18,7 @@
       lodges: "Les Lodges", farms: "Les Farm Houses", lofts: "Les Lofts", yurts: "Les Yourtes",
       lodgingMore: "Voir le détail",
       lodgingNote: "Nous vous recontacterons pour confirmer votre réservation et vous envoyer le lien de paiement.",
-      rooms: ["", "Chambres (2 personnes par chambre)", "Chambres (2 personnes par chambre)", "", "Yourtes (jusqu’à 4 personnes)"],
+      rooms: ["", "Chambres", "Chambres", "", "Yourtes"],
       loftBeds: ["Un lit simple par personne.", "Un lit simple par personne, soit {n} lits.", " (hors lit bébé)"],
       extraBeds: "Lits supplémentaires (50 €, draps fournis)",
       babyBeds: "Lits bébé (15 €, sans draps)",
@@ -52,7 +52,7 @@
       lodges: "The Lodges", farms: "The Farm Houses", lofts: "The Lofts", yurts: "The Yurts",
       lodgingMore: "See details",
       lodgingNote: "We will get back to you to confirm your booking and send you the payment link.",
-      rooms: ["", "Rooms (2 people per room)", "Rooms (2 people per room)", "", "Yurts (up to 4 people)"],
+      rooms: ["", "Rooms", "Rooms", "", "Yurts"],
       loftBeds: ["One single bed per person.", "One single bed per person: {n} beds.", " (not counting cots)"],
       extraBeds: "Extra beds (€50, sheets included)",
       babyBeds: "Baby cots (€15, no sheets)",
@@ -177,6 +177,20 @@
     return Math.max(1, people.children.length - Math.min(kids, Number($("babyBeds").value)));
   }
   function takesExtraBed() { return $("lodging").selectedIndex === 2; }
+  // Aperçu du logement choisi : photo et prix repris des cartes « Où dormir ? », pour n'avoir qu'un endroit à modifier.
+  function stayButton(i) {
+    return document.querySelector('[data-stay="' + ["", "lodges", "farms", "lofts", "yurts"][i] + '"]');
+  }
+  function refreshPeek(i) {
+    var btn = i > 0 && stayButton(i), card = btn && btn.closest(".card");
+    $("stayPeek").hidden = !card;
+    $("lodgingLink").hidden = !!card;
+    if (!card) return;
+    $("stayPeekImg").src = card.querySelector("img").getAttribute("src");
+    $("stayPeekPrice").innerHTML = card.querySelector(".card__price").innerHTML;
+  }
+  $("stayPeek").addEventListener("click", function () { stayButton($("lodging").selectedIndex).click(); });
+
   function refreshBeds() {
     var i = $("lodging").selectedIndex;
     var extra = $("extraBeds"), max = Number($("rooms").value);
@@ -188,10 +202,11 @@
     type.options[2].hidden = type.options[2].disabled = !both;
     if (!both && type.selectedIndex === 2) type.selectedIndex = 0;
     $("beds").hidden = i <= 0;
+    refreshPeek(i);
     // Le Mezo demande un téléphone pour chaque chambre : obligatoire seulement avec un hébergement.
     setLabel(form.querySelector('[data-t="phone"]'), t(coming() && i > 0 ? "phoneStay" : "phone"));
     $("lodgingNote").hidden = i <= 0;
-    setLabel($("roomsLabel"), t("rooms")[i] || t("rooms")[1]);
+    $("roomsLabel").textContent = t("rooms")[i] || t("rooms")[1];
     $("roomsField").hidden = isLoft();
     $("babyField").hidden = !hasChild();
     var n = loftBeds();
