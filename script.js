@@ -34,8 +34,8 @@
       "countdown.secs": "secondes",
 
       "rsvp.title": "Serez-vous là ?",
-      "rsvp.lead": "Merci de nous confirmer votre présence en remplissant le formulaire ci-dessous avant le <strong>14 février 2027</strong>.",
-      "rsvp.stay": "Vous pourrez également y choisir votre hébergement (plus d’informations dans la section <a href=\"#dormir\">découvrir les hébergements</a>).",
+      "rsvp.lead": "Merci de nous confirmer votre présence en remplissant le formulaire ci-dessous avant le <strong>14 février 2027</strong>.",
+      "rsvp.stay": "<span class=\"phrase\">Vous pourrez également y choisir votre hébergement</span> <span class=\"phrase\">(plus d’informations dans la section <a href=\"#dormir\">découvrir les hébergements</a>).</span>",
       "rsvp.cta": "Remplir le formulaire",
       "form.title": "Serez-vous présents ?",
       "form.deadline": "Merci de répondre avant le <strong>14 février 2027</strong>.",
@@ -67,7 +67,7 @@
 
       "stay.title": "Où dormir ?",
       "stay.intro": "Des hébergements se trouvent sur place, au Château du Mezo.",
-      "stay.checkin": "<strong>Check-in à partir de 15h, check-out avant 12h.</strong> Pour toute arrivée plus tôt ou tout départ plus tard, merci de nous contacter.",
+      "stay.checkin": "<span class=\"phrase\"><strong>Check-in à partir de 15h, check-out avant 12h.</strong></span> <span class=\"phrase\">Pour toute arrivée plus tôt ou tout départ plus tard, merci de nous contacter.</span>",
       "stay.lodges": "Les Lodges",
       "stay.lodgesDesc": "7 lodges - 1 à 7 chambres/lodge, environ 70 personnes.",
       "stay.lodgesPrice": "<strong>220 €</strong> par chambre et par nuit<small>2 personnes par chambre</small>",
@@ -97,11 +97,11 @@
       "venue.carBody": "De Paris, comptez environ 4h30 à 5h par l'autoroute. Un parking est disponible sur place.",
       "venue.air": "En avion",
       "venue.airBody": "2 options :<br>- Aéroport de Nantes-Atlantique, puis 1h15 de voiture.<br>- Aéroport de Rennes, puis 1h30 de voiture.",
-      "venue.mapLink": "Ouvrir dans Google Maps →",
+      "venue.mapLink": "Ouvrir dans Google Maps →",
       "venue.mapSub": "À 10 minutes de Vannes",
 
       "visit.title": "Que faire dans les environs ?",
-      "visit.intro": "Vous venez de loin ? Voici quelques idées pour profiter du Morbihan autour du mariage. Et si vraiment vous le voulez, vous pouvez même aller dans le Finistère !",
+      "visit.intro": "<span class=\"phrase\">Vous venez de loin ?</span> <span class=\"phrase\">Voici quelques idées pour profiter du Morbihan autour du mariage.</span> <span class=\"phrase\">Et si vraiment vous le voulez, vous pouvez même aller dans le Finistère !</span>",
       "visit.noPhoto": "[Photo à ajouter]",
       "visit.vannes": "Cité médiévale pleine de charme : remparts, port, ruelles pavées et marché. À 10 minutes du Château du Mezo.",
       "visit.golfe": "Îles et îlots par dizaines, balades en bateau au départ de Vannes. Un paysage unique.",
@@ -112,7 +112,7 @@
 
 
       "gifts.title": "Liste de mariage",
-      "gifts.intro": "On a hâte de fêter ce moment avec vous ! Si vous souhaitez participer à notre cagnotte pour nos projets futurs, vous pouvez cliquer sur le lien ci-dessous.",
+      "gifts.intro": "<span class=\"phrase\">On a hâte de fêter ce moment avec vous !</span> <span class=\"phrase\">Si vous souhaitez participer à notre cagnotte pour nos projets futurs, vous pouvez cliquer sur le lien ci-dessous.</span>",
       "gifts.cagnotteOnline": "Cagnotte en ligne",
       "gifts.cta": "Participer à la cagnotte",
       "gifts.fees": "<strong>À ne pas oublier :</strong> au moment du paiement, cliquez sur « Moduler le montant » pour ne pas payer de frais de commission.",
@@ -135,7 +135,7 @@
       "footer.tagline": "Au plaisir de vous retrouver en Bretagne",
       "footer.note": "Une question ? Écrivez-nous à <a href=\"mailto:contact@marcetberenice.fr\">contact@marcetberenice.fr</a>",
       "contact.title": "Une question ?",
-      "contact.body": "Vous ne trouvez pas la réponse ? Écrivez-nous, nous vous répondrons avec plaisir.",
+      "contact.body": "<span class=\"phrase\">Vous ne trouvez pas la réponse ?</span> <span class=\"phrase\">Écrivez-nous, nous vous répondrons avec plaisir.</span>",
       "lang.next": "EN"
     },
 
@@ -160,8 +160,8 @@
       "countdown.secs": "seconds",
 
       "rsvp.title": "Will you be there?",
-      "rsvp.lead": "Please confirm your attendance by filling in the form below before <strong>14 February 2027</strong>.",
-      "rsvp.stay": "You can also choose your accommodation there (more information in the <a href=\"#dormir\">accommodation</a> section).",
+      "rsvp.lead": "Please confirm your attendance by filling in the form below before <strong>14 February 2027</strong>.",
+      "rsvp.stay": "<span class=\"phrase\">You can also choose your accommodation there</span> <span class=\"phrase\">(more information in the <a href=\"#dormir\">accommodation</a> section).</span>",
       "rsvp.cta": "Fill in the form",
       "form.title": "Will you be joining us?",
       "form.deadline": "Please reply before <strong>14 February 2027</strong>.",
@@ -193,7 +193,7 @@
 
       "stay.title": "Where to stay?",
       "stay.intro": "Accommodation is available on site, at the Château du Mezo.",
-      "stay.checkin": "<strong>Check-in from 3:00 pm, check-out before noon.</strong> If you would like to arrive earlier or leave later, please contact us.",
+      "stay.checkin": "<span class=\"phrase\"><strong>Check-in from 3:00 pm, check-out before noon.</strong></span> <span class=\"phrase\">If you would like to arrive earlier or leave later, please contact us.</span>",
       "stay.lodges": "The Lodges",
       "stay.lodgesDesc": "7 lodges - 1 to 7 rooms/lodge, about 70 people.",
       "stay.lodgesPrice": "<strong>€220</strong> per room, per night<small>2 people per room</small>",
@@ -223,11 +223,11 @@
       "venue.carBody": "From Paris, allow about 4h30 to 5h via the motorway. Parking is available on site.",
       "venue.air": "By plane",
       "venue.airBody": "2 options:<br>- Nantes-Atlantique airport, then a 1h15 drive.<br>- Rennes airport, then a 1h30 drive.",
-      "venue.mapLink": "Open in Google Maps →",
+      "venue.mapLink": "Open in Google Maps →",
       "venue.mapSub": "10 minutes from Vannes",
 
       "visit.title": "What to do nearby?",
-      "visit.intro": "Coming from far away? Here are a few ideas to enjoy Morbihan around the wedding. And if you really want to, you can even go to Finistère!",
+      "visit.intro": "<span class=\"phrase\">Coming from far away?</span> <span class=\"phrase\">Here are a few ideas to enjoy Morbihan around the wedding.</span> <span class=\"phrase\">And if you really want to, you can even go to Finistère!</span>",
       "visit.noPhoto": "[Photo to add]",
       "visit.vannes": "A charming medieval town: ramparts, harbour, cobbled lanes and a market. 10 minutes from the Château du Mezo.",
       "visit.golfe": "Dozens of islands and islets, boat trips from Vannes. A unique landscape.",
@@ -238,7 +238,7 @@
 
 
       "gifts.title": "Wedding list",
-      "gifts.intro": "We can't wait to celebrate this moment with you! If you would like to contribute to our fund for our future projects, please use the link below.",
+      "gifts.intro": "<span class=\"phrase\">We can't wait to celebrate this moment with you!</span> <span class=\"phrase\">If you would like to contribute to our fund for our future projects, please use the link below.</span>",
       "gifts.cagnotteOnline": "Online fund",
       "gifts.cta": "Contribute to the fund",
       "gifts.fees": "<strong>Please remember:</strong> at checkout, click on “Moduler le montant” (adjust the amount) so you don't pay any commission fee.",
@@ -261,7 +261,7 @@
       "footer.tagline": "Looking forward to seeing you in Brittany",
       "footer.note": "Any questions? Write to us at <a href=\"mailto:contact@marcetberenice.fr\">contact@marcetberenice.fr</a>",
       "contact.title": "Any questions?",
-      "contact.body": "Can't find the answer? Write to us, we will be happy to help.",
+      "contact.body": "<span class=\"phrase\">Can't find the answer?</span> <span class=\"phrase\">Write to us, we will be happy to help.</span>",
       "lang.next": "FR"
     }
   };
