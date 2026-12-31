@@ -873,3 +873,5 @@ body { font-variant-numeric: lining-nums; }
 @media (max-width: 480px) { .staypeek img { width: 34%; } .staypeek__text { padding: 10px 6px 10px 12px; } }
 /* « Merci » reçoit le focus pour les lecteurs d’écran, sans cadre noir */
 .rsvpform__done:focus { outline: none; }
+.rsvpform__tight { grid-column: 1 / -1; margin: 0 0 14px; font-size: var(--t-small); font-weight: 600; line-height: 1.45; color: var(--navy); }
+.rsvpform__tight[hidden] { display: none; }

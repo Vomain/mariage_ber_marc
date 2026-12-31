@@ -19,6 +19,7 @@
       lodgingMore: "Voir le détail",
       lodgingNote: "Nous vous recontacterons pour confirmer votre réservation et vous envoyer le lien de paiement.",
       rooms: ["", "Chambres", "Chambres", "", "Yourtes"],
+      tight: ["{p} personnes pour {c} places : pensez à ajouter ", " ou ", "une chambre", "une yourte", "un lit supplémentaire", "un lit bébé"],
       loftBeds: ["Un lit simple par personne.", "Un lit simple par personne, soit {n} lits.", " (hors lit bébé)"],
       extraBeds: "Lits supplémentaires (50 €, draps fournis)",
       babyBeds: "Lits bébé (15 €, sans draps)",
@@ -53,6 +54,7 @@
       lodgingMore: "See details",
       lodgingNote: "We will get back to you to confirm your booking and send you the payment link.",
       rooms: ["", "Rooms", "Rooms", "", "Yurts"],
+      tight: ["{p} people for {c} places: consider adding ", " or ", "a room", "a yurt", "an extra bed", "a baby cot"],
       loftBeds: ["One single bed per person.", "One single bed per person: {n} beds.", " (not counting cots)"],
       extraBeds: "Extra beds (€50, sheets included)",
       babyBeds: "Baby cots (€15, no sheets)",
@@ -213,6 +215,16 @@
     var baby = $("babyBeds"), kids = people.querySelectorAll('.person[data-type="child"]').length;
     Array.prototype.forEach.call(baby.options, function (o, n) { o.hidden = o.disabled = n > kids; });
     if (baby.selectedIndex > kids) baby.selectedIndex = kids;
+    // Plus de monde que de places : on le signale, sans bloquer l'envoi.
+    var cots = Math.min(kids, baby.selectedIndex), extras = takesExtraBed() ? extra.selectedIndex : 0;
+    var sleepers = people.children.length - cots, places = max * (i === 4 ? 4 : 2) + extras, w = t("tight");
+    $("tightNote").hidden = i <= 0 || isLoft() || sleepers <= places;
+    var ideas = [w[i === 4 ? 3 : 2]];
+    if (takesExtraBed() && extras < Math.min(max, 5)) ideas.push(w[4]);
+    if (cots < kids) ideas.push(w[5]);
+    var tight = $("tightNote").hidden ? "" : w[0].replace("{p}", sleepers).replace("{c}", places)
+      + (ideas.length > 2 ? ideas.slice(0, -1).join(", ") + w[1] + ideas[ideas.length - 1] : ideas.join(w[1])) + ".";
+    if ($("tightNote").textContent !== tight) $("tightNote").textContent = tight;
     var n = loftBeds();
     $("loftNote").hidden = !isLoft();
     $("loftNote").textContent = t("loftBeds")[n > 1 ? 1 : 0].replace("{n}", n)
@@ -263,7 +275,7 @@
 
   form.addEventListener("change", function (e) {
     if (e.target.name === "venue") { $("details").hidden = false; refresh(); }
-    if (["lodging", "rooms", "babyBeds"].indexOf(e.target.id) !== -1) refreshBeds();
+    if (["lodging", "rooms", "extraBeds", "babyBeds"].indexOf(e.target.id) !== -1) refreshBeds();
     if (e.target.classList.contains("ask")) refreshDiet(e.target.closest(".person"));
     if (e.target.classList.contains("name")) refreshMoments();
   });
