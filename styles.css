@@ -641,7 +641,15 @@ body.modal-open { overflow: hidden; }
 .rsvpform__choice label:has(input:checked) { background: var(--navy); color: #fffaf0; }
 .rsvpform__choice label:has(input:checked) input { accent-color: var(--butter); }
 .rsvpform label.field { display: block; margin-bottom: 14px; }
-.rsvpform label.field > span { display: block; margin-bottom: 4px; font-size: .95rem; color: var(--muted); }
+/* trois niveaux : titre de l'encart, libellé d'un champ, précision */
+.rsvpform__title, .rsvpform .rsvpform__note label.field > span { display: block; margin: 0 0 8px; font-size: 1.3rem; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.rsvpform label.field > span { display: block; margin-bottom: 4px; font-size: 1rem; font-weight: 600; color: var(--navy); }
+.rsvpform label.field > span small { margin-left: 2px; font-size: .9rem; font-weight: 400; color: var(--muted); }
+.rsvpform__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.rsvpform__head .rsvpform__title { margin: 0; }
+.rsvpform__head .rsvpform__link { flex: none; padding: 0; color: var(--muted); }
+.rsvpform__sub { margin: 0 0 10px; font-size: .95rem; font-style: italic; color: var(--muted); }
+.rsvpform div.field { margin-bottom: 14px; }
 .rsvpform input:not([type=checkbox]):not([type=radio]), .rsvpform select, .rsvpform textarea { display: block; width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: #fff; border: 1px solid rgba(38, 56, 92, .3); border-radius: var(--radius); padding: 10px 12px; }
 .rsvpform input:focus-visible, .rsvpform select:focus-visible, .rsvpform textarea:focus-visible { outline: 2px solid var(--slate); outline-offset: 1px; }
 .rsvpform input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--navy); vertical-align: -2px; margin: 0 8px 0 0; }
@@ -670,17 +678,15 @@ body.modal-open { overflow: hidden; }
 .rsvpform__link { font: inherit; font-size: .95rem; color: var(--slate); background: none; border: 0; padding: 6px 0; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .rsvpform .rsvpform__note label.field { margin-bottom: 0; }
 #lodgingNote { margin-bottom: 0; }
-.rsvpform .rsvpform__note label > span { font-size: 1.3rem; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
 .rsvpform__privacy { margin: 0 0 14px; text-align: center; text-wrap: balance; }
 .rsvpform__add { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
 .rsvpform__add .btn { flex: 1 1 130px; padding-left: 8px; padding-right: 8px; white-space: nowrap; }
 .rsvpform .btn--ghost, .section--accent .rsvpform .btn--ghost { background: #fff; border-color: var(--navy); color: var(--navy); }
 .rsvpform .btn--ghost:hover, .section--accent .rsvpform .btn--ghost:hover { background: var(--navy); color: #fffaf0; }
 .rsvpform__beds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 0 16px; align-items: end; }
-.rsvpform__nights { grid-column: 1 / -1; order: -1; margin: 0 0 12px; }
+.rsvpform__nights { grid-column: 1 / -1; order: -1; margin: 0 0 14px; color: var(--navy); }
 .rsvpform__send { display: block; width: 100%; }
 .rsvpform__small { font-size: .9rem; color: var(--muted); margin: 0 0 8px; }
-.rsvpform__more { margin: -4px 0 16px; font-size: .95rem; }
 .rsvpform__error { color: #9b2226; margin: 0 0 12px; }
 .rsvpform__error:empty { display: none; }
 .rsvpform .person__remove { font: inherit; font-size: .95rem; color: var(--muted); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; flex: none; }

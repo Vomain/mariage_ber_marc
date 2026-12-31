@@ -364,8 +364,8 @@
           </div>
 
           <fieldset class="rsvpform__card" data-coming>
-            <legend class="sr-only" id="presentLegend"></legend>
-            <p class="rsvpform__small" id="presentAt" aria-hidden="true">Présent(e) à :</p>
+            <legend class="sr-only" data-t="presentAt">Présence</legend>
+            <p class="rsvpform__title" id="presentAt" data-t="presentAt" aria-hidden="true">Présence</p>
             <div class="moments" id="groupMoments">
               <label class="check"><input type="checkbox" checked /> <span data-t="ceremony">Cérémonie</span></label>
               <label class="check"><input type="checkbox" checked /> <span data-t="cocktail">Cocktail</span></label>
@@ -377,7 +377,12 @@
           </fieldset>
 
           <div class="rsvpform__card" data-coming>
-            <label class="field"><span data-t="lodging">Hébergement</span>
+            <div class="rsvpform__head">
+              <label class="rsvpform__title" for="lodging" data-t="lodging">Hébergement</label>
+              <a class="rsvpform__link" href="#dormir" data-t="lodgingMore">Voir le détail</a>
+            </div>
+            <p class="rsvpform__sub" data-t="night">Nuit du samedi 10 au dimanche 11 juillet</p>
+            <div class="field">
               <select id="lodging" autocomplete="off">
                 <option data-t="lodgingNone">Je ne me loge pas au Château du Mezo</option>
                 <option data-t="lodges">Les Lodges</option>
@@ -385,16 +390,14 @@
                 <option data-t="lofts">Les Lofts</option>
                 <option data-t="yurts">Les Yourtes</option>
               </select>
-            </label>
+            </div>
             <div class="rsvpform__beds" id="beds" hidden>
               <label class="field" id="roomsField"><span id="roomsLabel">Chambres (2 personnes par chambre)</span><select id="rooms" autocomplete="off"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
               <label class="field" id="extraField" hidden><span data-t="extraBeds">Lits supplémentaires (50 €, draps fournis)</span><select id="extraBeds" autocomplete="off"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
               <label class="field" id="babyField" hidden><span data-t="babyBeds">Lits bébé (15 €, sans draps)</span><select id="babyBeds" autocomplete="off"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
               <label class="field" id="bedTypeField"><span data-t="bedType">Type de lit</span><select id="bedType" autocomplete="off"><option data-t="bedDouble">Lit double</option><option data-t="bedTwin">Deux lits séparés</option><option data-t="bedBoth">Les deux, selon les chambres</option></select></label>
-              <p class="rsvpform__small rsvpform__nights" id="loftNote" hidden></p>
-              <p class="rsvpform__small rsvpform__nights" data-t="night">Pour la nuit du samedi 10 au dimanche 11 juillet.</p>
+              <p class="rsvpform__nights" id="loftNote" hidden></p>
             </div>
-            <p class="rsvpform__more"><a href="#dormir" data-t="lodgingMore">Voir le détail des hébergements →</a></p>
             <p class="rsvpform__notice" id="lodgingNote" data-t="lodgingNote" hidden>Nous vous recontacterons pour confirmer votre réservation et vous envoyer le lien de paiement.</p>
           </div>
 

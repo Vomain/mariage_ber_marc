@@ -16,21 +16,21 @@
       addAdult: "+ Un adulte", addChild: "+ Un enfant",
       lodging: "Hébergement", lodgingNone: "Je ne me loge pas au Château du Mezo",
       lodges: "Les Lodges", farms: "Les Farm Houses", lofts: "Les Lofts", yurts: "Les Yourtes",
-      lodgingMore: "Voir le détail des hébergements →",
+      lodgingMore: "Voir le détail",
       lodgingNote: "Nous vous recontacterons pour confirmer votre réservation et vous envoyer le lien de paiement.",
       rooms: ["", "Chambres (2 personnes par chambre)", "Chambres (2 personnes par chambre)", "", "Yourtes (jusqu’à 4 personnes)"],
       loftBeds: ["Un lit simple par personne.", "Un lit simple par personne, soit {n} lits.", " (hors lit bébé)"],
       extraBeds: "Lits supplémentaires (50 €, draps fournis)",
       babyBeds: "Lits bébé (15 €, sans draps)",
       bedType: "Type de lit", bedDouble: "Lit double", bedTwin: "Deux lits séparés", bedBoth: "Les deux, selon les chambres",
-      night: "Pour la nuit du samedi 10 au dimanche 11 juillet.",
+      night: "Nuit du samedi 10 au dimanche 11 juillet",
       errorPhone: "Indiquez un numéro de téléphone : il nous sert à organiser votre hébergement.",
       message: "Un petit mot pour les mariés",
       privacy: "Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.",
       send: "Envoyer ma réponse",
       guest: "Invité", name: "Prénom et nom",
       sitterInfo: "Nous prévoyons une baby-sitter sur place.", age: "Âge",
-      presentAt: ["Présent(e) à :", "Présents à :"],
+      presentAt: "Présence",
       eachOpen: "Quelqu’un ne vient pas à tout ?", eachClose: "Même présence pour tout le monde", ceremony: "Cérémonie", cocktail: "Cocktail", dinner: "Dîner & soirée", brunch: "Brunch",
       dietAsk: "Régime particulier ou allergie",
       diet: "Régime alimentaire", dietNone: "Pas de régime particulier", vegetarian: "Végétarien", vegan: "Végan",
@@ -50,21 +50,21 @@
       addAdult: "+ An adult", addChild: "+ A child",
       lodging: "Accommodation", lodgingNone: "I won't be staying at the Château du Mezo",
       lodges: "The Lodges", farms: "The Farm Houses", lofts: "The Lofts", yurts: "The Yurts",
-      lodgingMore: "See accommodation details →",
+      lodgingMore: "See details",
       lodgingNote: "We will get back to you to confirm your booking and send you the payment link.",
       rooms: ["", "Rooms (2 people per room)", "Rooms (2 people per room)", "", "Yurts (up to 4 people)"],
       loftBeds: ["One single bed per person.", "One single bed per person: {n} beds.", " (not counting cots)"],
       extraBeds: "Extra beds (€50, sheets included)",
       babyBeds: "Baby cots (€15, no sheets)",
       bedType: "Bed type", bedDouble: "Double bed", bedTwin: "Two single beds", bedBoth: "Both, depending on the room",
-      night: "For the night of Saturday 10 to Sunday 11 July.",
+      night: "Night of Saturday 10 to Sunday 11 July",
       errorPhone: "Please enter a phone number: we need it to arrange your accommodation.",
       message: "A little note for the couple",
       privacy: "Your answers, allergies included, will only be used to organise the wedding.",
       send: "Send my answer",
       guest: "Guest", name: "First and last name",
       sitterInfo: "We plan a babysitter on site.", age: "Age",
-      presentAt: ["Attending:", "Attending:"],
+      presentAt: "Attendance",
       eachOpen: "Is someone not coming to everything?", eachClose: "Same for everyone", ceremony: "Ceremony", cocktail: "Cocktail", dinner: "Dinner & party", brunch: "Brunch",
       dietAsk: "Special diet or allergy",
       diet: "Diet", dietNone: "No particular diet", vegetarian: "Vegetarian", vegan: "Vegan",
@@ -89,11 +89,18 @@
   function lang() { return document.documentElement.lang === "en" ? "en" : "fr"; }
   function t(key) { return (T[lang()] || T.fr)[key]; }
 
+  // Libellé d'un champ : la précision entre parenthèses est affichée plus discrètement.
+  function setLabel(el, text) {
+    var m = el.matches(".field > span") && /^(.+?) \((.+)\)$/.exec(text);
+    el.textContent = m ? m[1] + " " : text;
+    if (m) { var hint = document.createElement("small"); hint.textContent = m[2]; el.appendChild(hint); }
+  }
+
   function translate(root) {
     var dict = T[lang()] || T.fr;
     Array.prototype.forEach.call(root.querySelectorAll("[data-t]"), function (el) {
       var key = el.getAttribute("data-t");
-      if (Object.prototype.hasOwnProperty.call(dict, key)) el.textContent = dict[key];
+      if (Object.prototype.hasOwnProperty.call(dict, key)) setLabel(el, dict[key]);
     });
     Array.prototype.forEach.call(root.querySelectorAll("[data-ph]"), function (el) { el.placeholder = dict[el.getAttribute("data-ph")]; });
   }
@@ -118,8 +125,6 @@
     var many = people.children.length > 1;
     // De retour à une seule personne : ses cases redeviennent celles du groupe.
     if (each && !many) { copyMoments(people.children[0].moments, $("groupMoments")); each = false; }
-    var label = t("presentAt")[many ? 1 : 0];
-    $("presentAt").textContent = $("presentLegend").textContent = label;
     $("groupMoments").hidden = each;
     $("eachMoments").hidden = !each;
     $("eachToggle").hidden = !many;
@@ -184,9 +189,9 @@
     if (!both && type.selectedIndex === 2) type.selectedIndex = 0;
     $("beds").hidden = i <= 0;
     // Le Mezo demande un téléphone pour chaque chambre : obligatoire seulement avec un hébergement.
-    form.querySelector('[data-t="phone"]').textContent = t(coming() && i > 0 ? "phoneStay" : "phone");
+    setLabel(form.querySelector('[data-t="phone"]'), t(coming() && i > 0 ? "phoneStay" : "phone"));
     $("lodgingNote").hidden = i <= 0;
-    $("roomsLabel").textContent = t("rooms")[i] || t("rooms")[1];
+    setLabel($("roomsLabel"), t("rooms")[i] || t("rooms")[1]);
     $("roomsField").hidden = isLoft();
     $("babyField").hidden = !hasChild();
     var n = loftBeds();
