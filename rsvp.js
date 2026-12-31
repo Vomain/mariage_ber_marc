@@ -113,11 +113,17 @@
     refreshBeds();
   }
 
-  // Chambres et lits en plus : seulement avec un hébergement choisi ; lit bébé seulement s'il y a un enfant.
+  // Nombre de chambres : seulement avec un hébergement choisi ; lit bébé seulement s'il y a un enfant.
   // L'unité suit le tarif : chambre, lit (lofts) ou yourte.
   function hasChild() { return !!people.querySelector('.person[data-type="child"]'); }
+  // Le Mezo ne propose le lit supplémentaire que dans les chambres des Farm Houses (2e choix) : un par chambre au plus.
+  function takesExtraBed() { return $("lodging").selectedIndex === 2; }
   function refreshBeds() {
     var i = $("lodging").selectedIndex;
+    var extra = $("extraBeds"), max = Number($("rooms").value);
+    $("extraField").hidden = !takesExtraBed();
+    Array.prototype.forEach.call(extra.options, function (o, n) { o.hidden = o.disabled = n > max; });
+    if (extra.selectedIndex > max) extra.selectedIndex = max;
     $("beds").hidden = i <= 0;
     $("lodgingNote").hidden = i <= 0;
     $("roomsLabel").textContent = t("rooms")[i] || t("rooms")[1];
@@ -164,7 +170,7 @@
 
   form.addEventListener("change", function (e) {
     if (e.target.name === "venue") { $("details").hidden = false; refresh(); }
-    if (e.target.id === "lodging") refreshBeds();
+    if (e.target.id === "lodging" || e.target.id === "rooms") refreshBeds();
   });
   form.addEventListener("input", function () { errorShown = false; renderError(); });
   form.querySelectorAll("[data-add]").forEach(function (b) {
@@ -207,7 +213,7 @@
       phone: $("phone").value.trim(),
       lodging: yes ? LODGING_FR[$("lodging").selectedIndex] || "" : "",
       rooms: stays ? Number($("rooms").value) : "",
-      extraBeds: stays ? Number($("extraBeds").value) : "",
+      extraBeds: stays && takesExtraBed() ? Number($("extraBeds").value) : "",
       babyBeds: stays && hasChild() ? Number($("babyBeds").value) : "",
       // Un seul mot : il part dans la colonne « messageB » attendue par le script.
       messageB: $("message").value.trim(),
