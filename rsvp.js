@@ -12,7 +12,7 @@
     fr: {
       test: "Version d'essai : aucune réponse n'est encore envoyée.",
       legend: "Votre réponse", yes: "Oui, avec joie", no: "Non, hélas",
-      email: "Votre adresse e-mail", phone: "Votre numéro de téléphone (facultatif)",
+      email: "Votre adresse e-mail", phone: "Votre numéro de téléphone (facultatif)", phoneStay: "Votre numéro de téléphone",
       addAdult: "+ Ajouter un adulte", addChild: "+ Ajouter un enfant",
       lodging: "Hébergement", lodgingNone: "Je ne me loge pas au Château du Mezo",
       lodges: "Les Lodges", farms: "Les Farm Houses", lofts: "Les Lofts", yurts: "Les Yourtes",
@@ -23,6 +23,7 @@
       babyBeds: "Lits bébé (sans draps, 15 € par nuit)",
       bedType: "Type de lit", bedDouble: "Lit double", bedTwin: "Deux lits séparés", bedBoth: "Les deux, selon les chambres",
       nights: "Nuits souhaitées :", nightBefore: "Vendredi 9 juillet (si disponible)", nightDay: "Samedi 10 juillet", nightAfter: "Dimanche 11 juillet",
+      errorPhone: "Indiquez un numéro de téléphone : il nous sert à organiser votre hébergement.",
       errorNights: "Choisissez au moins une nuit pour votre hébergement.",
       message: "Un petit mot pour les mariés",
       privacy: "Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.",
@@ -43,7 +44,7 @@
     en: {
       test: "Trial version: no answer is sent yet.",
       legend: "Your answer", yes: "Yes, with joy", no: "No, sadly",
-      email: "Your email address", phone: "Your phone number (optional)",
+      email: "Your email address", phone: "Your phone number (optional)", phoneStay: "Your phone number",
       addAdult: "+ Add an adult", addChild: "+ Add a child",
       lodging: "Accommodation", lodgingNone: "I won't be staying at the Château du Mezo",
       lodges: "The Lodges", farms: "The Farm Houses", lofts: "The Lofts", yurts: "The Yurts",
@@ -54,6 +55,7 @@
       babyBeds: "Baby cots (without sheets, €15 per night)",
       bedType: "Bed type", bedDouble: "Double bed", bedTwin: "Two single beds", bedBoth: "Both, depending on the room",
       nights: "Nights:", nightBefore: "Friday 9 July (subject to availability)", nightDay: "Saturday 10 July", nightAfter: "Sunday 11 July",
+      errorPhone: "Please enter a phone number: we need it to arrange your accommodation.",
       errorNights: "Please choose at least one night for your stay.",
       message: "A little note for the couple",
       privacy: "Your answers, allergies included, will only be used to organise the wedding.",
@@ -138,6 +140,8 @@
     type.options[2].hidden = type.options[2].disabled = !both;
     if (!both && type.selectedIndex === 2) type.selectedIndex = 0;
     $("beds").hidden = i <= 0;
+    // Le Mezo demande un téléphone pour chaque chambre : obligatoire seulement avec un hébergement.
+    form.querySelector('[data-t="phone"]').textContent = t(coming() && i > 0 ? "phoneStay" : "phone");
     $("lodgingNote").hidden = i <= 0;
     $("roomsLabel").textContent = t("rooms")[i] || t("rooms")[1];
     $("babyField").hidden = !hasChild();
@@ -213,6 +217,11 @@
       return;
     }
     var yes = coming(), stays = yes && $("lodging").selectedIndex > 0;
+    if (stays && $("phone").value.replace(/\D/g, "").length < 6) {
+      errorShown = "errorPhone"; renderError();
+      $("phone").focus();
+      return;
+    }
     if (stays && !$("nightBefore").checked && !$("nightDay").checked && !$("nightAfter").checked) {
       errorShown = "errorNights"; renderError();
       return;
