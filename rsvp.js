@@ -20,7 +20,10 @@
       lodgingNote: "Nous vous recontacterons pour confirmer votre réservation et vous envoyer le lien de paiement.",
       rooms: ["", "Nombre de chambres", "Nombre de chambres", "Nombre de lits", "Nombre de yourtes"],
       extraBeds: "Lits supplémentaires (draps fournis, 50 € par nuit)",
-      babyBeds: "Lits bébé (sans draps, 50 € par nuit)",
+      babyBeds: "Lits bébé (sans draps, 15 € par nuit)",
+      bedType: "Type de lit", bedDouble: "Lit double", bedTwin: "Deux lits séparés", bedBoth: "Les deux, selon les chambres",
+      nights: "Nuits souhaitées :", nightBefore: "Vendredi 9 juillet (si disponible)", nightDay: "Samedi 10 juillet", nightAfter: "Dimanche 11 juillet",
+      errorNights: "Choisissez au moins une nuit pour votre hébergement.",
       message: "Un petit mot pour les mariés",
       privacy: "Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.",
       send: "Envoyer ma réponse",
@@ -48,7 +51,10 @@
       lodgingNote: "We will get back to you to confirm your booking and send you the payment link.",
       rooms: ["", "Number of rooms", "Number of rooms", "Number of beds", "Number of yurts"],
       extraBeds: "Extra beds (sheets included, €50 per night)",
-      babyBeds: "Baby cots (without sheets, €50 per night)",
+      babyBeds: "Baby cots (without sheets, €15 per night)",
+      bedType: "Bed type", bedDouble: "Double bed", bedTwin: "Two single beds", bedBoth: "Both, depending on the room",
+      nights: "Nights:", nightBefore: "Friday 9 July (subject to availability)", nightDay: "Saturday 10 July", nightAfter: "Sunday 11 July",
+      errorNights: "Please choose at least one night for your stay.",
       message: "A little note for the couple",
       privacy: "Your answers, allergies included, will only be used to organise the wedding.",
       send: "Send my answer",
@@ -72,7 +78,7 @@
   if (!form || !people) return;
 
   var doneState = null;      // "yes" | "no" once the form was "sent"
-  var errorShown = false;
+  var errorShown = "";       // clé du message affiché, vide sinon
 
   function lang() { return document.documentElement.lang === "en" ? "en" : "fr"; }
   function t(key) { return (T[lang()] || T.fr)[key]; }
@@ -117,6 +123,9 @@
   // L'unité suit le tarif : chambre, lit (lofts) ou yourte.
   function hasChild() { return !!people.querySelector('.person[data-type="child"]'); }
   // Le Mezo ne propose le lit supplémentaire que dans les chambres des Farm Houses (2e choix) : un par chambre au plus.
+  // Type de lit : sans objet dans les lofts (réservés au lit) ; « les deux » seulement à partir de deux chambres (une yourte en a deux).
+  var BEDS_FR = ["Double", "Twin", "Double et twin"];
+  function hasBedType() { return $("lodging").selectedIndex !== 3; }
   function takesExtraBed() { return $("lodging").selectedIndex === 2; }
   function refreshBeds() {
     var i = $("lodging").selectedIndex;
@@ -124,6 +133,10 @@
     $("extraField").hidden = !takesExtraBed();
     Array.prototype.forEach.call(extra.options, function (o, n) { o.hidden = o.disabled = n > max; });
     if (extra.selectedIndex > max) extra.selectedIndex = max;
+    var type = $("bedType"), both = i === 4 || max > 1;
+    $("bedTypeField").hidden = !hasBedType();
+    type.options[2].hidden = type.options[2].disabled = !both;
+    if (!both && type.selectedIndex === 2) type.selectedIndex = 0;
     $("beds").hidden = i <= 0;
     $("lodgingNote").hidden = i <= 0;
     $("roomsLabel").textContent = t("rooms")[i] || t("rooms")[1];
@@ -144,7 +157,7 @@
     } catch (e) { return false; }
   }
 
-  function renderError() { $("error").textContent = errorShown ? t("error") : ""; }
+  function renderError() { $("error").textContent = errorShown ? t(errorShown) : ""; }
 
   var seq = 0;
 
@@ -172,7 +185,7 @@
     if (e.target.name === "venue") { $("details").hidden = false; refresh(); }
     if (e.target.id === "lodging" || e.target.id === "rooms") refreshBeds();
   });
-  form.addEventListener("input", function () { errorShown = false; renderError(); });
+  form.addEventListener("input", function () { errorShown = ""; renderError(); });
   form.querySelectorAll("[data-add]").forEach(function (b) {
     b.addEventListener("click", function () { add(b.dataset.add); });
   });
@@ -196,7 +209,12 @@
     var names = Array.prototype.filter.call(people.children, function (c) { return !c.hidden; })
       .map(function (c) { return c.querySelector(".name").value.trim(); });
     if (!email.value.trim() || !email.checkValidity() || names.some(function (n) { return !n; })) {
-      errorShown = true; renderError();
+      errorShown = "error"; renderError();
+      return;
+    }
+    var yes = coming(), stays = yes && $("lodging").selectedIndex > 0;
+    if (stays && !$("nightBefore").checked && !$("nightDay").checked && !$("nightAfter").checked) {
+      errorShown = "errorNights"; renderError();
       return;
     }
     // Gardé sur l'appareil pour préremplir d'autres champs du site.
@@ -205,7 +223,6 @@
     // on prévient l'invité au lieu de le remercier.
     var trap = ($("hpcheck") || $("website") || {}).value || "";
     if (trap) return showSendError("champ piège rempli");
-    var yes = coming(), stays = yes && $("lodging").selectedIndex > 0;
     var cards = Array.prototype.filter.call(people.children, function (c) { return !c.hidden; });
     var payload = {
       venue: yes ? "oui" : "non",
@@ -215,6 +232,8 @@
       rooms: stays ? Number($("rooms").value) : "",
       extraBeds: stays && takesExtraBed() ? Number($("extraBeds").value) : "",
       babyBeds: stays && hasChild() ? Number($("babyBeds").value) : "",
+      bedType: stays && hasBedType() ? BEDS_FR[$("bedType").selectedIndex] : "",
+      nights: stays ? { before: $("nightBefore").checked, day: $("nightDay").checked, after: $("nightAfter").checked } : {},
       // Un seul mot : il part dans la colonne « messageB » attendue par le script.
       messageB: $("message").value.trim(),
       messageM: "",
@@ -237,7 +256,7 @@
     };
     var btn = form.querySelector(".rsvpform__send");
     btn.disabled = true;
-    errorShown = false; renderError();
+    errorShown = ""; renderError();
     // La réponse du script est lue : « Merci » ne s'affiche que si l'envoi n'a pas échoué.
     var abort = new AbortController();
     var timer = setTimeout(function () { abort.abort(); }, 30000);
