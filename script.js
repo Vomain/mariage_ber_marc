@@ -80,7 +80,7 @@
       "stay.yurts": "Les Yourtes",
       "stay.yurtsDesc": "<span class=\"phrase\">10 yourtes</span> <span class=\"phrase\">2 chambres/yourte</span> <span class=\"phrase\">40 personnes</span>",
       "stay.yurtsPrice": "<strong>320 €</strong> par yourte<small>jusqu’à 4 personnes</small>",
-      "stay.extra": "<strong>En supplément :</strong> il est possible d’ajouter un lit supplémentaire dans les Farm Houses uniquement, draps fournis (50 € par nuit), ou un lit bébé, sans draps (15 € par nuit).",
+      "stay.extra": "<strong>En supplément :</strong> il est possible d’ajouter un lit supplémentaire dans les Farm Houses uniquement, draps fournis (50 €), ou un lit bébé, sans draps (15 €).",
       "stay.note": "<strong>Important :</strong> merci de ne pas contacter directement le Château du Mezo pour la réservation. Toutes les demandes passent par le formulaire ci-dessous, et nous nous chargeons nous-mêmes de la répartition des hébergements.",
       "stay.cta": "Choisir mon hébergement dans le formulaire",
       "stay.other": "<strong>Vous préférez ne pas dormir sur place ?</strong> Vous pouvez réserver un hôtel ou un Airbnb à proximité : Vannes et Auray sont les villes les plus proches.",
