@@ -13,7 +13,7 @@
       test: "Version d'essai : aucune réponse n'est encore envoyée.",
       legend: "Votre réponse", yes: "Oui, avec joie", no: "Non, hélas",
       email: "Votre adresse e-mail", phone: "Votre numéro de téléphone (facultatif)", phoneStay: "Votre numéro de téléphone",
-      addAdult: "+ Ajouter un adulte", addChild: "+ Ajouter un enfant",
+      addAdult: "+ Un adulte", addChild: "+ Un enfant",
       lodging: "Hébergement", lodgingNone: "Je ne me loge pas au Château du Mezo",
       lodges: "Les Lodges", farms: "Les Farm Houses", lofts: "Les Lofts", yurts: "Les Yourtes",
       lodgingMore: "Voir le détail des hébergements →",
@@ -30,7 +30,9 @@
       send: "Envoyer ma réponse",
       guest: "Invité", name: "Prénom et nom",
       sitterInfo: "Nous prévoyons une baby-sitter sur place.", age: "Âge",
-      presentAt: "Présent(e) à :", ceremony: "Cérémonie", cocktail: "Cocktail", dinner: "Dîner & soirée", brunch: "Brunch",
+      presentAt: ["Présent(e) à :", "Présents à :"],
+      eachOpen: "Quelqu’un ne vient pas à tout ?", eachClose: "Même présence pour tout le monde", ceremony: "Cérémonie", cocktail: "Cocktail", dinner: "Dîner & soirée", brunch: "Brunch",
+      dietAsk: "Régime particulier ou allergie", addMessage: "+ Ajouter un petit mot pour les mariés",
       diet: "Régime alimentaire", dietNone: "Pas de régime particulier", vegetarian: "Végétarien", vegan: "Végan",
       noPork: "Sans porc", glutenFree: "Sans gluten", dietOther: "Autre (précisez)",
       allergies: "Allergies ou précisions", remove: "Retirer",
@@ -45,7 +47,7 @@
       test: "Trial version: no answer is sent yet.",
       legend: "Your answer", yes: "Yes, with joy", no: "No, sadly",
       email: "Your email address", phone: "Your phone number (optional)", phoneStay: "Your phone number",
-      addAdult: "+ Add an adult", addChild: "+ Add a child",
+      addAdult: "+ An adult", addChild: "+ A child",
       lodging: "Accommodation", lodgingNone: "I won't be staying at the Château du Mezo",
       lodges: "The Lodges", farms: "The Farm Houses", lofts: "The Lofts", yurts: "The Yurts",
       lodgingMore: "See accommodation details →",
@@ -62,7 +64,9 @@
       send: "Send my answer",
       guest: "Guest", name: "First and last name",
       sitterInfo: "We plan a babysitter on site.", age: "Age",
-      presentAt: "Attending:", ceremony: "Ceremony", cocktail: "Cocktail", dinner: "Dinner & party", brunch: "Brunch",
+      presentAt: ["Attending:", "Attending:"],
+      eachOpen: "Is someone not coming to everything?", eachClose: "Same for everyone", ceremony: "Ceremony", cocktail: "Cocktail", dinner: "Dinner & party", brunch: "Brunch",
+      dietAsk: "Special diet or allergy", addMessage: "+ Add a little note for the couple",
       diet: "Diet", dietNone: "No particular diet", vegetarian: "Vegetarian", vegan: "Vegan",
       noPork: "No pork", glutenFree: "Gluten-free", dietOther: "Other (please specify)",
       allergies: "Allergies or details", remove: "Remove",
@@ -91,6 +95,7 @@
       var key = el.getAttribute("data-t");
       if (Object.prototype.hasOwnProperty.call(dict, key)) el.textContent = dict[key];
     });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-ph]"), function (el) { el.placeholder = dict[el.getAttribute("data-ph")]; });
   }
 
   function coming() {
@@ -99,6 +104,34 @@
   }
 
   var MAX = { adult: 4, child: 5 };
+
+  // Présence : une seule fois pour tout le groupe, ou personne par personne si quelqu'un ne vient pas à tout.
+  var each = false;
+  function boxes(root) { return Array.prototype.slice.call(root.querySelectorAll("input[type=checkbox]")); }
+  function copyMoments(from, to) { var f = boxes(from); boxes(to).forEach(function (b, i) { b.checked = f[i].checked; }); }
+  function setEach(on) {
+    each = on;
+    if (on) Array.prototype.forEach.call(people.children, function (c) { copyMoments($("groupMoments"), c.moments); });
+    refresh();
+  }
+  function refreshMoments() {
+    var many = people.children.length > 1;
+    // De retour à une seule personne : ses cases redeviennent celles du groupe.
+    if (each && !many) { copyMoments(people.children[0].moments, $("groupMoments")); each = false; }
+    var label = t("presentAt")[many ? 1 : 0];
+    $("presentAt").textContent = $("presentLegend").textContent = label;
+    $("groupMoments").hidden = each;
+    $("eachMoments").hidden = !each;
+    $("eachToggle").hidden = !many;
+    $("eachToggle").textContent = t(each ? "eachClose" : "eachOpen");
+    $("eachToggle").setAttribute("aria-expanded", String(each));
+    Array.prototype.forEach.call(people.children, function (c) {
+      var who = c.querySelector(".name").value.trim() || c.querySelector("h3").textContent;
+      c.moments.querySelector(".each__name").textContent = who;
+      c.moments.setAttribute("aria-label", who);
+    });
+  }
+  function refreshDiet(card) { card.querySelector(".person__diet").hidden = !coming() || !card.querySelector(".ask").checked; }
 
   function refresh() {
     var yes = coming();
@@ -109,6 +142,9 @@
       card.hidden = !yes && i > 0;
       card.querySelector("h3").textContent =
         i === 0 ? t("you") : (type === "child" ? t("child") : t("companion")) + (++counts[type]);
+      var sitter = card.querySelector(".person__sitter");
+      if (sitter) sitter.hidden = !yes || counts.child > 1; // dit une seule fois
+      refreshDiet(card);
     });
     var full = false;
     form.querySelectorAll("[data-add]").forEach(function (b) {
@@ -118,6 +154,7 @@
       full = full || atMax;
     });
     $("limitNote").hidden = !full;
+    refreshMoments();
     refreshBeds();
   }
 
@@ -180,7 +217,9 @@
     if (people.querySelectorAll('.person[data-type="' + type + '"]').length >= MAX[type]) return;
     var card = $("person").content.firstElementChild.cloneNode(true);
     card.dataset.type = type;
-    if (type !== "child") card.querySelector("[data-child]").remove();
+    if (type !== "child") card.querySelectorAll("[data-child]").forEach(function (el) { el.remove(); });
+    card.moments = $("personMoments").content.firstElementChild.cloneNode(true);
+    copyMoments($("groupMoments"), card.moments);
     var remove = card.querySelector(".person__remove");
     // Seul le champ « Vous » est prérempli : les autres ne doivent pas recevoir le nom de l'expéditeur.
     var name = card.querySelector(".name");
@@ -190,8 +229,10 @@
       ["data-1p-ignore", "data-lpignore", "data-bwignore"].forEach(function (a) { name.removeAttribute(a); });
     }
     if (first) remove.remove();
-    else remove.addEventListener("click", function () { card.remove(); refresh(); });
+    else remove.addEventListener("click", function () { card.remove(); card.moments.remove(); refresh(); });
     translate(card);
+    translate(card.moments);
+    $("eachMoments").appendChild(card.moments);
     people.appendChild(card);
     refresh();
   }
@@ -199,6 +240,14 @@
   form.addEventListener("change", function (e) {
     if (e.target.name === "venue") { $("details").hidden = false; refresh(); }
     if (["lodging", "rooms", "babyBeds"].indexOf(e.target.id) !== -1) refreshBeds();
+    if (e.target.classList.contains("ask")) refreshDiet(e.target.closest(".person"));
+    if (e.target.classList.contains("name")) refreshMoments();
+  });
+  $("eachToggle").addEventListener("click", function () { setEach(!each); });
+  $("noteOpen").addEventListener("click", function () {
+    $("noteOpen").hidden = true;
+    $("noteField").hidden = false;
+    $("message").focus();
   });
   form.addEventListener("input", function () { errorShown = ""; renderError(); });
   form.querySelectorAll("[data-add]").forEach(function (b) {
@@ -255,17 +304,17 @@
       lang: lang(),
       website: "",
       people: cards.map(function (c) {
-        var boxes = c.querySelectorAll(".moments input");
-        var age = c.querySelector("[data-child] input");
-        var txt = c.querySelector("[data-coming] > .field input[type=text]");
+        var at = boxes(each ? c.moments : $("groupMoments"));
+        var age = c.querySelector(".person__age input");
+        var asked = yes && c.querySelector(".ask").checked; // champs repliés : pas de régime ni d'allergie
         var diet = c.querySelector("select");
         return {
           type: c.dataset.type,
           name: c.querySelector(".name").value.trim(),
           age: age ? age.value : "",
-          events: yes ? { ceremony: boxes[0].checked, cocktail: boxes[1].checked, dinner: boxes[2].checked, brunch: boxes[3].checked } : {},
-          diet: yes ? DIET_FR[diet.selectedIndex] || "" : "",
-          allergies: yes && txt ? txt.value.trim() : ""
+          events: yes ? { ceremony: at[0].checked, cocktail: at[1].checked, dinner: at[2].checked, brunch: at[3].checked } : {},
+          diet: yes ? DIET_FR[asked ? diet.selectedIndex : 0] : "",
+          allergies: asked ? c.querySelector(".allergies").value.trim() : ""
         };
       })
     };
@@ -303,6 +352,7 @@
   function applyLanguage() {
     translate(document.getElementById("formulaire"));
     translate($("person").content);
+    translate($("personMoments").content);
     Array.prototype.forEach.call(people.children, translate);
     refresh(); renderDone(); renderError();
   }

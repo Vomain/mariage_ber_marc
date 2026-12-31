@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
 
@@ -350,18 +350,31 @@
         </fieldset>
 
         <div id="details" hidden>
-          <div class="rsvpform__card">
+          <div class="rsvpform__card rsvpform__pair">
             <label class="field"><span data-t="email">Votre adresse e-mail</span><input type="email" id="email" name="email" autocomplete="email" maxlength="120" /></label>
             <label class="field"><span data-t="phone">Votre numéro de téléphone (facultatif)</span><input type="tel" id="phone" name="tel" autocomplete="tel" maxlength="30" /></label>
           </div>
 
-          <div id="people"></div>
+          <div class="rsvpform__card" id="people"></div>
 
           <div class="rsvpform__add" data-coming>
-            <button type="button" class="btn btn--ghost" data-add="adult" data-t="addAdult">+ Ajouter un adulte</button>
-            <button type="button" class="btn btn--ghost" data-add="child" data-t="addChild">+ Ajouter un enfant</button>
+            <button type="button" class="btn btn--ghost" data-add="adult" data-t="addAdult">+ Un adulte</button>
+            <button type="button" class="btn btn--ghost" data-add="child" data-t="addChild">+ Un enfant</button>
             <p class="rsvpform__small" id="limitNote" data-t="limitNote" hidden>Maximum atteint : pour plus de personnes, contactez-nous.</p>
           </div>
+
+          <fieldset class="rsvpform__card" data-coming>
+            <legend class="sr-only" id="presentLegend"></legend>
+            <p class="rsvpform__small" id="presentAt" aria-hidden="true">Présent(e) à :</p>
+            <div class="moments" id="groupMoments">
+              <label class="check"><input type="checkbox" checked /> <span data-t="ceremony">Cérémonie</span></label>
+              <label class="check"><input type="checkbox" checked /> <span data-t="cocktail">Cocktail</span></label>
+              <label class="check"><input type="checkbox" checked /> <span data-t="dinner">Dîner &amp; soirée</span></label>
+              <label class="check"><input type="checkbox" checked /> <span data-t="brunch">Brunch</span></label>
+            </div>
+            <div id="eachMoments" hidden></div>
+            <button type="button" class="rsvpform__link" id="eachToggle" aria-controls="eachMoments" hidden></button>
+          </fieldset>
 
           <div class="rsvpform__card">
             <div data-coming>
@@ -385,7 +398,8 @@
               <p class="rsvpform__more"><a href="#dormir" data-t="lodgingMore">Voir le détail des hébergements →</a></p>
               <p class="rsvpform__notice" id="lodgingNote" data-t="lodgingNote" hidden>Nous vous recontacterons pour confirmer votre réservation et vous envoyer le lien de paiement.</p>
             </div>
-            <label class="field"><span data-t="message">Un petit mot pour les mariés</span><textarea id="message" autocomplete="off" rows="3" maxlength="1000"></textarea></label>
+            <button type="button" class="rsvpform__link rsvpform__link--note" id="noteOpen" data-t="addMessage">+ Ajouter un petit mot pour les mariés</button>
+            <label class="field" id="noteField" hidden><span data-t="message">Un petit mot pour les mariés</span><textarea id="message" autocomplete="off" rows="3" maxlength="1000"></textarea></label>
             <p class="rsvpform__small" data-t="privacy">Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.</p>
           </div>
 
@@ -431,22 +445,14 @@
   </dialog>
 
   <template id="person">
-    <fieldset class="rsvpform__card person">
+    <fieldset class="person">
       <legend class="sr-only" data-t="guest">Invité</legend>
-      <h3></h3>
-      <label class="field"><span data-t="name">Prénom et nom</span><input type="text" class="name" maxlength="80" autocapitalize="words" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore /></label>
-      <div data-child>
-        <p class="rsvpform__small" data-coming data-t="sitterInfo">Nous prévoyons une baby-sitter sur place.</p>
-        <label class="field"><span data-t="age">Âge</span><input type="number" min="0" max="17" inputmode="numeric" autocomplete="off" /></label>
-      </div>
-      <div data-coming>
-        <p class="rsvpform__small" data-t="presentAt">Présent(e) à :</p>
-        <div class="moments">
-          <label class="check"><input type="checkbox" checked /> <span data-t="ceremony">Cérémonie</span></label>
-          <label class="check"><input type="checkbox" checked /> <span data-t="cocktail">Cocktail</span></label>
-          <label class="check"><input type="checkbox" checked /> <span data-t="dinner">Dîner &amp; soirée</span></label>
-          <label class="check"><input type="checkbox" checked /> <span data-t="brunch">Brunch</span></label>
-        </div>
+      <div class="person__head"><h3></h3><button type="button" class="person__remove" data-t="remove">Retirer</button></div>
+      <label class="field person__name"><span class="sr-only" data-t="name">Prénom et nom</span><input type="text" class="name" data-ph="name" placeholder="Prénom et nom" maxlength="80" autocapitalize="words" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore /></label>
+      <label class="field person__age" data-child><span class="sr-only" data-t="age">Âge</span><input type="number" data-ph="age" placeholder="Âge" min="0" max="17" inputmode="numeric" autocomplete="off" /></label>
+      <p class="rsvpform__small person__sitter" data-child data-t="sitterInfo">Nous prévoyons une baby-sitter sur place.</p>
+      <label class="check person__ask" data-coming><input type="checkbox" class="ask" /> <span data-t="dietAsk">Régime particulier ou allergie</span></label>
+      <div class="rsvpform__pair person__diet" hidden>
         <label class="field"><span data-t="diet">Régime alimentaire</span>
           <select>
             <option data-t="dietNone">Pas de régime particulier</option>
@@ -457,13 +463,24 @@
             <option data-t="dietOther">Autre (précisez)</option>
           </select>
         </label>
-        <label class="field"><span data-t="allergies">Allergies ou précisions</span><input type="text" maxlength="200" autocomplete="off" /></label>
+        <label class="field"><span data-t="allergies">Allergies ou précisions</span><input type="text" class="allergies" maxlength="200" autocomplete="off" /></label>
       </div>
-      <button type="button" class="person__remove" data-t="remove">Retirer</button>
     </fieldset>
   </template>
 
+  <template id="personMoments">
+    <div class="each" role="group">
+      <p class="each__name"></p>
+      <div class="moments">
+          <label class="check"><input type="checkbox" checked /> <span data-t="ceremony">Cérémonie</span></label>
+          <label class="check"><input type="checkbox" checked /> <span data-t="cocktail">Cocktail</span></label>
+          <label class="check"><input type="checkbox" checked /> <span data-t="dinner">Dîner &amp; soirée</span></label>
+          <label class="check"><input type="checkbox" checked /> <span data-t="brunch">Brunch</span></label>
+      </div>
+    </div>
+  </template>
+
   <script src="script.js?v=22" charset="utf-8"></script>
-  <script src="rsvp.js?v=14" charset="utf-8"></script>
+  <script src="rsvp.js?v=15" charset="utf-8"></script>
 </body>
 </html>
