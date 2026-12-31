@@ -871,3 +871,5 @@ body { font-variant-numeric: lining-nums; }
 .staypeek__price small { display: block; font-size: var(--t-small); color: var(--muted); }
 .staypeek__more { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 480px) { .staypeek img { width: 34%; } .staypeek__text { padding: 10px 6px 10px 12px; } }
+/* « Merci » reçoit le focus pour les lecteurs d’écran, sans cadre noir */
+.rsvpform__done:focus { outline: none; }

@@ -209,6 +209,10 @@
     $("roomsLabel").textContent = t("rooms")[i] || t("rooms")[1];
     $("roomsField").hidden = isLoft();
     $("babyField").hidden = !hasChild();
+    // Un lit bébé par enfant au plus.
+    var baby = $("babyBeds"), kids = people.querySelectorAll('.person[data-type="child"]').length;
+    Array.prototype.forEach.call(baby.options, function (o, n) { o.hidden = o.disabled = n > kids; });
+    if (baby.selectedIndex > kids) baby.selectedIndex = kids;
     var n = loftBeds();
     $("loftNote").hidden = !isLoft();
     $("loftNote").textContent = t("loftBeds")[n > 1 ? 1 : 0].replace("{n}", n)
