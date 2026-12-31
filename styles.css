@@ -672,6 +672,22 @@ body.modal-open { overflow: hidden; }
 .card__price strong { font-size: 1.25rem; }
 .card__price small, .stay-modal__price small { display: block; font-size: .85rem; color: var(--muted); }
 .card--photo .card__body .card__more { margin-top: .6rem; display: inline-block; }
+.card--photo p { line-height: 1.45; }
+.card__price strong { display: block; }
+@media (max-width: 520px) {
+  .cards--stay .card__body { padding-left: 10px; padding-right: 8px; }
+  .cards--stay .card__body p:not(.card__price) { font-size: .82rem; }
+  .cards--stay .card__price { font-size: .85rem; }
+  .cards--stay .card__price small { font-size: .78rem; }
+}
+/* titres, descriptions, prix et liens alignés d'une carte à l'autre */
+@supports (grid-template-rows: subgrid) {
+  .cards--stay { row-gap: 0; }
+  .cards--stay .card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 18px; }
+  .cards--stay .card__body { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  .cards--stay .card__price { margin-top: 0 !important; }
+  .cards--stay .card__more { justify-self: start; align-self: start; }
+}
 .stay-modal__price { margin: 0 0 .6rem; color: var(--navy); line-height: 1.3; }
 .stay-modal__price strong { font-size: 1.25rem; }
 
