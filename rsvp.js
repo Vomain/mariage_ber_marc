@@ -18,6 +18,9 @@
       lodges: "Les Lodges", farms: "Les Farm Houses", lofts: "Les Lofts", yurts: "Les Yourtes",
       lodgingMore: "Voir le détail des hébergements →",
       lodgingNote: "Nous vous recontacterons pour confirmer votre réservation et vous envoyer le lien de paiement.",
+      rooms: ["", "Nombre de chambres", "Nombre de chambres", "Nombre de lits", "Nombre de yourtes"],
+      extraBeds: "Lits supplémentaires (draps fournis, 50 € par nuit)",
+      babyBeds: "Lits bébé (sans draps, 50 € par nuit)",
       message: "Un petit mot pour les mariés",
       privacy: "Vos réponses, allergies comprises, serviront uniquement à organiser le mariage.",
       send: "Envoyer ma réponse",
@@ -43,6 +46,9 @@
       lodges: "The Lodges", farms: "The Farm Houses", lofts: "The Lofts", yurts: "The Yurts",
       lodgingMore: "See accommodation details →",
       lodgingNote: "We will get back to you to confirm your booking and send you the payment link.",
+      rooms: ["", "Number of rooms", "Number of rooms", "Number of beds", "Number of yurts"],
+      extraBeds: "Extra beds (sheets included, €50 per night)",
+      babyBeds: "Baby cots (without sheets, €50 per night)",
       message: "A little note for the couple",
       privacy: "Your answers, allergies included, will only be used to organise the wedding.",
       send: "Send my answer",
@@ -104,6 +110,18 @@
       full = full || atMax;
     });
     $("limitNote").hidden = !full;
+    refreshBeds();
+  }
+
+  // Chambres et lits en plus : seulement avec un hébergement choisi ; lit bébé seulement s'il y a un enfant.
+  // L'unité suit le tarif : chambre, lit (lofts) ou yourte.
+  function hasChild() { return !!people.querySelector('.person[data-type="child"]'); }
+  function refreshBeds() {
+    var i = $("lodging").selectedIndex;
+    $("beds").hidden = i <= 0;
+    $("lodgingNote").hidden = i <= 0;
+    $("roomsLabel").textContent = t("rooms")[i] || t("rooms")[1];
+    $("babyField").hidden = !hasChild();
   }
 
   function renderDone() {
@@ -146,7 +164,7 @@
 
   form.addEventListener("change", function (e) {
     if (e.target.name === "venue") { $("details").hidden = false; refresh(); }
-    if (e.target.id === "lodging") $("lodgingNote").hidden = e.target.selectedIndex === 0;
+    if (e.target.id === "lodging") refreshBeds();
   });
   form.addEventListener("input", function () { errorShown = false; renderError(); });
   form.querySelectorAll("[data-add]").forEach(function (b) {
@@ -181,13 +199,16 @@
     // on prévient l'invité au lieu de le remercier.
     var trap = ($("hpcheck") || $("website") || {}).value || "";
     if (trap) return showSendError("champ piège rempli");
-    var yes = coming();
+    var yes = coming(), stays = yes && $("lodging").selectedIndex > 0;
     var cards = Array.prototype.filter.call(people.children, function (c) { return !c.hidden; });
     var payload = {
       venue: yes ? "oui" : "non",
       email: email.value.trim(),
       phone: $("phone").value.trim(),
       lodging: yes ? LODGING_FR[$("lodging").selectedIndex] || "" : "",
+      rooms: stays ? Number($("rooms").value) : "",
+      extraBeds: stays ? Number($("extraBeds").value) : "",
+      babyBeds: stays && hasChild() ? Number($("babyBeds").value) : "",
       // Un seul mot : il part dans la colonne « messageB » attendue par le script.
       messageB: $("message").value.trim(),
       messageM: "",
