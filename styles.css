@@ -662,7 +662,8 @@ body.modal-open { overflow: hidden; }
 .rsvpform .person__diet { margin-top: 6px; }
 .rsvpform .person > .check { margin-bottom: 0; }
 .rsvpform .person__diet > .field { margin-bottom: 4px; }
-.rsvpform .moments { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0 12px; }
+.rsvpform .moments { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 12px; }
+@media (max-width: 680px) { .rsvpform .moments { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; } }
 .rsvpform .each { padding: 10px 0 4px; border-top: 1px solid var(--line); }
 .rsvpform .each:first-child { padding-top: 2px; border-top: 0; }
 .rsvpform .each__name { margin: 0 0 6px; font-weight: 700; color: var(--navy); overflow-wrap: anywhere; }
